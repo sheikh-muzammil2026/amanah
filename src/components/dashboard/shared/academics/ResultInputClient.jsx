@@ -8,6 +8,8 @@ import { isAdminOrSuperRole } from "@/lib/roleRouting";
 import { formatAcademicYear } from "@/lib/academicYear";
 import {
   MAKTAB_DEPARTMENT_LIST,
+  YEAR_LEVELS,
+  getMaktabBatchOptions,
   RECENT_SESSION_YEARS,
   toBengaliDigits,
   toEnglishDigits,
@@ -54,7 +56,9 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
   const [selectedClass, setSelectedClass] = useState(
     MAKTAB_DEPARTMENT_LIST[0] || "আফটার স্কুল মাকতাব",
   );
-  const [selectedSubject, setSelectedSubject] = useState("কুরআন ও তাজভীদ-০১");
+  const [selectedYearLevel, setSelectedYearLevel] = useState("১ম বর্ষ");
+  const [selectedBatch, setSelectedBatch] = useState("all");
+  const [selectedSubject, setSelectedSubject] = useState("কায়দা");
   const [examType, setExamType] = useState("annual");
   const [year, setYear] = useState(siteConfig.academicSession.currentBn);
 
@@ -150,14 +154,22 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
     const reqId = ++fetchReqIdRef.current;
     setLoading(true);
     try {
-      // ১ম ধাপ: ব্যাকএন্ড থেকে Approved ও Active শিক্ষার্থীদের তালিকা নিয়ে আসা (পেজিনেটেড)
+      // ১ম ধাপ: ব্যাকএন্ড থেকে Approved ও Active শিক্ষার্থীদের তালিকা নিয়ে আসা (শিক্ষাবর্ষ → কোর্স → বর্ষ → ব্যাচ)
       const params = new URLSearchParams({
+        department: selectedClass,
         class: selectedClass,
+        sessionYear: normalizedYear,
         status: "approved",
         activity: "active",
         page: String(currentPage),
         limit: String(currentLimit),
       });
+      if (selectedYearLevel && selectedYearLevel !== "all") {
+        params.append("yearLevel", selectedYearLevel);
+      }
+      if (selectedBatch && selectedBatch !== "all") {
+        params.append("batch", selectedBatch);
+      }
       const studentRes = await serverRequest(
         `${API_BASE_URL}/api/students?${params.toString()}`,
         { cache: "no-store" },
@@ -199,13 +211,19 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
         return;
       }
 
-      // ২য় ধাপ: /api/marks/get থেকে সরাসরি ওই বিষয় ও ক্লাসের মার্কস ও পাবলিশ স্ট্যাটাস আনা
+      // ২য় ধাপ: /api/marks/get থেকে সরাসরি ওই বিষয়, কোর্স, বর্ষ ও ব্যাচের মার্কস ও পাবলিশ স্ট্যাটাস আনা
       const markQueryParams = new URLSearchParams({
         class: selectedClass,
         subject: activeSubject,
         year: normalizedYear,
         examType: examType,
       });
+      if (selectedYearLevel && selectedYearLevel !== "all") {
+        markQueryParams.append("yearLevel", selectedYearLevel);
+      }
+      if (selectedBatch && selectedBatch !== "all") {
+        markQueryParams.append("batch", selectedBatch);
+      }
 
       const marksRes = await serverRequest(
         `${API_BASE_URL}/api/marks/get?${markQueryParams.toString()}`,
@@ -285,6 +303,8 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
     }
   }, [
     selectedClass,
+    selectedYearLevel,
+    selectedBatch,
     activeSubject,
     examType,
     normalizedYear,
@@ -410,6 +430,9 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
     try {
       const payload = {
         class: selectedClass.trim(),
+        course: selectedClass.trim(),
+        yearLevel: selectedYearLevel === "all" ? "১ম বর্ষ" : selectedYearLevel,
+        batch: selectedBatch === "all" ? "" : selectedBatch,
         subject: activeSubject.trim(),
         examType: examType,
         year: normalizedYear,
@@ -573,9 +596,9 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
           </div>
         )}
 
-        {/* ফিল্টার বক্স */}
-        <div className="exam-result-panel grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 bg-surface-tint/60 dark:bg-surface-card p-4 rounded-xl border border-border-soft mb-6">
-          {/* শ্রেণি সিলেক্ট */}
+        {/* ফিল্টার বক্স (শিক্ষাবর্ষ → কোর্স → বর্ষ → ব্যাচ → বিষয় → পরীক্ষা) */}
+        <div className="exam-result-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 bg-surface-tint/60 dark:bg-surface-card p-4 rounded-xl border border-border-soft mb-6">
+          {/* কোর্স সিলেক্ট */}
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-text-body mb-1.5">
               {t("examResults.results.selectClassRequired")}
@@ -586,8 +609,9 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
                 if (!confirmDiscardIfNeeded()) return;
                 const newClass = e.target.value;
                 setSelectedClass(newClass);
+                setSelectedBatch("all");
                 const subs = getOrderedSubjectsForClass(newClass, syllabusMap);
-                setSelectedSubject(subs[0] || "");
+                setSelectedSubject(subs[0] || "কায়দা");
                 resetPageToFirst();
               }}
               className="exam-result-input w-full bg-white dark:bg-surface-subtle border border-slate-300 dark:border-border-soft text-slate-800 dark:text-text-body text-xs sm:text-sm rounded-lg p-2.5 focus:ring-2 focus:ring-accent focus:outline-none"
@@ -607,7 +631,7 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
                   </optgroup>
                 ))
               ) : (
-                <optgroup label="-- আফটার স্কুল মাকতাব বিভাগ ও কোর্স --" className="dark:bg-surface-card">
+                <optgroup label="-- আফটার স্কুল মাকতাব কোর্সসমূহ --" className="dark:bg-surface-card">
                   {MAKTAB_DEPARTMENT_LIST.map((dept) => (
                     <option key={dept} value={dept}>
                       {dept}
@@ -615,6 +639,52 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
                   ))}
                 </optgroup>
               )}
+            </select>
+          </div>
+
+          {/* বর্ষ সিলেক্ট */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-text-body mb-1.5">
+              বর্ষ নির্বাচন করুন *
+            </label>
+            <select
+              value={selectedYearLevel}
+              onChange={(e) => {
+                if (!confirmDiscardIfNeeded()) return;
+                setSelectedYearLevel(e.target.value);
+                resetPageToFirst();
+              }}
+              className="exam-result-input w-full bg-white dark:bg-surface-subtle border border-slate-300 dark:border-border-soft text-slate-800 dark:text-text-body text-xs sm:text-sm rounded-lg p-2.5 focus:ring-2 focus:ring-accent focus:outline-none"
+            >
+              <option value="all">সকল বর্ষ</option>
+              {YEAR_LEVELS.map((yr) => (
+                <option key={yr} value={yr}>
+                  {yr}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* ব্যাচ সিলেক্ট */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-text-body mb-1.5">
+              ব্যাচ / শিফট
+            </label>
+            <select
+              value={selectedBatch}
+              onChange={(e) => {
+                if (!confirmDiscardIfNeeded()) return;
+                setSelectedBatch(e.target.value);
+                resetPageToFirst();
+              }}
+              className="exam-result-input w-full bg-white dark:bg-surface-subtle border border-slate-300 dark:border-border-soft text-slate-800 dark:text-text-body text-xs sm:text-sm rounded-lg p-2.5 focus:ring-2 focus:ring-accent focus:outline-none"
+            >
+              <option value="all">সকল ব্যাচ</option>
+              {getMaktabBatchOptions(selectedClass).map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
+                </option>
+              ))}
             </select>
           </div>
 

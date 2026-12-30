@@ -163,69 +163,64 @@ export default function Sidebar({ initialUser = null }) {
 
     {
       id: "academics",
-      title: "শিক্ষা কার্যক্রম",
-      icon: "📚",
+      title: "পরীক্ষা ও ফলাফল",
+      icon: "📝",
       lucideIcon: <GraduationCap className="w-5 h-5" />,
       roles: ["admin", "teacher"],
       permissions: ["manage_academics"],
       dropdown: [
         {
-          title: "পরীক্ষা ও ফলাফল",
+          title: "পরীক্ষা",
           submenu: [
             {
-              title: "পরীক্ষা",
+              title: "পরীক্ষা রুটিন",
+              href: "/dashboard/shared/academics/exam-results/exam/routine",
+            },
+            {
+              title: "উপস্থিতি স্বাক্ষরপত্র",
+              href: "/dashboard/shared/academics/exam-results/exam/attendance-sheet",
+            },
+            {
+              title: "এডমিট কার্ড",
+              href: "/dashboard/shared/academics/exam-results/exam/admit-card",
+            },
+            {
+              title: "সীট প্ল্যান",
               submenu: [
                 {
-                  title: "পরীক্ষা রুটিন",
-                  href: "/dashboard/shared/academics/exam-results/exam/routine",
+                  title: "সীট এন্ট্রি",
+                  href: "/dashboard/shared/academics/exam-results/exam/seat-plan/seat-entry",
                 },
                 {
-                  title: "উপস্থিতি স্বাক্ষরপত্র",
-                  href: "/dashboard/shared/academics/exam-results/exam/attendance-sheet",
+                  title: "হল ভিত্তিক ছাত্র সংখ্যা",
+                  href: "/dashboard/shared/academics/exam-results/exam/seat-plan/Hall&Class-wise-summary",
                 },
                 {
-                  title: "এডমিট কার্ড",
-                  href: "/dashboard/shared/academics/exam-results/exam/admit-card",
+                  title: "হলের ম্যাপ",
+                  href: "/dashboard/shared/academics/exam-results/exam/seat-plan/hall-map",
                 },
                 {
-                  title: "সীট প্ল্যান",
-                  submenu: [
-                    {
-                      title: "সীট এন্ট্রি",
-                      href: "/dashboard/shared/academics/exam-results/exam/seat-plan/seat-entry",
-                    },
-                    {
-                      title: "হল ভিত্তিক ছাত্র সংখ্যা",
-                      href: "/dashboard/shared/academics/exam-results/exam/seat-plan/Hall&Class-wise-summary",
-                    },
-                    {
-                      title: "হলের ম্যাপ",
-                      href: "/dashboard/shared/academics/exam-results/exam/seat-plan/hall-map",
-                    },
-                    {
-                      title: "আসন স্টিকার",
-                      href: "/dashboard/shared/academics/exam-results/exam/seat-plan/seat-stickers",
-                    },
-                  ],
+                  title: "আসন স্টিকার",
+                  href: "/dashboard/shared/academics/exam-results/exam/seat-plan/seat-stickers",
                 },
               ],
             },
+          ],
+        },
+        {
+          title: "ফলাফল",
+          submenu: [
             {
-              title: "ফলাফল",
-              submenu: [
-                {
-                  title: "ইনপুট রেজাল্ট",
-                  href: "/dashboard/shared/academics/exam-results/results/input",
-                },
-                {
-                  title: "ক্লাসভিত্তিক ফলাফল",
-                  href: "/dashboard/shared/academics/exam-results/results/class-wise-result",
-                },
-                {
-                  title: "ব্যক্তিগত ফলাফল",
-                  href: "/dashboard/shared/academics/exam-results/results/individual-result",
-                },
-              ],
+              title: "ইনপুট রেজাল্ট",
+              href: "/dashboard/shared/academics/exam-results/results/input",
+            },
+            {
+              title: "কোর্সভিত্তিক ফলাফল",
+              href: "/dashboard/shared/academics/exam-results/results/class-wise-result",
+            },
+            {
+              title: "ব্যক্তিগত ফলাফল",
+              href: "/dashboard/shared/academics/exam-results/results/individual-result",
             },
           ],
         },

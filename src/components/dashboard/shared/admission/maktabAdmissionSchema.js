@@ -1,5 +1,13 @@
 import siteConfig from "@/config/siteConfig";
 
+export const MAKTAB_YEAR_LEVELS = [
+  "১ম বর্ষ",
+  "২য় বর্ষ",
+  "৩য় বর্ষ",
+  "৪র্থ বর্ষ",
+  "৫ম বর্ষ",
+];
+
 export const MAKTAB_DEPARTMENTS = [
   { id: "after_school_maktab", label: "আফটার স্কুল মাকতাব" },
   { id: "after_school_hifz", label: "আফটার স্কুল হিফজ" },
@@ -106,8 +114,9 @@ export function createInitialMaktabAdmissionData() {
     currentClass: "",
     classPosition: "",
 
-    // Section 3: যে বিভাগ ও কোর্সে পড়তে আগ্রহী
+    // Section 3: যে বিভাগ ও কোর্সে পড়তে আগ্রহী ও বর্ষ
     interestedDepartments: [],
+    yearLevel: "১ম বর্ষ",
 
     // Section 4: যে ব্যাচে পড়তে আগ্রহী
     selectedBatches: {
@@ -176,6 +185,7 @@ export function hydrateMaktabAdmissionData(raw = {}) {
     currentSchool: raw.currentSchool || raw.previousInstitutionName || "",
     currentClass: raw.currentClass || raw.previousClass || "",
     interestedDepartments: Array.from(new Set(legacyDepts)),
+    yearLevel: raw.yearLevel || base.yearLevel,
     selectedBatches: {
       afterSchoolMaktab: Array.isArray(raw.selectedBatches?.afterSchoolMaktab)
         ? raw.selectedBatches.afterSchoolMaktab

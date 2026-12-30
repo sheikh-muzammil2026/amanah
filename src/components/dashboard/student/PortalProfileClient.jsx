@@ -379,7 +379,10 @@ export default function PortalAdmissionProfilePage({
                     ভর্তি নং: {student.admissionNo || student.studentId || "—"}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-white/10 border border-white/20 font-bold print:bg-slate-100 print:text-slate-900">
-                    বিভাগ: {student.department || student.division || "—"}
+                    কোর্স: {student.department || student.division || "—"}
+                  </span>
+                  <span className="px-3 py-1 rounded-xl bg-white/10 border border-white/20 font-bold print:bg-slate-100 print:text-slate-900">
+                    বর্ষ: {student.yearLevel || "১ম বর্ষ"}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-white/10 border border-white/20 font-bold print:bg-slate-100 print:text-slate-900">
                     ব্যাচ/শিফট:{" "}
@@ -421,8 +424,8 @@ export default function PortalAdmissionProfilePage({
                 <InfoItem label="লিঙ্গ" value={student.gender} />
                 <div className="col-span-2">
                   <InfoItem
-                    label="ভর্তিকৃত বিভাগ / কোর্স"
-                    value={student.department || student.division}
+                    label="ভর্তিকৃত কোর্স ও বর্ষ"
+                    value={`${student.department || student.division || "—"} (${student.yearLevel || "১ম বর্ষ"})`}
                   />
                 </div>
                 <div className="col-span-2">

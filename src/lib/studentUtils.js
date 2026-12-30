@@ -190,6 +190,16 @@ export const getClassOptions = (
   return [];
 };
 
+export const YEAR_LEVELS = [
+  "১ম বর্ষ",
+  "২য় বর্ষ",
+  "৩য় বর্ষ",
+  "৪র্থ বর্ষ",
+  "৫ম বর্ষ",
+];
+
+export const DEFAULT_YEAR_LEVEL = "১ম বর্ষ";
+
 export const MAKTAB_DEPARTMENT_LIST = [
   "আফটার স্কুল মাকতাব",
   "আফটার স্কুল হিফজ",
@@ -279,6 +289,7 @@ export const getMaktabStudentSummary = (student) => {
       fullName: "N/A",
       departments: [],
       departmentLabel: "নির্ধারিত নয়",
+      yearLevel: DEFAULT_YEAR_LEVEL,
       batches: [],
       batchLabel: "—",
       studentStatus: "নতুন",
@@ -319,6 +330,7 @@ export const getMaktabStudentSummary = (student) => {
     departments,
     departmentLabel:
       departments.length > 0 ? departments.join(", ") : "আফটার স্কুল মাকতাব",
+    yearLevel: String(student.yearLevel || DEFAULT_YEAR_LEVEL).trim(),
     batches,
     batchLabel: batches.length > 0 ? batches.join(", ") : "—",
     studentStatus,
@@ -368,6 +380,7 @@ export const getStudentClassDetails = (
       divisionKey: deptText.includes("হিফজ") ? "hifz" : "maktab",
       divisionName: deptText,
       department: deptText,
+      yearLevel: String(student.yearLevel || DEFAULT_YEAR_LEVEL).trim(),
       batch: batchText || "—",
       className: batchText || student.currentClass || deptText,
       type: student.studentStatus || student.admissionType || "নতুন",

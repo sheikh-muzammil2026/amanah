@@ -547,7 +547,7 @@ export default function FinanceDashboard({
     ) {
       triggerNotification(
         "error",
-        "শিক্ষার্থীর আইডি, নাম এবং ক্লাসের নাম পূরণ করা আবশ্যক।",
+        "শিক্ষার্থীর ভর্তি নং/আইডি, নাম এবং কোর্সের নাম পূরণ করা আবশ্যক।",
       );
       return;
     }

@@ -373,10 +373,11 @@ function VoucherMonochromePdfCopy({ tx, copyType, baseUrl = "" }) {
         : "") ||
       "";
     const dept = tx.department || tx.className || "";
+    const yr = tx.yearLevel ? ` (${tx.yearLevel})` : "";
     const batch = tx.batch && tx.batch !== "—" ? ` • ${tx.batch}` : "";
     subInfo = stId
-      ? `ভর্তি নং: ${stId}${dept ? ` • ${dept}` : ""}${batch}`
-      : `${dept}${batch}`;
+      ? `ভর্তি নং: ${stId}${dept ? ` • ${dept}${yr}` : ""}${batch}`
+      : `${dept}${yr}${batch}`;
   } else {
     displayName =
       tx.donorName ||
@@ -482,7 +483,7 @@ function VoucherMonochromePdfCopy({ tx, copyType, baseUrl = "" }) {
                   </View>
                   <View style={styles.metaRowLast}>
                     <Text style={styles.metaMuted}>
-                      {isStudent ? "আইডি ও শ্রেণি: " : "ধরন: "}
+                      {isStudent ? "ভর্তি নং ও কোর্স: " : "ধরন: "}
                       {subInfo || "সাধারণ"}
                     </Text>
                     <Text style={styles.metaMuted}>

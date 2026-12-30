@@ -160,14 +160,14 @@ export function IdCardFront({ student }) {
               </span>
             </div>
 
-            {/* বিভাগ / কোর্স */}
+            {/* কোর্স ও বর্ষ */}
             <div className="flex items-center">
               <span className="w-[55px] font-bold text-danger shrink-0">
-                Dept.
+                Course
               </span>
               <span className="font-bold text-danger mr-1">:</span>
               <span className="font-semibold text-black flex-1 truncate">
-                {details.department || details.divisionName}
+                {details.department || details.divisionName} ({details.yearLevel || "১ম বর্ষ"})
               </span>
             </div>
 

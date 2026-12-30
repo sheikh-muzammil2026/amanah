@@ -538,9 +538,10 @@ export function resolveVoucherParty(tx, parsePayerName) {
 
   const admissionRef = tx?.admissionNo || tx?.studentId || parsed.studentId || "N/A";
   const deptLabel = tx?.department || tx?.className || "";
+  const yearLevelLabel = tx?.yearLevel ? ` (${tx.yearLevel})` : "";
   const batchLabel = tx?.batch && tx.batch !== "—" ? ` • ব্যাচ: ${tx.batch}` : "";
   const subInfo = isStudent
-    ? `ভর্তি নং: ${admissionRef}${deptLabel ? ` • ${deptLabel}` : ""}${batchLabel}`
+    ? `ভর্তি নং: ${admissionRef}${deptLabel ? ` • ${deptLabel}${yearLevelLabel}` : ""}${batchLabel}`
     : "দাতা / অনুদানকারী";
 
   return {

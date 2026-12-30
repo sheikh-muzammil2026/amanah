@@ -215,6 +215,7 @@ export default function IncomeEntry({
             admissionNo: ledger.student?.admissionNo || ledger.student?.studentId || prev.admissionNo || "",
             studentName: ledger.student?.name || prev.studentName,
             department: ledger.student?.department || ledger.student?.division || prev.department || "",
+            yearLevel: ledger.student?.yearLevel || prev.yearLevel || "১ম বর্ষ",
             batch: ledger.student?.batch || prev.batch || "",
             className: ledger.student?.department || ledger.student?.className || prev.className,
           }));
@@ -262,6 +263,7 @@ export default function IncomeEntry({
       admissionNo: student.admissionNo || student.studentId,
       studentName: student.name,
       department: student.department || student.division || "",
+      yearLevel: student.yearLevel || "১ম বর্ষ",
       batch: student.batch || "",
       className: student.department || student.className,
     }));
@@ -958,7 +960,8 @@ export default function IncomeEntry({
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                   <span className="px-2 py-0.5 rounded-full bg-white border border-border-soft text-primary">
                     ভর্তি নং: {studentLedger.student.admissionNo || studentLedger.student.studentId} •{" "}
-                    {studentLedger.student.department || studentLedger.student.className}
+                    {studentLedger.student.department || studentLedger.student.className} •{" "}
+                    {studentLedger.student.yearLevel || "১ম বর্ষ"}
                     {studentLedger.student.batch && studentLedger.student.batch !== "—"
                       ? ` (${studentLedger.student.batch})`
                       : ""}

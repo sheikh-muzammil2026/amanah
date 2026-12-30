@@ -41,6 +41,8 @@ import PrintSocialFooter from "@/components/print/PrintSocialFooter";
 import useUrlPagination from "@/hooks/useUrlPagination";
 import {
   MAKTAB_DEPARTMENT_LIST,
+  YEAR_LEVELS,
+  getMaktabBatchOptions,
   toLocalizedDigits,
 } from "@/lib/studentUtils";
 import { useReactToPrint } from "react-to-print";
@@ -87,6 +89,8 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
       ? MAKTAB_DEPARTMENT_LIST[0] || "আফটার স্কুল মাকতাব"
       : assignedClassNames[0] || "",
   );
+  const [selectedYearLevel, setSelectedYearLevel] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
   const [notAssignedError, setNotAssignedError] = useState(false);
   const [examType, setExamType] = useState("term1");
   const [year, setYear] = useState(siteConfig.academicSession.currentBn);
@@ -166,6 +170,12 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
         page: isCombinedExam ? "1" : String(currentPage),
         limit: isCombinedExam ? "1000" : String(currentLimit),
       });
+      if (selectedYearLevel && selectedYearLevel !== "all") {
+        queryParams.append("yearLevel", selectedYearLevel);
+      }
+      if (selectedBatch && selectedBatch !== "all") {
+        queryParams.append("batch", selectedBatch);
+      }
 
       const res = await serverRequest(
         `${API_BASE_URL}/api/results/class?${queryParams.toString()}`,
@@ -234,6 +244,8 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
     }
   }, [
     selectedClass,
+    selectedYearLevel,
+    selectedBatch,
     year,
     apiExamType,
     isCombinedExam,
@@ -1551,7 +1563,7 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
             </div>
           </div>
 
-          <div className="exam-result-panel grid grid-cols-1 sm:grid-cols-3 gap-4 bg-surface-tint/60 dark:bg-surface-subtle p-4 rounded-xl border border-border-soft mb-6 no-print">
+          <div className="exam-result-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 bg-surface-tint/60 dark:bg-surface-subtle p-4 rounded-xl border border-border-soft mb-6 no-print">
             <div>
               <label className="block text-xs font-bold text-slate-700 dark:text-text-body mb-1.5">
                 {t("examResults.common.class")}
@@ -1561,6 +1573,7 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
                 disabled={isUnassignedTeacher}
                 onChange={(e) => {
                   setSelectedClass(e.target.value);
+                  setSelectedBatch("all");
                   resetPageToFirst();
                 }}
                 className="exam-result-input w-full bg-white dark:bg-surface-card border border-slate-300 dark:border-border-soft text-slate-800 dark:text-text-body text-xs sm:text-sm rounded-lg p-2.5 focus:ring-2 focus:ring-accent focus:outline-none disabled:opacity-60"
@@ -1569,11 +1582,11 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
                   assignedClassNames.length > 0 ? (
                     assignedClassNames.map((cls) => (
                       <option key={cls} value={cls}>
-                        {localizeClassName(cls, language)} (অ্যাসাইনকৃত শ্রেণি)
+                        {localizeClassName(cls, language)} (অ্যাসাইনকৃত কোর্স)
                       </option>
                     ))
                   ) : (
-                    <option value="">কোনো শ্রেণি অ্যাসাইন করা নেই</option>
+                    <option value="">কোনো কোর্স অ্যাসাইন করা নেই</option>
                   )
                 ) : Object.keys(syllabusCategories).length > 0 ? (
                   Object.entries(syllabusCategories).map(([dept, classes]) => (
@@ -1586,7 +1599,7 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
                     </optgroup>
                   ))
                 ) : (
-                  <optgroup label="-- আফটার স্কুল মাকতাব বিভাগ ও কোর্স --">
+                  <optgroup label="-- আফটার স্কুল মাকতাব কোর্সসমূহ --">
                     {MAKTAB_DEPARTMENT_LIST.map((dept) => (
                       <option key={dept} value={dept}>
                         {dept}
@@ -1594,6 +1607,48 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
                     ))}
                   </optgroup>
                 )}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-text-body mb-1.5">
+                বর্ষ (Year Level)
+              </label>
+              <select
+                value={selectedYearLevel}
+                onChange={(e) => {
+                  setSelectedYearLevel(e.target.value);
+                  resetPageToFirst();
+                }}
+                className="exam-result-input w-full bg-white dark:bg-surface-card border border-slate-300 dark:border-border-soft text-slate-800 dark:text-text-body text-xs sm:text-sm rounded-lg p-2.5 focus:ring-2 focus:ring-accent focus:outline-none"
+              >
+                <option value="all">সকল বর্ষ</option>
+                {YEAR_LEVELS.map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 dark:text-text-body mb-1.5">
+                ব্যাচ / শিফট
+              </label>
+              <select
+                value={selectedBatch}
+                onChange={(e) => {
+                  setSelectedBatch(e.target.value);
+                  resetPageToFirst();
+                }}
+                className="exam-result-input w-full bg-white dark:bg-surface-card border border-slate-300 dark:border-border-soft text-slate-800 dark:text-text-body text-xs sm:text-sm rounded-lg p-2.5 focus:ring-2 focus:ring-accent focus:outline-none"
+              >
+                <option value="all">সকল ব্যাচ</option>
+                {getMaktabBatchOptions(selectedClass).map((slot) => (
+                  <option key={slot} value={slot}>
+                    {slot}
+                  </option>
+                ))}
               </select>
             </div>
 

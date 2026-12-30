@@ -20,7 +20,12 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { serverRequest } from "@/lib/serverActionClient";
-import { MAKTAB_DEPARTMENT_LIST as CLASS_ORDER } from "@/lib/studentUtils";
+import {
+  MAKTAB_DEPARTMENT_LIST,
+  YEAR_LEVELS,
+  SESSION_YEARS,
+  getMaktabBatchOptions,
+} from "@/lib/studentUtils";
 import DueVoucherHtmlLayout from "@/components/print/DueVoucherHtmlLayout";
 import { useReliablePrint } from "@/components/print/VoucherSharedParts";
 import {
@@ -58,8 +63,11 @@ export default function DueVoucherTab({
   getAuthHeaders,
   showToast,
 }) {
-  // Directory Filters
-  const [selectedClass, setSelectedClass] = useState("all");
+  // Directory Filters (After School Maktab: শিক্ষাবর্ষ → কোর্স → বর্ষ → ব্যাচ)
+  const [selectedSession, setSelectedSession] = useState("all");
+  const [selectedCourse, setSelectedCourse] = useState("all");
+  const [selectedYearLevel, setSelectedYearLevel] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [issueDate, setIssueDate] = useState(() => getTodayIsoDate());
   const [onlyWithDue, setOnlyWithDue] = useState(true);
@@ -148,8 +156,17 @@ export default function DueVoucherTab({
         date: issueDate,
         onlyWithDue: String(onlyWithDue),
       });
-      if (selectedClass && selectedClass !== "all") {
-        params.set("class", selectedClass);
+      if (selectedSession && selectedSession !== "all") {
+        params.set("sessionYear", selectedSession);
+      }
+      if (selectedCourse && selectedCourse !== "all") {
+        params.set("course", selectedCourse);
+      }
+      if (selectedYearLevel && selectedYearLevel !== "all") {
+        params.set("yearLevel", selectedYearLevel);
+      }
+      if (selectedBatch && selectedBatch !== "all") {
+        params.set("batch", selectedBatch);
       }
       if (searchQuery.trim()) {
         params.set("search", searchQuery.trim());
@@ -169,7 +186,15 @@ export default function DueVoucherTab({
     } finally {
       setListLoading(false);
     }
-  }, [selectedClass, searchQuery, issueDate, onlyWithDue]);
+  }, [
+    selectedSession,
+    selectedCourse,
+    selectedYearLevel,
+    selectedBatch,
+    searchQuery,
+    issueDate,
+    onlyWithDue,
+  ]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -736,17 +761,74 @@ export default function DueVoucherTab({
 
           <div>
             <label className="text-[11px] font-bold text-slate-600 block mb-1">
-              শ্রেণি অনুযায়ী ফিল্টার
+              শিক্ষাবর্ষ
             </label>
             <select
-              value={selectedClass}
-              onChange={(e) => setSelectedClass(e.target.value)}
+              value={selectedSession}
+              onChange={(e) => setSelectedSession(e.target.value)}
               className="px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold w-full bg-white focus:outline-none focus:border-accent"
             >
-              <option value="all">সকল শ্রেণি</option>
-              {CLASS_ORDER.map((cls) => (
-                <option key={cls} value={cls}>
-                  {cls}
+              <option value="all">সকল শিক্ষাবর্ষ</option>
+              {SESSION_YEARS.map((yr) => (
+                <option key={yr} value={yr}>
+                  {yr}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[11px] font-bold text-slate-600 block mb-1">
+              কোর্স অনুযায়ী ফিল্টার
+            </label>
+            <select
+              value={selectedCourse}
+              onChange={(e) => {
+                setSelectedCourse(e.target.value);
+                setSelectedBatch("all");
+              }}
+              className="px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold w-full bg-white focus:outline-none focus:border-accent"
+            >
+              <option value="all">সকল কোর্স</option>
+              {MAKTAB_DEPARTMENT_LIST.map((course) => (
+                <option key={course} value={course}>
+                  {course}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[11px] font-bold text-slate-600 block mb-1">
+              বর্ষ (Year Level)
+            </label>
+            <select
+              value={selectedYearLevel}
+              onChange={(e) => setSelectedYearLevel(e.target.value)}
+              className="px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold w-full bg-white focus:outline-none focus:border-accent"
+            >
+              <option value="all">সকল বর্ষ</option>
+              {YEAR_LEVELS.map((yr) => (
+                <option key={yr} value={yr}>
+                  {yr}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
+            <label className="text-[11px] font-bold text-slate-600 block mb-1">
+              ব্যাচ / শিফট
+            </label>
+            <select
+              value={selectedBatch}
+              onChange={(e) => setSelectedBatch(e.target.value)}
+              className="px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold w-full bg-white focus:outline-none focus:border-accent"
+            >
+              <option value="all">সকল ব্যাচ</option>
+              {getMaktabBatchOptions(selectedCourse).map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
                 </option>
               ))}
             </select>
@@ -839,11 +921,13 @@ export default function DueVoucherTab({
                         )}
                       </div>
                       <div className="text-[11px] text-slate-500 flex flex-wrap items-center gap-1.5">
-                        <span>{item.student.className}</span>
-                        {item.student.roll && (
-                          <span>• রোল {formatBanglaNumber(item.student.roll)}</span>
+                        <span>{item.student.department || item.student.className}</span>
+                        <span className="font-bold text-sky-700">
+                          • {item.student.yearLevel || "১ম বর্ষ"}
+                        </span>
+                        {item.student.batch && item.student.batch !== "—" && (
+                          <span>• ব্যাচ: {item.student.batch}</span>
                         )}
-                        <span>• {item.student.residentialType}</span>
                       </div>
                       <div className="flex flex-wrap gap-1 pt-0.5">
                         {item.summary.dueMonthsCount > 0 && (
@@ -914,9 +998,14 @@ export default function DueVoucherTab({
                       )}
                     </div>
                     <p className="text-[11px] text-slate-500 mt-0.5">
-                      শ্রেণি: {selectedLedger.student.className} • {selectedLedger.student.residentialType} • মাসিক হার: ৳
+                      কোর্স: {selectedLedger.student.department || selectedLedger.student.className} •{" "}
+                      {selectedLedger.student.yearLevel || "১ম বর্ষ"}
+                      {selectedLedger.student.batch && selectedLedger.student.batch !== "—"
+                        ? ` • ব্যাচ: ${selectedLedger.student.batch}`
+                        : ""}{" "}
+                      • মাসিক হার: ৳
                       {formatBanglaNumber(
-                        (selectedLedger.rates?.expectedMonthlyTotal || 0).toLocaleString(
+                        (selectedLedger.rates?.monthlyTuition || selectedLedger.rates?.expectedMonthlyTotal || 0).toLocaleString(
                           "bn-BD",
                         ),
                       )}

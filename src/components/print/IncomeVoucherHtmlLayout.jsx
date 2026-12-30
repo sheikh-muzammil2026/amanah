@@ -315,11 +315,11 @@ function VoucherMonochromeCopy({
                     </div>
                   </div>
 
-                  {/* Row 3: আইডি ও শ্রেণি (or ধরন) | মাধ্যম */}
+                  {/* Row 3: ভর্তি নং ও কোর্স (or ধরন) | মাধ্যম */}
                   <div className="grid grid-cols-12 gap-1 items-baseline">
                     <div className="col-span-8 truncate">
                       <span style={{ color: "#333333" }}>
-                        {isStudent ? "আইডি ও শ্রেণি: " : "ধরন: "}
+                        {isStudent ? "ভর্তি নং ও কোর্স: " : "ধরন: "}
                       </span>
                       <span className="font-bold text-black">{subInfo}</span>
                     </div>

@@ -8,6 +8,7 @@ import { serverRequest } from "@/lib/serverActionClient";
 import {
   MAKTAB_DEPARTMENTS,
   MAKTAB_BATCH_COLUMNS,
+  MAKTAB_YEAR_LEVELS,
 } from "@/components/dashboard/shared/admission/maktabAdmissionSchema";
 
 export default function MaktabAdmissionPage1({
@@ -471,6 +472,38 @@ export default function MaktabAdmissionPage1({
                 </label>
               );
             })}
+          </div>
+          {/* বর্ষ (Year Level: ১ম বর্ষ – ৫ম বর্ষ) */}
+          <div className="px-3 pb-3 pt-2 border-t border-slate-200 bg-slate-50/70 flex flex-wrap items-center gap-2.5 text-xs">
+            <span className="font-black text-[#0E2A4A] shrink-0">
+              ভর্তিচ্ছু বর্ষ (Year Level):
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {MAKTAB_YEAR_LEVELS.map((yr) => {
+                const isSelected = (formData.yearLevel || "১ম বর্ষ") === yr;
+                return (
+                  <label
+                    key={yr}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded border transition-colors cursor-pointer select-none ${
+                      isSelected
+                        ? "bg-[#0E2A4A] text-white border-[#0E2A4A] font-bold"
+                        : "bg-white text-slate-800 border-slate-300 font-semibold hover:bg-slate-100"
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="yearLevel"
+                      value={yr}
+                      checked={isSelected}
+                      disabled={readOnly}
+                      onChange={() => onFieldChange("yearLevel", yr)}
+                      className="w-3 h-3 accent-[#C79A3E] cursor-pointer"
+                    />
+                    <span>{yr}</span>
+                  </label>
+                );
+              })}
+            </div>
           </div>
         </div>
 

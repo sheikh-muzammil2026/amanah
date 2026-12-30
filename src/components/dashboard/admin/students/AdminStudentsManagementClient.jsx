@@ -95,6 +95,7 @@ function StudentsContent() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSession, setSelectedSession] = useState("all");
   const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedYearLevel, setSelectedYearLevel] = useState("all");
   const [selectedBatch, setSelectedBatch] = useState("all");
   const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
   const [selectedGender, setSelectedGender] = useState("all");
@@ -122,6 +123,7 @@ function StudentsContent() {
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all") params.append("sessionYear", selectedSession);
       if (selectedDepartment !== "all") params.append("department", selectedDepartment);
+      if (selectedYearLevel !== "all") params.append("yearLevel", selectedYearLevel);
       if (selectedBatch !== "all") params.append("batch", selectedBatch);
       if (selectedStudentStatus !== "all") params.append("studentStatus", selectedStudentStatus);
       if (selectedGender !== "all") params.append("gender", selectedGender);
@@ -160,6 +162,7 @@ function StudentsContent() {
     searchTerm,
     selectedSession,
     selectedDepartment,
+    selectedYearLevel,
     selectedBatch,
     selectedStudentStatus,
     selectedGender,
@@ -224,6 +227,7 @@ function StudentsContent() {
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all") params.append("sessionYear", selectedSession);
       if (selectedDepartment !== "all") params.append("department", selectedDepartment);
+      if (selectedYearLevel !== "all") params.append("yearLevel", selectedYearLevel);
       if (selectedBatch !== "all") params.append("batch", selectedBatch);
       if (selectedStudentStatus !== "all") params.append("studentStatus", selectedStudentStatus);
       if (selectedGender !== "all") params.append("gender", selectedGender);
@@ -355,6 +359,8 @@ function StudentsContent() {
         sessionYears={sessionYears}
         selectedDepartment={selectedDepartment}
         onDepartmentChange={setSelectedDepartment}
+        selectedYearLevel={selectedYearLevel}
+        onYearLevelChange={setSelectedYearLevel}
         selectedBatch={selectedBatch}
         onBatchChange={setSelectedBatch}
         selectedStudentStatus={selectedStudentStatus}
@@ -402,7 +408,7 @@ function StudentsContent() {
                   <tr className="bg-primary-dark text-emerald-100 text-xs tracking-wider font-bold">
                     <th className="py-3.5 px-3.5">ভর্তি নং</th>
                     <th className="py-3.5 px-3.5">নাম</th>
-                    <th className="py-3.5 px-3.5">বিভাগ / কোর্স</th>
+                    <th className="py-3.5 px-3.5">কোর্স ও বর্ষ</th>
                     <th className="py-3.5 px-3.5">ব্যাচ / শিফট</th>
                     <th className="py-3.5 px-3">নতুন / পুরাতন</th>
                     <th className="py-3.5 px-3">লিঙ্গ</th>
@@ -457,7 +463,7 @@ function StudentsContent() {
                         </td>
 
                         <td className="py-3 px-3.5">
-                          <div className="flex flex-wrap gap-1 max-w-[200px]">
+                          <div className="flex flex-wrap gap-1 max-w-[210px]">
                             {summary.departments.length > 0 ? (
                               summary.departments.map((d, i) => (
                                 <span
@@ -472,6 +478,9 @@ function StudentsContent() {
                                 {summary.departmentLabel}
                               </span>
                             )}
+                            <span className="text-[10.5px] font-black bg-sky-50 text-sky-800 border border-sky-200 px-1.5 py-0.5 rounded-md">
+                              {summary.yearLevel}
+                            </span>
                           </div>
                         </td>
 
@@ -731,8 +740,10 @@ function StudentsContent() {
               <div className="p-5 space-y-4 text-xs">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/70">
                   <div>
-                    <span className="text-slate-500 block">বিভাগ / কোর্স</span>
-                    <strong className="text-emerald-950">{summary.departmentLabel}</strong>
+                    <span className="text-slate-500 block">কোর্স ও বর্ষ</span>
+                    <strong className="text-emerald-950">
+                      {summary.departmentLabel} • {summary.yearLevel}
+                    </strong>
                   </div>
                   <div>
                     <span className="text-slate-500 block">ব্যাচ / শিফট</span>
@@ -865,6 +876,7 @@ function StudentsContent() {
             searchTerm,
             selectedSession,
             selectedDepartment,
+            selectedYearLevel,
             selectedBatch,
             selectedStudentStatus,
             selectedGender,

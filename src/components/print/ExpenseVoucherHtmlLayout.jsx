@@ -215,7 +215,7 @@ export default function ExpenseVoucherHtmlLayout({
                       </div>
                       <div className="flex items-baseline">
                         <span className="w-24 text-gray-800 flex-shrink-0">
-                          আইডি ও শ্রেণি:
+                          ভর্তি নং ও কোর্স:
                         </span>
                         <span className="font-bold text-gray-900 flex-1 border-b border-dotted border-gray-400 pb-0.5 truncate font-ubuntu">
                           {tx.studentId || parsed.studentId || "N/A"} (

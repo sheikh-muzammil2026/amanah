@@ -370,17 +370,17 @@ function AttendanceReportContent() {
           <div className="flex items-center gap-2">
             <span className="px-3 py-1 text-[11px] font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 rounded-full flex items-center gap-1.5 border border-emerald-200 dark:border-emerald-800">
               <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
-              দৈনিক শ্রেণি হাজিরা ও উপস্থিতি রিপোর্ট
+              দৈনিক কোর্স ও ব্যাচ হাজিরা ও উপস্থিতি রিপোর্ট
             </span>
             <span className="text-xs text-slate-400 font-medium">
               {siteConfig.name.initials} Attendance System
             </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-            শ্রেণিভিত্তিক শিক্ষার্থী হাজিরা ও রিপোর্ট
+            কোর্স ও ব্যাচভিত্তিক শিক্ষার্থী হাজিরা ও রিপোর্ট
           </h1>
           <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-            শ্রেণি নির্বাচন করে শিক্ষার্থীদের দৈনিক উপস্থিতি, অনুপস্থিতি ও বিলম্বিত হাজিরা সরাসরি এন্ট্রি ও রিপোর্ট পর্যবেক্ষণ করুন।
+            কোর্স ও ব্যাচ নির্বাচন করে শিক্ষার্থীদের দৈনিক উপস্থিতি, অনুপস্থিতি ও বিলম্বিত হাজিরা সরাসরি এন্ট্রি ও রিপোর্ট পর্যবেক্ষণ করুন।
           </p>
         </div>
 

@@ -87,6 +87,7 @@ export default function AdmitCardGenerator() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSession, setSelectedSession] = useState("all");
   const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedYearLevel, setSelectedYearLevel] = useState("all");
   const [selectedBatch, setSelectedBatch] = useState("all");
   const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
   const [selectedGender, setSelectedGender] = useState("all");
@@ -136,6 +137,8 @@ export default function AdmitCardGenerator() {
         params.append("sessionYear", selectedSession);
       if (selectedDepartment !== "all")
         params.append("department", selectedDepartment);
+      if (selectedYearLevel !== "all")
+        params.append("yearLevel", selectedYearLevel);
       if (selectedBatch !== "all") params.append("batch", selectedBatch);
       if (selectedStudentStatus !== "all")
         params.append("studentStatus", selectedStudentStatus);
@@ -170,6 +173,7 @@ export default function AdmitCardGenerator() {
     searchTerm,
     selectedSession,
     selectedDepartment,
+    selectedYearLevel,
     selectedBatch,
     selectedStudentStatus,
     selectedGender,
@@ -337,6 +341,8 @@ export default function AdmitCardGenerator() {
           sessionYears={sessionYears}
           selectedDepartment={selectedDepartment}
           onDepartmentChange={setSelectedDepartment}
+          selectedYearLevel={selectedYearLevel}
+          onYearLevelChange={setSelectedYearLevel}
           selectedBatch={selectedBatch}
           onBatchChange={setSelectedBatch}
           selectedStudentStatus={selectedStudentStatus}

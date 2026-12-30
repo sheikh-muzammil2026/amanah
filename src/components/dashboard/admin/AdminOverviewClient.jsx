@@ -482,7 +482,7 @@ export default function AdminDashboardOverview({ initialData = {} }) {
               </div>
             ) : data?.students?.classDistribution?.length === 0 ? (
               <div className="py-12 text-center text-slate-400 text-xs">
-                কোনো শ্রেণির শিক্ষার্থী তথ্য পাওয়া যায়নি।
+                কোনো কোর্সের শিক্ষার্থী তথ্য পাওয়া যায়নি।
               </div>
             ) : (
               <div className="space-y-2 sm:space-y-2.5 max-h-[320px] sm:max-h-[350px] overflow-y-auto pr-1">
@@ -528,6 +528,222 @@ export default function AdminDashboardOverview({ initialData = {} }) {
           </div>
         </div>
       </div>
+
+      {/* ----------------- ৩.৫ ROW 2.5: মাসিক ফি ও বকেয়া সার্ভে (Unique SVG Donut + Course Mini-Ring Matrix) ----------------- */}
+      {(() => {
+        const survey = data?.finance?.monthlyFeeSurvey || {
+          monthLabel: data?.finance?.month?.monthLabel || fallbackMonthLabel,
+          totalStudents: data?.students?.totalActiveApproved || 0,
+          paidCount: 0,
+          unpaidCount: data?.students?.totalActiveApproved || 0,
+          collectionRate: 0,
+          estimatedDueAmount: 0,
+          courseBreakdown: [],
+        };
+        const radius = 64;
+        const circumference = 2 * Math.PI * radius;
+        const paidPct = Math.max(0, Math.min(100, survey.collectionRate || 0));
+        const paidDash = (paidPct / 100) * circumference;
+        const unpaidDash = Math.max(0, circumference - paidDash);
+
+        return (
+          <div className="bg-white p-4 sm:p-6 rounded-2xl border border-border-soft/40 shadow-xs space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                  <span className="text-accent">🍩</span>
+                  <span>
+                    চলতি মাসের ফি ও বকেয়া সার্ভে ({survey.monthLabel})
+                  </span>
+                </h3>
+                <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
+                  মোট সক্রিয় শিক্ষার্থীর মধ্যে কতজন এই মাসে বেতন দিয়েছেন এবং কতজন এখনো বাকি রইলেন — কোর্সভিত্তিক লাইভ চিত্র
+                </p>
+              </div>
+              <Link
+                href="/dashboard/accountant/finance"
+                className="text-xs font-bold text-accent hover:underline inline-flex items-center gap-1 shrink-0 self-start sm:self-auto"
+              >
+                <span>বকেয়া ভাউচার ও তালিকা</span>
+                <ChevronRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              {/* Left (5 Cols): Interactive SVG Donut / Radial Ring Chart */}
+              <div className="lg:col-span-5 flex flex-col sm:flex-row items-center justify-center gap-5 bg-slate-50/80 rounded-2xl p-4 sm:p-5 border border-slate-200/70">
+                <div className="relative w-40 h-40 shrink-0 flex items-center justify-center">
+                  <svg
+                    viewBox="0 0 160 160"
+                    className="w-full h-full -rotate-90"
+                    role="img"
+                    aria-label="মাসিক ফি পরিশোধ বনাম বকেয়া ডোনাট চার্ট"
+                  >
+                    {/* Base Unpaid Ring */}
+                    <circle
+                      cx="80"
+                      cy="80"
+                      r={radius}
+                      fill="none"
+                      stroke="#FFE4E6"
+                      strokeWidth="18"
+                    />
+                    {/* Unpaid Segment Accent */}
+                    {survey.unpaidCount > 0 && (
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r={radius}
+                        fill="none"
+                        stroke="#E11D48"
+                        strokeWidth="18"
+                        strokeDasharray={`${unpaidDash} ${circumference}`}
+                        strokeDashoffset={-paidDash}
+                        strokeLinecap="butt"
+                      />
+                    )}
+                    {/* Paid Segment */}
+                    {survey.paidCount > 0 && (
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r={radius}
+                        fill="none"
+                        stroke="#059669"
+                        strokeWidth="18"
+                        strokeDasharray={`${paidDash} ${circumference}`}
+                        strokeDashoffset="0"
+                        strokeLinecap="butt"
+                      />
+                    )}
+                  </svg>
+                  <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-3">
+                    <span className="text-2xl font-black text-slate-900 font-ubuntu leading-none">
+                      {toBengaliDigits(paidPct)}%
+                    </span>
+                    <span className="text-[10px] font-bold text-emerald-700 mt-1">
+                      আদায় সম্পন্ন
+                    </span>
+                    <span className="text-[10.5px] font-black text-rose-600 mt-0.5">
+                      বাকি: {toBengaliDigits(survey.unpaidCount)} জন
+                    </span>
+                  </div>
+                </div>
+
+                <div className="flex-1 w-full space-y-2.5 text-xs">
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200">
+                    <span className="font-bold text-slate-600">মোট সক্রিয় শিক্ষার্থী</span>
+                    <span className="font-black text-slate-900 font-ubuntu">
+                      {toBengaliDigits(survey.totalStudents)} জন
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                    <span className="flex items-center gap-1.5 font-bold text-emerald-900">
+                      <span className="w-2.5 h-2.5 rounded-full bg-emerald-600" />
+                      পরিশোধ করেছেন
+                    </span>
+                    <span className="font-black text-emerald-800 font-ubuntu">
+                      {toBengaliDigits(survey.paidCount)} জন
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-rose-50/80 border border-rose-200">
+                    <span className="flex items-center gap-1.5 font-bold text-rose-900">
+                      <span className="w-2.5 h-2.5 rounded-full bg-rose-600" />
+                      এই মাসে বাকি রইল
+                    </span>
+                    <span className="font-black text-rose-700 font-ubuntu">
+                      {toBengaliDigits(survey.unpaidCount)} জন
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right (7 Cols): Course-wise Radial Mini-Ring Breakdown (দিল বনাম বাকি) */}
+              <div className="lg:col-span-7 space-y-3">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-black text-slate-800">
+                    কোর্সভিত্তিক ফি আদায় বনাম বকেয়া
+                  </span>
+                  <div className="flex items-center gap-3 text-[11px] font-bold">
+                    <span className="flex items-center gap-1 text-emerald-700">
+                      <span className="w-2 h-2 rounded-full bg-emerald-600" />
+                      দিয়েছেন
+                    </span>
+                    <span className="flex items-center gap-1 text-rose-700">
+                      <span className="w-2 h-2 rounded-full bg-rose-500" />
+                      বাকি
+                    </span>
+                  </div>
+                </div>
+
+                {survey.courseBreakdown?.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[260px] overflow-y-auto pr-1">
+                    {survey.courseBreakdown.map((course) => {
+                      const miniR = 16;
+                      const miniC = 2 * Math.PI * miniR;
+                      const miniPaid =
+                        ((course.paidPercentage || 0) / 100) * miniC;
+                      return (
+                        <div
+                          key={course.courseName}
+                          className="p-3 rounded-xl border border-slate-200/80 bg-slate-50/50 hover:bg-surface-tint/40 transition-colors flex items-center gap-3"
+                        >
+                          <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
+                            <svg
+                              viewBox="0 0 40 40"
+                              className="w-full h-full -rotate-90"
+                            >
+                              <circle
+                                cx="20"
+                                cy="20"
+                                r={miniR}
+                                fill="none"
+                                stroke="#FDA4AF"
+                                strokeWidth="4.5"
+                              />
+                              <circle
+                                cx="20"
+                                cy="20"
+                                r={miniR}
+                                fill="none"
+                                stroke="#059669"
+                                strokeWidth="4.5"
+                                strokeDasharray={`${miniPaid} ${miniC}`}
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                            <span className="absolute text-[9.5px] font-black text-slate-800 font-ubuntu">
+                              {toBengaliDigits(course.paidPercentage)}%
+                            </span>
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <p className="text-xs font-black text-slate-900 truncate">
+                              {course.courseName}
+                            </p>
+                            <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] font-bold">
+                              <span className="text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">
+                                দিয়েছেন: {toBengaliDigits(course.paidCount)}
+                              </span>
+                              <span className="text-rose-700 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">
+                                বাকি: {toBengaliDigits(course.unpaidCount)}
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="py-10 text-center rounded-xl border border-dashed border-slate-200 text-xs text-slate-400">
+                    কোনো কোর্সের মাসিক ফি সার্ভে তথ্য পাওয়া যায়নি।
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ----------------- ৪. ROW 3: শিক্ষক হাজিরা স্ন্যাপশট ও সাম্প্রতিক আর্থিক ভাউচার ----------------- */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">

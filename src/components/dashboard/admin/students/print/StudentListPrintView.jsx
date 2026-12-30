@@ -44,6 +44,12 @@ const StudentListPrintView = forwardRef(function StudentListPrintView(
         value: activeFilters.selectedDepartment,
       });
     }
+    if (
+      activeFilters.selectedYearLevel &&
+      activeFilters.selectedYearLevel !== "all"
+    ) {
+      parts.push({ label: "বর্ষ", value: activeFilters.selectedYearLevel });
+    }
     if (activeFilters.selectedBatch && activeFilters.selectedBatch !== "all") {
       parts.push({ label: "ব্যাচ / শিফট", value: activeFilters.selectedBatch });
     }
@@ -220,7 +226,8 @@ const StudentListPrintView = forwardRef(function StudentListPrintView(
                   </div>
                 </td>
                 <td className="border border-slate-300 px-2 py-1 font-semibold">
-                  {s.departmentLabel}
+                  <div>{s.departmentLabel}</div>
+                  <div className="text-[9.5px] text-slate-600">{s.yearLevel}</div>
                 </td>
                 <td className="border border-slate-300 px-2 py-1">
                   {s.batchLabel}

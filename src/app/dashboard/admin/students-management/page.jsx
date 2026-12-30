@@ -13,6 +13,7 @@ export default async function Page({ searchParams }) {
         limit: resolvedSearchParams["limit"] || 20,
         page: resolvedSearchParams["page"],
         department: resolvedSearchParams["department"],
+        yearLevel: resolvedSearchParams["yearLevel"],
         batch: resolvedSearchParams["batch"],
         studentStatus: resolvedSearchParams["studentStatus"],
         gender: resolvedSearchParams["gender"],

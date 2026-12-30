@@ -5,6 +5,7 @@ import React, { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import Link from "next/link";
 import { KeyRound, X, CheckCircle2, Loader2 } from "lucide-react";
+import { YEAR_LEVELS } from "@/lib/studentUtils";
 
 function extractAdmissionList(payload) {
   if (Array.isArray(payload)) return payload;
@@ -56,6 +57,7 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
     admissionNo: "",
     formNo: "",
     admissionDate: "",
+    yearLevel: "১ম বর্ষ",
     admissionFee: "",
     monthlyFee: "",
     academicCondition: "",
@@ -92,6 +94,7 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
         (req.studentId && req.studentId !== "Pending" ? req.studentId : ""),
       formNo: req.formNo || "",
       admissionDate: req.admissionDate || todayStr,
+      yearLevel: req.yearLevel || "১ম বর্ষ",
       admissionFee: req.officeUse?.admissionFee || "",
       monthlyFee: req.officeUse?.monthlyFee || "",
       academicCondition:
@@ -134,6 +137,7 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
                   formNo: extraPayload.formNo || req.formNo,
                   admissionDate:
                     extraPayload.admissionDate || req.admissionDate,
+                  yearLevel: extraPayload.yearLevel || req.yearLevel || "১ম বর্ষ",
                   officeUse: extraPayload.officeUse
                     ? { ...(req.officeUse || {}), ...extraPayload.officeUse }
                     : req.officeUse,
@@ -163,6 +167,7 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
       admissionNo: approvalForm.admissionNo.trim(),
       formNo: approvalForm.formNo.trim(),
       admissionDate: approvalForm.admissionDate.trim(),
+      yearLevel: approvalForm.yearLevel || "১ম বর্ষ",
       officeUse: {
         admissionFee: approvalForm.admissionFee.trim(),
         monthlyFee: approvalForm.monthlyFee.trim(),
@@ -326,6 +331,9 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
                           <div className="flex flex-wrap gap-1 justify-end md:justify-start mt-0.5">
                             <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold">
                               {studentStatus}
+                            </span>
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-800 font-bold border border-emerald-200/70">
+                              {req.yearLevel || "১ম বর্ষ"}
                             </span>
                             {req.gender && (
                               <span className="text-[10px] px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold">
@@ -534,7 +542,28 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-[11px] font-bold text-slate-600 mb-1">
+                    বর্ষ (Year Level) *
+                  </label>
+                  <select
+                    value={approvalForm.yearLevel}
+                    onChange={(e) =>
+                      setApprovalForm((p) => ({
+                        ...p,
+                        yearLevel: e.target.value,
+                      }))
+                    }
+                    className="w-full px-3 py-2 border border-slate-300 rounded-lg bg-white focus:outline-none focus:border-primary font-bold"
+                  >
+                    {YEAR_LEVELS.map((yr) => (
+                      <option key={yr} value={yr}>
+                        {yr}
+                      </option>
+                    ))}
+                  </select>
+                </div>
                 <div>
                   <label className="block text-[11px] font-bold text-slate-600 mb-1">
                     ভর্তি ফি (টাকা) *

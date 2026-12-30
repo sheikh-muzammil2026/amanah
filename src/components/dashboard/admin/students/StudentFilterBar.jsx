@@ -2,6 +2,7 @@
 
 import {
   MAKTAB_DEPARTMENT_LIST,
+  YEAR_LEVELS,
   getMaktabBatchOptions,
 } from "@/lib/studentUtils";
 
@@ -43,6 +44,11 @@ export default function StudentFilterBar({
   onDepartmentChange,
   selectedDivision = "all",
   onDivisionChange,
+
+  // After School Maktab Year Level (বর্ষ: ১ম বর্ষ – ৫ম বর্ষ)
+  showYearLevel = true,
+  selectedYearLevel = "all",
+  onYearLevelChange,
 
   // After School Maktab Batch / Shift (also accepts legacy selectedClass fallback)
   selectedBatch,
@@ -87,6 +93,7 @@ export default function StudentFilterBar({
     Boolean(searchTerm) ||
     selectedSession !== "all" ||
     activeDepartment !== "all" ||
+    (showYearLevel && selectedYearLevel !== "all") ||
     activeBatch !== "all" ||
     (showStudentStatus && selectedStudentStatus !== "all") ||
     (showGender && selectedGender !== "all") ||
@@ -96,6 +103,7 @@ export default function StudentFilterBar({
     onSearchChange?.("");
     onSessionChange?.("all");
     handleDepartmentChange?.("all");
+    onYearLevelChange?.("all");
     handleBatchChange?.("all");
     onStudentStatusChange?.("all");
     onGenderChange?.("all");
@@ -148,7 +156,28 @@ export default function StudentFilterBar({
           </select>
         </div>
 
-        {/* ৩. ব্যাচ / শিফট */}
+        {/* ৩. বর্ষ (Year Level) */}
+        {showYearLevel && onYearLevelChange && (
+          <div>
+            <select
+              value={selectedYearLevel}
+              onChange={(e) => {
+                onYearLevelChange(e.target.value);
+                onResetPage?.();
+              }}
+              className={selectClass}
+            >
+              <option value="all">সকল বর্ষ</option>
+              {YEAR_LEVELS.map((yr) => (
+                <option key={yr} value={yr}>
+                  {yr}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* ৪. ব্যাচ / শিফট */}
         <div>
           <select
             value={activeBatch}

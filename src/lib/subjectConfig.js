@@ -1,148 +1,44 @@
 import { formatSubjectName } from "@/lib/subjectFormatter";
 import { toEnglishDigits } from "@/lib/studentUtils";
 
+export const YEAR_LEVELS = [
+  "১ম বর্ষ",
+  "২য় বর্ষ",
+  "৩য় বর্ষ",
+  "৪র্থ বর্ষ",
+  "৫ম বর্ষ",
+];
+
+export const MAKTAB_FIXED_SUBJECTS = [
+  "কায়দা",
+  "তাজভীদ",
+  "সূরা মুখস্থ",
+  "মাসনুন দোয়া",
+  "আকাইদ",
+  "সালাত",
+  "ফিক্বহ",
+  "হাদীস মুখস্থ",
+];
+
+export const MAKTAB_COURSE_NAMES = [
+  "আফটার স্কুল মাকতাব",
+  "আফটার স্কুল হিফজ",
+  "ফরজে আইন বিভাগ",
+  "মাস্তুরাত বিভাগ",
+  "এস.এস.সি পরীক্ষা পরবর্তী কোর্স",
+  "এইচ.এস.সি পরীক্ষা পরবর্তী কোর্স",
+  "রমযান মাসের বিশেষ কোর্স",
+  "ভ্যাকেশন কোর্স",
+];
+
 /**
- * Centralized fallback subject sequence per class.
- * Canonical order matches Result Input (input/ClientPage.jsx) and backend DEFAULT_SYLLABUS.
- * Primary dynamic source is always `/api/syllabus` (MongoDB `syllabus` collection).
+ * Centralized subject sequence per After School Maktab course.
+ * Every course uses the exact 8 fixed After School Maktab subjects.
  */
-export const DEFAULT_CLASS_SUBJECTS = {
-  প্লে: ["আরবি-০১", "ইংরেজি", "বাংলা", "গণিত"],
-  নার্সারি: ["আরবি-০২", "ইংরেজি", "বাংলা", "গণিত"],
-  প্রথম: [
-    "কুরআন ও তাজভীদ-০১",
-    "আরবি",
-    "তাওহীদ ও ফিকহ-১",
-    "ইংরেজি",
-    "স্পোকেন ইংলিশ",
-    "বাংলা",
-    "গণিত",
-    "সাধারণ জ্ঞান",
-  ],
-  দ্বিতীয়: [
-    "কুরআন ও তাজভীদ-০২",
-    "আরবি",
-    "তাওহীদ ও ফিকহ-২",
-    "ইংরেজি",
-    "স্পোকেন ইংলিশ",
-    "বাংলা",
-    "গণিত",
-    "সাধারণ জ্ঞান",
-  ],
-  তৃতীয়: [
-    "কুরআন ও তাজভীদ-০৩",
-    "আরবি",
-    "আদব ও দোয়া",
-    "তাওহীদ ও ফিকহ-৩",
-    "ইংরেজি",
-    "স্পোকেন ইংলিশ",
-    "বাংলা",
-    "গণিত",
-    "বাংলাদেশ ও বিশ্বপরিচয়",
-    "বিজ্ঞান",
-    "হাতের লেখা",
-  ],
-  চতুর্থ: [
-    "কুরআন ও তাজভীদ-০৪",
-    "এসো আরবি শিখি",
-    "এসো তামরিন শিখি",
-    "আদাব ও দোয়া",
-    "তাওহীদ ও ফিকহ-৪",
-    "ইংরেজি",
-    "স্পোকেন ইংলিশ",
-    "বাংলা",
-    "গণিত",
-    "বিজ্ঞান",
-  ],
-  পঞ্চম: [
-    "কুরআন ও তাজভীদ-০৫",
-    "এসো আরবি শিখি",
-    "এসো তামরিন শিখি",
-    "সরফ",
-    "তাওহীদ ও ফিকহ-৫",
-    "ইংরেজি",
-    "স্পোকেন ইংলিশ",
-    "বাংলা",
-    "গণিত",
-    "বিজ্ঞান",
-  ],
-  ষষ্ঠ: [
-    "হিফজুল কুরআন ও তাজভীদ-০১",
-    "কুরআন অনুবাদ-০১",
-    "হাদিস আরবাঈন",
-    "আরবি",
-    "সরফ",
-    "নাহু",
-    "তাওহীদ ও ফিকহ-৫",
-    "ইংরেজি ১ম ও ২য়",
-    "স্পোকেন ইংলিশ",
-    "বাংলা ১ম ও ২য়",
-    "গণিত",
-    "বিজ্ঞান",
-  ],
-  সপ্তম: [
-    "হিফজুল কুরআন ও তাজভীদ-০২",
-    "কুরআন অনুবাদ-০২",
-    "হাদিস",
-    "আরবি",
-    "সরফ",
-    "নাহু",
-    "তাওহীদ",
-    "ফিকহ",
-    "ইংরেজি ১ম ও ২য়",
-    "স্পোকেন ইংলিশ",
-    "বাংলা ১ম ও ২য়",
-    "গণিত",
-    "বিজ্ঞান",
-  ],
-  অষ্টম: [
-    "হিফজুল কুরআন ও তাজভীদ-০৩",
-    "কুরআন অনুবাদ-০৩",
-    "হাদিস",
-    "উসুলুল হাদিস",
-    "আরবি",
-    "সরফ",
-    "নাহু",
-    "তাওহীদ",
-    "ফিকহ",
-    "ইংরেজি ১ম ও ২য়",
-    "স্পোকেন ইংলিশ",
-    "বাংলা ১ম ও ২য়",
-    "গণিত",
-    "বিজ্ঞান",
-  ],
-  নবম: [
-    "বাংলা ১ম ও ২য়",
-    "ইংরেজি ১ম ও ২য়",
-    "গণিত",
-    "বিজ্ঞান",
-    "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা",
-    "আরবি",
-    "ফিকহ",
-  ],
-  দশম: [
-    "বাংলা ১ম ও ২য়",
-    "ইংরেজি ১ম ও ২য়",
-    "গণিত",
-    "বিজ্ঞান",
-    "বাংলাদেশ ও বিশ্বপরিচয়",
-    "ইসলাম ও নৈতিক শিক্ষা",
-    "আরবি",
-    "ফিকহ",
-  ],
-  "কায়দা/আমপারা": [
-    "কুরআন",
-    "তাজভীদ ও দোয়া",
-    "আরবি",
-    "ইংরেজি",
-    "বাংলা",
-    "গণিত",
-  ],
-  নাজেরা: ["কুরআন", "তাজভীদ ও দোয়া", "আরবি", "ইংরেজি", "বাংলা", "গণিত"],
-  সবক: ["কুরআন", "তাজভীদ ও দোয়া"],
-  শুনানি: ["কুরআন", "তাজভীদ ও দোয়া"],
-};
+export const DEFAULT_CLASS_SUBJECTS = MAKTAB_COURSE_NAMES.reduce((acc, course) => {
+  acc[course] = [...MAKTAB_FIXED_SUBJECTS];
+  return acc;
+}, {});
 
 /**
  * Extracts a clean subject name string from either a string or subject object.
@@ -228,14 +124,18 @@ export function isExcludedSubjectForClass(subjectOrItem, className) {
  */
 export function getOrderedSubjectsForClass(className, syllabusMap = null) {
   const key = typeof className === "string" ? className.trim() : "";
-  if (!key) return [];
+  if (!key) return [...MAKTAB_FIXED_SUBJECTS];
+
+  if (MAKTAB_COURSE_NAMES.includes(key)) {
+    return [...MAKTAB_FIXED_SUBJECTS];
+  }
 
   const dynamicList =
     syllabusMap && Array.isArray(syllabusMap[key]) && syllabusMap[key].length > 0
       ? syllabusMap[key]
       : null;
 
-  const sourceList = dynamicList || DEFAULT_CLASS_SUBJECTS[key] || [];
+  const sourceList = dynamicList || DEFAULT_CLASS_SUBJECTS[key] || MAKTAB_FIXED_SUBJECTS;
   return sourceList
     .map(extractSubjectName)
     .filter((subj) => Boolean(subj) && !isExcludedSubjectForClass(subj, key));

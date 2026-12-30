@@ -177,9 +177,15 @@ export default function UnifiedStudentParentDashboard({
                   </strong>
                 </span>
                 <span>
-                  বিভাগ:{" "}
+                  কোর্স:{" "}
                   <strong className="text-white">
                     {student?.department || student?.division || "—"}
+                  </strong>
+                </span>
+                <span>
+                  বর্ষ:{" "}
+                  <strong className="text-white">
+                    {student?.yearLevel || "১ম বর্ষ"}
                   </strong>
                 </span>
                 <span>
@@ -559,7 +565,7 @@ export default function UnifiedStudentParentDashboard({
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <p className="text-[11px] font-bold text-primary">
-                    নিজস্ব শ্রেণির পরীক্ষার রুটিন
+                    নিজস্ব কোর্সের পরীক্ষার রুটিন
                   </p>
                   <p className="text-xs font-black text-text-body mt-0.5">
                     {examSummary.latestExamTitle || "এখনো কোনো পরীক্ষার রুটিন প্রকাশিত হয়নি"}
