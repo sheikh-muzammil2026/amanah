@@ -13,7 +13,6 @@ const amiri = Amiri({
 
 const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-noto-serif-bn",
   display: "swap",
 });
