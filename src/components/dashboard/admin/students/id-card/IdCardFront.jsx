@@ -90,8 +90,8 @@ export function IdCardFront({ student }) {
                 ID CARD
               </span>
               <span className="text-[8px] font-black text-primary tracking-tight">
-                ID NO-
-                {student.studentId || student.roll || student._id?.slice(-6)}
+                ADM NO-
+                {student.admissionNo || student.studentId || student.roll || student._id?.slice(-6)}
               </span>
             </div>
 
@@ -160,14 +160,27 @@ export function IdCardFront({ student }) {
               </span>
             </div>
 
-            {/* বিভাগ (হিফজ/একাডেমিক) */}
+            {/* বিভাগ / কোর্স */}
             <div className="flex items-center">
               <span className="w-[55px] font-bold text-danger shrink-0">
-                Division
+                Dept.
               </span>
               <span className="font-bold text-danger mr-1">:</span>
-              <span className="font-semibold text-black flex-1">
-                {details.divisionName}
+              <span className="font-semibold text-black flex-1 truncate">
+                {details.department || details.divisionName}
+              </span>
+            </div>
+
+            {/* ব্যাচ / শিফট */}
+            <div className="flex items-center">
+              <span className="w-[55px] font-bold text-danger shrink-0">
+                Batch
+              </span>
+              <span className="font-bold text-danger mr-1">:</span>
+              <span className="font-semibold text-black flex-1 truncate">
+                {details.batch && details.batch !== "—"
+                  ? details.batch
+                  : details.className || "N/A"}
               </span>
             </div>
 
@@ -190,17 +203,6 @@ export function IdCardFront({ student }) {
               <span className="font-bold text-danger mr-1">:</span>
               <span className="font-semibold text-black flex-1 font-mono text-[8px]">
                 {student.fatherMobile || student.guardianMobile || "N/A"}
-              </span>
-            </div>
-
-            {/* ব্ল্যাড গ্রুপ */}
-            <div className="flex  items-center">
-              <span className="w-[55px] font-bold text-[8px]  text-danger shrink-0">
-                Blood Group
-              </span>
-              <span className="font-bold text-danger mr-1">:</span>
-              <span className="font-semibold text-black flex-1">
-                {student.bloodGroup || "N/A"}
               </span>
             </div>
           </div>

@@ -136,7 +136,7 @@ export default function PortalAttendancePage({
           </h1>
           <p className="text-xs text-text-muted">
             {student?.name
-              ? `${student.name} • আইডি: ${student.studentId} • শ্রেণি: ${student.className} • রোল: ${student.roll || "—"}`
+              ? `${student.name} • ভর্তি নং: ${student.admissionNo || student.studentId} • বিভাগ: ${student.department || student.className}${student.batch && student.batch !== "—" ? ` • ব্যাচ: ${student.batch}` : ""}`
               : "লাইভ উপস্থিতি রেকর্ড"}
           </p>
         </div>
@@ -202,6 +202,37 @@ export default function PortalAttendancePage({
             {student?.studentId}, শ্রেণি: {student?.className})
           </p>
         </div>
+
+        {/* ৮০% বাধ্যতামূলক উপস্থিতি নীতিমালা ব্যানার */}
+        {stats.rate !== null && (
+          <div
+            className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+              stats.rate >= 80
+                ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+                : "bg-rose-50 border-rose-200 text-rose-900"
+            }`}
+          >
+            <div className="space-y-0.5">
+              <p className="text-sm font-black">
+                {stats.rate >= 80
+                  ? `✓ পরীক্ষায় অংশগ্রহণের যোগ্যতা অর্জিত (${stats.rate}% উপস্থিতি)`
+                  : `⚠ সতর্কতা: উপস্থিতির হার ৮০%-এর কম (${stats.rate}%)`}
+              </p>
+              <p className="text-xs opacity-90">
+                প্রতিষ্ঠানের নিয়ম অনুযায়ী সাময়িক ও বার্ষিক পরীক্ষায় অংশগ্রহণের জন্য কমপক্ষে ৮০% উপস্থিতি থাকা বাধ্যতামূলক।
+              </p>
+            </div>
+            <span
+              className={`px-3 py-1 rounded-full text-xs font-black border whitespace-nowrap self-start sm:self-center ${
+                stats.rate >= 80
+                  ? "bg-emerald-600 text-white border-emerald-700"
+                  : "bg-rose-600 text-white border-rose-700"
+              }`}
+            >
+              ন্যূনতম প্রয়োজন: ৮০%
+            </span>
+          </div>
+        )}
 
         {/* Summary KPI Cards */}
         <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">

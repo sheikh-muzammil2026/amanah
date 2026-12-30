@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUp, Phone } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
 
 export default function MaktabScrollUtilities() {
-  const [progress, setProgress] = useState(0);
+  const progressBarRef = useRef(null);
+  const showTopRef = useRef(false);
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -18,8 +19,18 @@ export default function MaktabScrollUtilities() {
         const doc = document.documentElement;
         const maxScroll = Math.max(1, doc.scrollHeight - doc.clientHeight);
         const currentY = window.scrollY || doc.scrollTop || 0;
-        setProgress(Math.min(1, Math.max(0, currentY / maxScroll)));
-        setShowTop(currentY > 360);
+        const nextProgress = Math.min(1, Math.max(0, currentY / maxScroll));
+
+        // Update progress bar directly on DOM node to avoid per-frame React re-renders
+        if (progressBarRef.current) {
+          progressBarRef.current.style.transform = `scaleX(${nextProgress})`;
+        }
+
+        const shouldShowTop = currentY > 360;
+        if (shouldShowTop !== showTopRef.current) {
+          showTopRef.current = shouldShowTop;
+          setShowTop(shouldShowTop);
+        }
         ticking = false;
       });
     };
@@ -39,11 +50,12 @@ export default function MaktabScrollUtilities() {
 
   return (
     <div className="print:hidden">
-      {/* Top Scroll Progress Bar */}
+      {/* Top Scroll Progress Bar (desktop only to keep mobile touch scrolling light) */}
       <div
+        ref={progressBarRef}
         aria-hidden="true"
-        className="as-progress"
-        style={{ transform: `scaleX(${progress})` }}
+        className="as-progress hidden md:block"
+        style={{ transform: "scaleX(0)" }}
       />
 
       {/* Back to Top Button (Left side so it never overlaps WhatsApp/Chatbot on right) */}

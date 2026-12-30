@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Globe, ChevronDown, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({ variant = "dashboard" }) {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
@@ -33,33 +33,54 @@ export default function LanguageSwitcher() {
     setIsOpen(false);
   };
 
+  const isNavbar = variant === "navbar";
+
+  const buttonClasses = isNavbar
+    ? isOpen
+      ? "rounded-full border-[#C79A3E] bg-[#F4ECDB] text-[#0E2A4A] dark:border-[#E6C97F]/60 dark:bg-white/15 dark:text-[#E6C97F]"
+      : "rounded-full border-[#C79A3E]/35 bg-[#F4ECDB]/75 text-[#0E2A4A] hover:bg-[#F4ECDB] hover:border-[#C79A3E]/70 dark:border-white/15 dark:bg-white/10 dark:text-white/90 dark:hover:bg-white/15 dark:hover:border-[#E6C97F]/50"
+    : isOpen
+      ? "rounded-xl border-amber-300/60 bg-white/20 text-white"
+      : "rounded-xl border-border-soft/30 bg-white/10 text-text-on-primary hover:bg-accent/80 hover:border-border-soft/60";
+
+  const globeClasses = isNavbar
+    ? "w-3.5 h-3.5 text-[#9C7426] dark:text-[#E6C97F] shrink-0"
+    : "w-3.5 h-3.5 text-surface-tint shrink-0";
+
+  const chevronClasses = isNavbar
+    ? `w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
+        isOpen
+          ? "rotate-180 text-[#9C7426] dark:text-[#E6C97F]"
+          : "text-[#52607A] dark:text-white/70"
+      }`
+    : `w-3.5 h-3.5 transition-transform duration-200 shrink-0 ${
+        isOpen ? "rotate-180 text-white" : "text-white/75"
+      }`;
+
   return (
     <div className="relative inline-block text-left" ref={dropdownRef}>
       {/* Toggle Button */}
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center px-2.5 py-1.5 rounded-xl border transition-all duration-300 focus:outline-none cursor-pointer shadow-sm ${
-          isOpen
-            ? "border-amber-400/50 bg-amber-400/15 text-amber-200 shadow-[0_0_15px_rgba(245,158,11,0.15)]"
-            : "border-white/15 bg-white/[0.06] text-slate-100 hover:bg-white/[0.12] hover:border-amber-400/35 hover:text-white"
-        }`}
+        className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 border text-xs font-bold transition-colors duration-200 focus:outline-none cursor-pointer ${buttonClasses}`}
         aria-expanded={isOpen}
         aria-haspopup="true"
+        aria-label="ভাষা পরিবর্তন করুন / Change language"
       >
-        <Globe className="w-3.5 h-3.5 text-black" />
-
-        <ChevronDown
-          className={`className="w-3.5 h-3.5 text-slate-400 group-hover:text-brand-secondary transition-colors ${
-            isOpen ? "rotate-180 text-amber-300" : ""
-          }`}
-        />
+        <Globe className={globeClasses} />
+        <span className="leading-none">{activeLang.short}</span>
+        <ChevronDown className={chevronClasses} />
       </button>
 
       {/* Dropdown Menu */}
       {isOpen && (
         <div
-          className="absolute ltr:right-0 rtl:left-0 mt-2 w-40 origin-top-right rounded-lg bg-white text-slate-800 shadow-xl border border-gray-100 focus:outline-none z-[100] overflow-hidden"
+          className={`absolute ltr:right-0 rtl:left-0 mt-2 w-40 origin-top-right rounded-2xl shadow-xl focus:outline-none z-[100] overflow-hidden border ${
+            isNavbar
+              ? "bg-[#FBF7EE] text-[#13233B] border-[#C79A3E]/30 dark:bg-[#0D1F3C] dark:text-slate-100 dark:border-white/15"
+              : "bg-white text-slate-800 border-gray-100 dark:bg-surface-dark-elevated dark:text-slate-100 dark:border-border-soft/30"
+          }`}
           role="menu"
         >
           <div className="p-1.5 space-y-0.5">
@@ -70,16 +91,24 @@ export default function LanguageSwitcher() {
                   key={lang.code}
                   type="button"
                   onClick={() => handleLanguageChange(lang.code)}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-md text-xs font-medium transition-colors cursor-pointer ${
-                    isSelected
-                      ? "bg-surface-tint text-brand-secondary font-semibold"
-                      : "text-slate-700 hover:bg-surface-tint hover:text-brand-secondary"
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
+                    isNavbar
+                      ? isSelected
+                        ? "bg-[#0E2A4A] text-white dark:bg-[#C79A3E] dark:text-[#081B33]"
+                        : "text-[#13233B] hover:bg-[#F4ECDB] dark:text-slate-200 dark:hover:bg-white/10"
+                      : isSelected
+                        ? "bg-surface-tint text-primary font-bold"
+                        : "text-slate-700 hover:bg-surface-tint hover:text-primary dark:text-slate-200 dark:hover:bg-white/10"
                   }`}
                   role="menuitem"
                 >
                   <span>{lang.name}</span>
                   {isSelected && (
-                    <Check className="w-3.5 h-3.5 text-brand-secondary" />
+                    <Check
+                      className={`w-3.5 h-3.5 ${
+                        isNavbar ? "text-[#E6C97F] dark:text-[#081B33]" : "text-primary"
+                      }`}
+                    />
                   )}
                 </button>
               );

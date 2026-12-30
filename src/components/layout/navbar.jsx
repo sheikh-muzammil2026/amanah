@@ -466,9 +466,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 flex-shrink-0">
 
 
-            <div className="rounded-xl bg-[#0E2A4A] p-0.5 shadow-xs">
-              <LanguageSwitcher />
-            </div>
+            <LanguageSwitcher variant="navbar" />
 
             {/* Desktop Auth Action */}
             <div className="hidden md:flex items-center">

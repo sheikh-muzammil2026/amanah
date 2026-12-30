@@ -536,8 +536,11 @@ export function resolveVoucherParty(tx, parsePayerName) {
     ? tx?.studentName || parsed.donorName || "N/A"
     : tx?.donorName || parsed.donorName || "N/A";
 
+  const admissionRef = tx?.admissionNo || tx?.studentId || parsed.studentId || "N/A";
+  const deptLabel = tx?.department || tx?.className || "";
+  const batchLabel = tx?.batch && tx.batch !== "—" ? ` • ব্যাচ: ${tx.batch}` : "";
   const subInfo = isStudent
-    ? `${tx?.studentId || parsed.studentId || "N/A"} (${tx?.className || "N/A"})`
+    ? `ভর্তি নং: ${admissionRef}${deptLabel ? ` • ${deptLabel}` : ""}${batchLabel}`
     : "দাতা / অনুদানকারী";
 
   return {
@@ -592,7 +595,10 @@ export function VoucherHeader({
         {showContactRow && (
           <div className="flex items-center justify-center gap-2 text-[8.5px] text-emerald-800 font-medium">
             <span className="flex items-center gap-0.5">
-              <MdInstallMobile className="text-[10px] shrink-0" /> {siteConfig.contacts.phone}
+              <MdInstallMobile className="text-[10px] shrink-0" />{" "}
+              {Array.isArray(siteConfig.contacts.phone)
+                ? siteConfig.contacts.phone.join(", ")
+                : siteConfig.contacts.phone}
             </span>
             <span className="text-slate-300">|</span>
             <span className="flex items-center gap-0.5">

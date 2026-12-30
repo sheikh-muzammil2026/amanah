@@ -143,7 +143,7 @@ export default function DashboardShellClient({ initialUser, children }) {
               </span>
             </div>
 
-            <LanguageSwitcher />
+            <LanguageSwitcher variant="dashboard" />
 
             <Link
               href="/dashboard/profile-settings"

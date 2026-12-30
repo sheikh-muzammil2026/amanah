@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { useState, useCallback, useMemo } from "react";
 import { serverRequest } from "@/lib/serverActionClient";
 import {
   UserCheck,
@@ -11,18 +11,15 @@ import {
   Users,
 } from "lucide-react";
 import { toast } from "react-toastify";
-import { CLASS_ORDER, RECENT_SESSION_YEARS } from "@/lib/studentUtils";
+import {
+  MAKTAB_DEPARTMENT_LIST,
+  getMaktabBatchOptions,
+  RECENT_SESSION_YEARS,
+} from "@/lib/studentUtils";
 import siteConfig from "@/config/siteConfig";
 
 const API_BASE =
   process.env.NEXT_PUBLIC_SERVER_API || "http://localhost:8000";
-
-const DIVISION_OPTIONS = [
-  { value: "all", label: "সকল / সাধারণ" },
-  { value: "academy", label: "একাডেমিক বিভাগ" },
-  { value: "preHifz", label: "প্রি-হিফজ বিভাগ" },
-  { value: "hifz", label: "হিফজ বিভাগ" },
-];
 
 export default function ClassTeachersManagementClient({
   initialAssignments = [],
@@ -35,11 +32,15 @@ export default function ClassTeachersManagementClient({
 
   const [formData, setFormData] = useState({
     teacherEmail: "",
-    className: "",
-    division: "all",
-    section: "",
+    department: "",
+    batch: "",
     sessionYear: siteConfig.academicSession.currentBn,
   });
+
+  const batchOptions = useMemo(
+    () => getMaktabBatchOptions(formData.department || "all"),
+    [formData.department],
+  );
 
   const refreshAssignments = useCallback(async () => {
     try {
@@ -61,8 +62,8 @@ export default function ClassTeachersManagementClient({
 
   const handleAssign = async (e) => {
     e.preventDefault();
-    if (!formData.teacherEmail || !formData.className) {
-      toast.warn("শিক্ষক এবং শ্রেণি উভয়ই নির্বাচন করুন।");
+    if (!formData.teacherEmail || !formData.department) {
+      toast.warn("শিক্ষক এবং বিভাগ/কোর্স উভয়ই নির্বাচন করুন।");
       return;
     }
 
@@ -72,21 +73,31 @@ export default function ClassTeachersManagementClient({
         String(formData.teacherEmail).toLowerCase(),
     );
 
+    const compositeLabel = formData.batch
+      ? `${formData.department} — ${formData.batch}`
+      : formData.department;
+
     try {
       setSaving(true);
       const res = await serverRequest(`${API_BASE}/api/admin/class-teachers`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ...formData,
+          teacherEmail: formData.teacherEmail,
           teacherName: matchedTeacher?.fullName || formData.teacherEmail,
           teacherUserId: matchedTeacher?._id || "",
+          department: formData.department,
+          batch: formData.batch,
+          className: compositeLabel,
+          division: formData.department,
+          section: formData.batch,
+          sessionYear: formData.sessionYear,
         }),
       });
       const json = await res.json();
       if (json?.success) {
-        toast.success(json.message || "শ্রেণি শিক্ষক নির্ধারিত হয়েছে!");
-        setFormData((prev) => ({ ...prev, className: "", section: "" }));
+        toast.success(json.message || "ব্যাচ শিক্ষক নির্ধারিত হয়েছে!");
+        setFormData((prev) => ({ ...prev, department: "", batch: "" }));
         await refreshAssignments();
       } else {
         toast.error(json?.message || "সংরক্ষণ ব্যর্থ হয়েছে।");
@@ -100,9 +111,12 @@ export default function ClassTeachersManagementClient({
   };
 
   const handleRevoke = async (asgn) => {
+    const label = asgn.department
+      ? `${asgn.department}${asgn.batch ? ` (${asgn.batch})` : ""}`
+      : asgn.className;
     if (
       !confirm(
-        `আপনি কি "${asgn.className}" শ্রেণি থেকে ${asgn.teacherName}-এর দায়িত্ব সরাতে চান?`,
+        `আপনি কি "${label}" থেকে ${asgn.teacherName}-এর দায়িত্ব সরাতে চান?`,
       )
     ) {
       return;
@@ -133,14 +147,13 @@ export default function ClassTeachersManagementClient({
         <div className="space-y-1">
           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-accent">
             <UserCheck className="w-4 h-4" />
-            <span>শিক্ষক ব্যবস্থাপনা</span>
+            <span>শিক্ষক ও ব্যাচ ব্যবস্থাপনা</span>
           </span>
           <h1 className="text-xl sm:text-2xl font-black text-primary">
-            শ্রেণি শিক্ষক নির্ধারণ ও হস্তান্তর (Class Teacher)
+            বিভাগ ও ব্যাচভিত্তিক শিক্ষক নির্ধারণ
           </h1>
           <p className="text-xs text-text-muted">
-            নির্ধারিত শ্রেণি শিক্ষক তাঁর শ্রেণির শিক্ষার্থীদের অফিসিয়াল নোটিশ পাঠাতে
-            এবং প্রকাশিত শ্রেণিভিত্তিক ফলাফল দেখতে ও প্রিন্ট করতে পারবেন।
+            আফটার স্কুল মাকতাবের প্রতিটি বিভাগ ও ব্যাচের জন্য দায়িত্বপ্রাপ্ত শিক্ষক নির্ধারণ করুন।
           </p>
         </div>
 
@@ -155,14 +168,14 @@ export default function ClassTeachersManagementClient({
         </button>
       </div>
 
-      {/* Assign / Hand Over Class Teacher Form */}
+      {/* Assign Form */}
       <form
         onSubmit={handleAssign}
         className="bg-surface-card p-6 rounded-3xl border border-border-soft/50 shadow-xs space-y-4"
       >
         <h2 className="text-base font-black text-primary flex items-center gap-2">
           <Plus className="w-4 h-4 text-accent" />
-          <span>নতুন শ্রেণি শিক্ষক নির্ধারণ / হস্তান্তর করুন</span>
+          <span>নতুন বিভাগ / ব্যাচ শিক্ষক নির্ধারণ করুন</span>
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
@@ -191,20 +204,24 @@ export default function ClassTeachersManagementClient({
 
           <div>
             <label className="block text-xs font-bold text-primary mb-1">
-              শ্রেণি নির্বাচন করুন *
+              বিভাগ / কোর্স নির্বাচন করুন *
             </label>
             <select
               required
-              value={formData.className}
+              value={formData.department}
               onChange={(e) =>
-                setFormData({ ...formData, className: e.target.value })
+                setFormData({
+                  ...formData,
+                  department: e.target.value,
+                  batch: "",
+                })
               }
               className="w-full px-3 py-2.5 text-xs bg-surface-subtle border border-border-soft rounded-xl text-text-body focus:outline-none focus:ring-2 focus:ring-accent"
             >
-              <option value="">-- শ্রেণি --</option>
-              {CLASS_ORDER.map((cls) => (
-                <option key={cls} value={cls}>
-                  {cls}
+              <option value="">-- বিভাগ / কোর্স --</option>
+              {MAKTAB_DEPARTMENT_LIST.map((dept) => (
+                <option key={dept} value={dept}>
+                  {dept}
                 </option>
               ))}
             </select>
@@ -212,18 +229,19 @@ export default function ClassTeachersManagementClient({
 
           <div>
             <label className="block text-xs font-bold text-primary mb-1">
-              বিভাগ
+              ব্যাচ / শিফট
             </label>
             <select
-              value={formData.division}
+              value={formData.batch}
               onChange={(e) =>
-                setFormData({ ...formData, division: e.target.value })
+                setFormData({ ...formData, batch: e.target.value })
               }
               className="w-full px-3 py-2.5 text-xs bg-surface-subtle border border-border-soft rounded-xl text-text-body focus:outline-none focus:ring-2 focus:ring-accent"
             >
-              {DIVISION_OPTIONS.map((d) => (
-                <option key={d.value} value={d.value}>
-                  {d.label}
+              <option value="">সকল ব্যাচ (ঐচ্ছিক)</option>
+              {batchOptions.map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
                 </option>
               ))}
             </select>
@@ -249,19 +267,7 @@ export default function ClassTeachersManagementClient({
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-          <div className="w-full sm:w-64">
-            <input
-              type="text"
-              placeholder="শাখা / ব্যাচ (ঐচ্ছিক, যেমন: ক)"
-              value={formData.section}
-              onChange={(e) =>
-                setFormData({ ...formData, section: e.target.value })
-              }
-              className="w-full px-3 py-2 text-xs bg-surface-subtle border border-border-soft rounded-xl text-text-body focus:outline-none focus:ring-2 focus:ring-accent"
-            />
-          </div>
-
+        <div className="flex justify-end pt-2">
           <button
             type="submit"
             disabled={saving}
@@ -269,7 +275,7 @@ export default function ClassTeachersManagementClient({
           >
             <UserCheck className="w-4 h-4" />
             <span>
-              {saving ? "সংরক্ষণ হচ্ছে..." : "শ্রেণি শিক্ষক নির্ধারণ করুন"}
+              {saving ? "সংরক্ষণ হচ্ছে..." : "ব্যাচ শিক্ষক নির্ধারণ করুন"}
             </span>
           </button>
         </div>
@@ -280,10 +286,10 @@ export default function ClassTeachersManagementClient({
         <div className="px-6 py-4 border-b border-border-soft/40 flex items-center justify-between">
           <h2 className="text-base font-black text-primary flex items-center gap-2">
             <Users className="w-4 h-4 text-accent" />
-            <span>বর্তমান শ্রেণি শিক্ষক তালিকা</span>
+            <span>বর্তমান বিভাগ ও ব্যাচ শিক্ষক তালিকা</span>
           </h2>
           <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-surface-tint text-primary">
-            মোট {assignments.length} টি শ্রেণি
+            মোট {assignments.length} টি অ্যাসাইনমেন্ট
           </span>
         </div>
 
@@ -291,10 +297,10 @@ export default function ClassTeachersManagementClient({
           <div className="p-12 text-center space-y-2">
             <GraduationCap className="w-10 h-10 text-slate-300 mx-auto" />
             <p className="text-sm font-bold text-text-body">
-              এখনো কোনো শ্রেণি শিক্ষক নির্ধারিত হয়নি
+              এখনো কোনো ব্যাচ শিক্ষক নির্ধারিত হয়নি
             </p>
             <p className="text-xs text-text-muted">
-              উপরের ফরম থেকে যেকোনো শ্রেণি একজন শিক্ষককে হস্তান্তর করুন।
+              উপরের ফরম থেকে যেকোনো বিভাগ ও ব্যাচে শিক্ষক নির্ধারণ করুন।
             </p>
           </div>
         ) : (
@@ -302,9 +308,9 @@ export default function ClassTeachersManagementClient({
             <table className="w-full text-left border-collapse text-xs sm:text-sm">
               <thead>
                 <tr className="bg-surface-tint/60 text-primary font-bold border-b border-border-soft/40">
-                  <th className="py-3 px-4">শ্রেণি</th>
-                  <th className="py-3 px-4">বিভাগ ও শাখা</th>
-                  <th className="py-3 px-4">শ্রেণি শিক্ষক</th>
+                  <th className="py-3 px-4">বিভাগ / কোর্স</th>
+                  <th className="py-3 px-4">ব্যাচ / শিফট</th>
+                  <th className="py-3 px-4">দায়িত্বপ্রাপ্ত শিক্ষক</th>
                   <th className="py-3 px-4">ইমেইল</th>
                   <th className="py-3 px-4">শিক্ষাবর্ষ</th>
                   <th className="py-3 px-4 text-right">পদক্ষেপ</th>
@@ -314,30 +320,34 @@ export default function ClassTeachersManagementClient({
                 {assignments.map((asgn) => (
                   <tr key={asgn._id} className="hover:bg-surface-subtle">
                     <td className="py-3 px-4 font-black text-primary">
-                      {asgn.className}
+                      {asgn.department || asgn.className}
                     </td>
-                    <td className="py-3 px-4 text-text-muted">
-                      {DIVISION_OPTIONS.find((d) => d.value === asgn.division)
-                        ?.label || asgn.division}
-                      {asgn.section ? ` (${asgn.section})` : ""}
+                    <td className="py-3 px-4">
+                      {asgn.batch || asgn.section ? (
+                        <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold">
+                          {asgn.batch || asgn.section}
+                        </span>
+                      ) : (
+                        <span className="text-text-muted text-xs">সকল ব্যাচ</span>
+                      )}
                     </td>
                     <td className="py-3 px-4 font-bold text-text-body">
                       {asgn.teacherName}
                     </td>
-                    <td className="py-3 px-4 font-mono text-xs text-text-muted">
+                    <td className="py-3 px-4 text-text-muted font-mono text-xs">
                       {asgn.teacherEmail}
                     </td>
-                    <td className="py-3 px-4 text-text-body">
+                    <td className="py-3 px-4 text-text-muted">
                       {asgn.sessionYear || "—"}
                     </td>
                     <td className="py-3 px-4 text-right">
                       <button
                         type="button"
                         onClick={() => handleRevoke(asgn)}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-xs font-bold transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
-                        <span>অব্যাহতি</span>
+                        <span>অপসারণ</span>
                       </button>
                     </td>
                   </tr>

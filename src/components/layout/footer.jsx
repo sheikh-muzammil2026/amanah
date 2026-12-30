@@ -73,7 +73,7 @@ export default function Footer() {
       {/* Main Footer Container */}
       <div className="relative z-10 as-container py-16 md:py-20 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
-          {/* 1. Brand Identity & Veritas Gold-Star Badge (4 Cols) */}
+          {/* 1. Brand Identity (4 Cols) */}
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3.5 group">
               <div className="relative w-13 h-13 rounded-full p-[2px] ring-2 ring-[#E6C97F]/60 shadow-lg flex-shrink-0 bg-white">
@@ -97,11 +97,12 @@ export default function Footer() {
               </div>
             </Link>
 
-            {/* Veritas Gold-Star Badge (.as-fbadge) */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-[#E6C97F]/35 text-xs sm:text-[13px] font-semibold text-[#F6E3AE]">
-              <EightPointStarIcon className="w-4 h-4 text-[#E6C97F] shrink-0" />
-              <span>{maktabFooter.badge}</span>
-            </div>
+            {maktabFooter.badge && (
+              <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-[#E6C97F]/35 text-xs sm:text-[13px] font-semibold text-[#F6E3AE]">
+                <EightPointStarIcon className="w-4 h-4 text-[#E6C97F] shrink-0" />
+                <span>{maktabFooter.badge}</span>
+              </div>
+            )}
 
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               {maktabFooter.description}
@@ -240,7 +241,8 @@ export default function Footer() {
               {maktabFooter.bannerBismillah}
             </p>
             <p className="text-xs sm:text-sm text-white/80 mt-1">
-              {siteConfig.name.fullBn} — {maktabFooter.badge}
+              {siteConfig.name.fullBn}
+              {maktabFooter.badge ? ` — ${maktabFooter.badge}` : ""}
             </p>
           </div>
           <Link href={maktabFooter.bannerHref} className="as-btn-gold shrink-0">

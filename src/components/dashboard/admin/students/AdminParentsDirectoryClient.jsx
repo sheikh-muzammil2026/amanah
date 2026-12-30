@@ -24,7 +24,9 @@ import {
 } from "lucide-react";
 import { BsWhatsapp } from "react-icons/bs";
 import {
-  CLASS_ORDER,
+  MAKTAB_DEPARTMENT_LIST,
+  getMaktabBatchOptions,
+  getMaktabStudentSummary,
   parseRollNumber,
   SESSION_YEARS,
 } from "@/lib/studentUtils";
@@ -57,6 +59,45 @@ function ParentsContent() {
   const [expandedClasses, setExpandedClasses] = useState({});
   const [selectedStudentForModal, setSelectedStudentForModal] = useState(null);
 
+  // Helper: extract Maktab department + batch (fallback to legacy class)
+  const getStudentClassName = useCallback((student) => {
+    if (!student) return "অনির্ধারিত";
+    const summary = getMaktabStudentSummary(student);
+    if (summary.departments.length > 0) {
+      return summary.batchLabel && summary.batchLabel !== "—"
+        ? `${summary.departmentLabel} (${summary.batchLabel})`
+        : summary.departmentLabel;
+    }
+    if (student.divisionAcademy?.active && student.divisionAcademy.class) {
+      return student.divisionAcademy.class;
+    }
+    if (student.divisionPreHifz?.active && student.divisionPreHifz.class) {
+      return student.divisionPreHifz.class;
+    }
+    if (student.divisionHifz?.active && student.divisionHifz.class) {
+      return student.divisionHifz.class;
+    }
+    if (student.officeUse?.recommendedClass) {
+      return student.officeUse.recommendedClass;
+    }
+    return "অন্যান্য / অনির্ধারিত";
+  }, []);
+
+  // Helper: extract division / department name
+  const getStudentDivisionName = useCallback((student) => {
+    if (!student) return "সাধারণ";
+    const summary = getMaktabStudentSummary(student);
+    if (summary.departments.length > 0) return summary.departmentLabel;
+    if (student.divisionAcademy?.active) {
+      return student.divisionAcademy.academyType
+        ? `একাডেমিক (${student.divisionAcademy.academyType})`
+        : "একাডেমিক বিভাগ";
+    }
+    if (student.divisionPreHifz?.active) return "প্রি-হিফজ বিভাগ";
+    if (student.divisionHifz?.active) return "হিফজুল কুরআন বিভাগ";
+    return "সাধারণ";
+  }, []);
+
   // Fetch approved active students
   const fetchStudents = useCallback(async () => {
     try {
@@ -70,8 +111,8 @@ function ParentsContent() {
       });
 
       if (selectedSession !== "all") params.append("sessionYear", selectedSession);
-      if (selectedDivision !== "all") params.append("division", selectedDivision);
-      if (selectedClassFilter !== "all") params.append("class", selectedClassFilter);
+      if (selectedDivision !== "all") params.append("department", selectedDivision);
+      if (selectedClassFilter !== "all") params.append("batch", selectedClassFilter);
 
       const res = await serverRequest(
         `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`
@@ -97,42 +138,14 @@ function ParentsContent() {
     } finally {
       setLoading(false);
     }
-  }, [selectedSession, selectedDivision, selectedClassFilter]);
+  }, [selectedSession, selectedDivision, selectedClassFilter, getStudentClassName]);
 
   useEffect(() => {
-    fetchStudents();
+    const timer = setTimeout(() => {
+      fetchStudents();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchStudents]);
-
-  // Helper: extract class name
-  const getStudentClassName = (student) => {
-    if (!student) return "অনির্ধারিত";
-    if (student.divisionAcademy?.active && student.divisionAcademy.class) {
-      return student.divisionAcademy.class;
-    }
-    if (student.divisionPreHifz?.active && student.divisionPreHifz.class) {
-      return student.divisionPreHifz.class;
-    }
-    if (student.divisionHifz?.active && student.divisionHifz.class) {
-      return student.divisionHifz.class;
-    }
-    if (student.officeUse?.recommendedClass) {
-      return student.officeUse.recommendedClass;
-    }
-    return "অন্যান্য / অনির্ধারিত";
-  };
-
-  // Helper: extract division name
-  const getStudentDivisionName = (student) => {
-    if (!student) return "সাধারণ";
-    if (student.divisionAcademy?.active) {
-      return student.divisionAcademy.academyType
-        ? `একাডেমিক (${student.divisionAcademy.academyType})`
-        : "একাডেমিক বিভাগ";
-    }
-    if (student.divisionPreHifz?.active) return "প্রি-হিফজ বিভাগ";
-    if (student.divisionHifz?.active) return "হিফজুল কুরআন বিভাগ";
-    return "সাধারণ";
-  };
 
   // Search filtering
   const filteredStudents = useMemo(() => {
@@ -203,11 +216,11 @@ function ParentsContent() {
     });
 
     const sortedKeys = Object.keys(groups).sort((a, b) => {
-      const idxA = CLASS_ORDER.indexOf(a);
-      const idxB = CLASS_ORDER.indexOf(b);
-      if (idxA !== -1 && idxB !== -1) return idxA - idxB;
-      if (idxA !== -1) return -1;
-      if (idxB !== -1) return 1;
+      const idxA = MAKTAB_DEPARTMENT_LIST.findIndex((d) => a.startsWith(d));
+      const idxB = MAKTAB_DEPARTMENT_LIST.findIndex((d) => b.startsWith(d));
+      if (idxA !== -1 && idxB !== -1 && idxA !== idxB) return idxA - idxB;
+      if (idxA !== -1 && idxB === -1) return -1;
+      if (idxB !== -1 && idxA === -1) return 1;
       return a.localeCompare(b, "bn");
     });
 
@@ -449,10 +462,12 @@ function ParentsContent() {
               }}
               className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-600 font-medium text-slate-700 dark:text-slate-200"
             >
-              <option value="all">সকল বিভাগ (All Divisions)</option>
-              <option value="preHifz">প্রি-হিফজ</option>
-              <option value="hifz">হিফজুল কুরআন</option>
-              <option value="academy">একাডেমিক</option>
+              <option value="all">সকল বিভাগ ও কোর্স</option>
+              {MAKTAB_DEPARTMENT_LIST.map((dept) => (
+                <option key={dept} value={dept}>
+                  {dept}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -462,10 +477,10 @@ function ParentsContent() {
               onChange={(e) => setSelectedClassFilter(e.target.value)}
               className="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-emerald-600 font-medium text-slate-700 dark:text-slate-200"
             >
-              <option value="all">সকল শ্রেণি (All Classes)</option>
-              {CLASS_ORDER.map((cls, idx) => (
-                <option key={idx} value={cls}>
-                  {cls}
+              <option value="all">সকল ব্যাচ / শিফট</option>
+              {getMaktabBatchOptions(selectedDivision).map((batch) => (
+                <option key={batch} value={batch}>
+                  {batch}
                 </option>
               ))}
             </select>

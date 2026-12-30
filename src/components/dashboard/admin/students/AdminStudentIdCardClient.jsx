@@ -65,9 +65,10 @@ export default function IdCardGenerator() {
   // ফিল্টারিং স্টেটসমূহ
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSession, setSelectedSession] = useState("all");
-  const [selectedDivision, setSelectedDivision] = useState("all"); // preHifz, hifz, academy
-  const [selectedAcademyType, setSelectedAcademyType] = useState("all");
-  const [selectedClass, setSelectedClass] = useState("all");
+  const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
+  const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
+  const [selectedGender, setSelectedGender] = useState("all");
 
   // পেজিনেশন স্টেটসমূহ
   const [currentPage, setCurrentPage] = useState(1);
@@ -88,11 +89,12 @@ export default function IdCardGenerator() {
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all")
         params.append("sessionYear", selectedSession);
-      if (selectedDivision !== "all")
-        params.append("division", selectedDivision);
-      if (selectedAcademyType !== "all")
-        params.append("academyType", selectedAcademyType);
-      if (selectedClass !== "all") params.append("class", selectedClass);
+      if (selectedDepartment !== "all")
+        params.append("department", selectedDepartment);
+      if (selectedBatch !== "all") params.append("batch", selectedBatch);
+      if (selectedStudentStatus !== "all")
+        params.append("studentStatus", selectedStudentStatus);
+      if (selectedGender !== "all") params.append("gender", selectedGender);
 
       const response = await serverRequest(
         `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`,
@@ -122,9 +124,10 @@ export default function IdCardGenerator() {
     limit,
     searchTerm,
     selectedSession,
-    selectedDivision,
-    selectedAcademyType,
-    selectedClass,
+    selectedDepartment,
+    selectedBatch,
+    selectedStudentStatus,
+    selectedGender,
   ]);
 
   useEffect(() => {
@@ -264,18 +267,19 @@ export default function IdCardGenerator() {
 
         <StudentFilterBar
           variant="labeled"
-          includeHigherSecondary={false}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           selectedSession={selectedSession}
           onSessionChange={setSelectedSession}
           sessionYears={sessionYears}
-          selectedDivision={selectedDivision}
-          onDivisionChange={setSelectedDivision}
-          selectedAcademyType={selectedAcademyType}
-          onAcademyTypeChange={setSelectedAcademyType}
-          selectedClass={selectedClass}
-          onClassChange={setSelectedClass}
+          selectedDepartment={selectedDepartment}
+          onDepartmentChange={setSelectedDepartment}
+          selectedBatch={selectedBatch}
+          onBatchChange={setSelectedBatch}
+          selectedStudentStatus={selectedStudentStatus}
+          onStudentStatusChange={setSelectedStudentStatus}
+          selectedGender={selectedGender}
+          onGenderChange={setSelectedGender}
           onResetPage={() => setCurrentPage(1)}
         />
 

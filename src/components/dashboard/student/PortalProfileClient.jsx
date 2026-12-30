@@ -89,11 +89,14 @@ function formatAddressObject(addr) {
   if (!addr) return "—";
   if (typeof addr === "string") return addr.trim() || "—";
   const parts = [
-    addr.house ? `বাড়ি: ${addr.house}` : null,
+    addr.house ? `বাড়ী: ${addr.house}` : null,
     addr.road ? `রোড: ${addr.road}` : null,
+    addr.area ? `এলাকা: ${addr.area}` : null,
     addr.village ? `গ্রাম/মহল্লা: ${addr.village}` : null,
     addr.postOffice ? `ডাকঘর: ${addr.postOffice}` : null,
-    addr.thana ? `থানা/উপজেলা: ${addr.thana}` : null,
+    addr.upazila || addr.thana
+      ? `উপজেলা/থানা: ${addr.upazila || addr.thana}`
+      : null,
     addr.district ? `জেলা: ${addr.district}` : null,
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(", ") : "—";
@@ -373,16 +376,19 @@ export default function PortalAdmissionProfilePage({
 
                 <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1 text-xs">
                   <span className="px-3 py-1 rounded-xl bg-accent text-white font-mono font-black">
-                    আইডি: {student.studentId || "—"}
+                    ভর্তি নং: {student.admissionNo || student.studentId || "—"}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-white/10 border border-white/20 font-bold print:bg-slate-100 print:text-slate-900">
-                    শ্রেণি: {student.className || "—"}
+                    বিভাগ: {student.department || student.division || "—"}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-white/10 border border-white/20 font-bold print:bg-slate-100 print:text-slate-900">
-                    রোল: {student.roll || "—"}
+                    ব্যাচ/শিফট:{" "}
+                    {student.batch && student.batch !== "—"
+                      ? student.batch
+                      : student.className || "—"}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-white/10 border border-white/20 font-bold print:bg-slate-100 print:text-slate-900">
-                    বিভাগ: {student.division || "—"} ({student.residentialType || "—"})
+                    ধরন: {student.studentStatus || student.admissionType || "নতুন"}
                   </span>
                   <span className="px-3 py-1 rounded-xl bg-emerald-500/20 border border-emerald-300/40 font-bold inline-flex items-center gap-1 print:bg-emerald-50 print:text-emerald-900">
                     <BadgeCheck className="w-3.5 h-3.5" />
@@ -407,45 +413,62 @@ export default function PortalAdmissionProfilePage({
               </div>
 
               <div className="grid grid-cols-2 gap-3">
-                <InfoItem label="শিক্ষার্থী আইডি" value={student.studentId} mono />
-                <InfoItem label="রোল নম্বর" value={student.roll} mono />
-                <InfoItem label="বর্তমান শ্রেণি" value={student.className} />
+                <InfoItem label="ভর্তি নং" value={student.admissionNo || student.studentId} mono />
+                <InfoItem label="ফরম নং" value={student.formNo} mono />
+                <InfoItem label="ভর্তির তারিখ" value={student.admissionDate} mono />
                 <InfoItem label="শিক্ষাবর্ষ" value={student.sessionYear} />
-                <InfoItem label="সক্রিয় বিভাগ" value={student.division} />
-                <InfoItem label="আবাসিক ধরণ" value={student.residentialType} />
-                <InfoItem label="শাখা (Section)" value={student.section} />
-                <InfoItem label="শিফট" value={student.shift} />
-                <InfoItem label="দায়িত্বপ্রাপ্ত শিক্ষক" value={student.teacherName} />
+                <InfoItem label="শিক্ষার্থীর ধরন" value={student.studentStatus || student.admissionType} />
+                <InfoItem label="লিঙ্গ" value={student.gender} />
+                <div className="col-span-2">
+                  <InfoItem
+                    label="ভর্তিকৃত বিভাগ / কোর্স"
+                    value={student.department || student.division}
+                  />
+                </div>
+                <div className="col-span-2">
+                  <InfoItem
+                    label="নির্বাচিত ব্যাচ / শিফট"
+                    value={student.batch}
+                  />
+                </div>
                 <InfoItem
-                  label="পরীক্ষা হল ও আসন"
+                  label="বর্তমান স্কুল / কিন্ডারগার্টেন"
+                  value={student.currentSchool}
+                />
+                <InfoItem
+                  label="অধ্যয়নরত ক্লাস ও অবস্থান"
                   value={
-                    student.hallNo || student.seatNo
-                      ? `হল ${student.hallNo || "—"}, আসন ${student.seatNo || "—"}`
+                    student.currentClass
+                      ? `${student.currentClass}${student.classPosition ? ` (অবস্থান: ${student.classPosition})` : ""}`
                       : "—"
                   }
                 />
-                {student.divisionPreHifz?.active && (
-                  <InfoItem
-                    label="প্রি-হিফজ বিভাগ"
-                    value={`${student.divisionPreHifz.class || "—"} (${student.divisionPreHifz.type || "—"})`}
-                  />
-                )}
-                {student.divisionHifz?.active && (
-                  <InfoItem
-                    label="হিফজ বিভাগ"
-                    value={`${student.divisionHifz.class || "—"} (${student.divisionHifz.type || "—"})`}
-                  />
-                )}
-                {student.divisionAcademy?.active && (
-                  <InfoItem
-                    label="একাডেমিক বিভাগ"
-                    value={`${student.divisionAcademy.class || "—"} • ${student.divisionAcademy.academyType || "সাধারণ"} (${student.divisionAcademy.type || "—"})`}
-                  />
-                )}
                 <InfoItem
-                  label="অফিস সুপারিশকৃত শ্রেণি"
-                  value={student.officeUse?.recommendedClass}
+                  label="ভর্তি ফি (অফিস নির্ধারিত)"
+                  value={
+                    student.officeUse?.admissionFee
+                      ? `৳ ${student.officeUse.admissionFee}`
+                      : "—"
+                  }
                 />
+                <InfoItem
+                  label="মাসিক বেতন (অফিস নির্ধারিত)"
+                  value={
+                    student.officeUse?.monthlyFee
+                      ? `৳ ${student.officeUse.monthlyFee}`
+                      : "—"
+                  }
+                />
+                <div className="col-span-2">
+                  <InfoItem
+                    label="ভর্তিকালীন তা'লীমি (আরবী শিক্ষাগত) অবস্থা"
+                    value={
+                      student.academicCondition ||
+                      student.officeUse?.academicCondition ||
+                      student.officeUse?.initialArabicStatus
+                    }
+                  />
+                </div>
               </div>
             </section>
 

@@ -52,8 +52,15 @@ export default function FeaturedSections() {
       typeof window !== "undefined" &&
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobile =
+      typeof window !== "undefined" && window.innerWidth < 768;
 
-    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+    // On mobile viewports, keep final counters static to prevent scroll-time jank
+    if (
+      prefersReducedMotion ||
+      isMobile ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       return;
     }
 

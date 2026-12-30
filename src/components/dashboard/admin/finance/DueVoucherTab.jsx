@@ -20,7 +20,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { serverRequest } from "@/lib/serverActionClient";
-import { CLASS_ORDER } from "@/lib/studentUtils";
+import { MAKTAB_DEPARTMENT_LIST as CLASS_ORDER } from "@/lib/studentUtils";
 import DueVoucherHtmlLayout from "@/components/print/DueVoucherHtmlLayout";
 import { useReliablePrint } from "@/components/print/VoucherSharedParts";
 import {

@@ -111,7 +111,6 @@ export function resolveRevalidationTargets(apiPath) {
     tags.add(CACHE_TAGS.ROUTINES);
     tags.add(CACHE_TAGS.EXAMS);
     paths.add("/academics/routine/class-wise");
-    paths.add("/dashboard/shared/academics/class-routine");
     paths.add("/dashboard/shared/academics/exam-results/exam/routine");
     paths.add("/dashboard/parent/routines");
   }

@@ -7,6 +7,7 @@ import { authClient } from "@/lib/auth-client";
 import { isAdminOrSuperRole } from "@/lib/roleRouting";
 import { formatAcademicYear } from "@/lib/academicYear";
 import {
+  MAKTAB_DEPARTMENT_LIST,
   RECENT_SESSION_YEARS,
   toBengaliDigits,
   toEnglishDigits,
@@ -50,7 +51,9 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
     userRef.current = user;
   }, [user]);
 
-  const [selectedClass, setSelectedClass] = useState("প্রথম");
+  const [selectedClass, setSelectedClass] = useState(
+    MAKTAB_DEPARTMENT_LIST[0] || "আফটার স্কুল মাকতাব",
+  );
   const [selectedSubject, setSelectedSubject] = useState("কুরআন ও তাজভীদ-০১");
   const [examType, setExamType] = useState("annual");
   const [year, setYear] = useState(siteConfig.academicSession.currentBn);
@@ -604,34 +607,13 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
                   </optgroup>
                 ))
               ) : (
-                <>
-                  <optgroup label={`-- ${localizeDeptName("প্রি-হিফজ", language)} --`} className="dark:bg-surface-card">
-                    <option value="কায়দা/আমপারা">{localizeClassName("কায়দা/আমপারা", language)}</option>
-                    <option value="নাজেরা">{localizeClassName("নাজেরা", language)}</option>
-                  </optgroup>
-                  <optgroup label={`-- ${localizeDeptName("হিফজ", language)} --`} className="dark:bg-surface-card">
-                    <option value="সবক">{localizeClassName("সবক", language)}</option>
-                    <option value="শুনানি">{localizeClassName("শুনানি", language)}</option>
-                  </optgroup>
-                  <optgroup label={`-- ${localizeDeptName("প্রাক-প্রাথমিক", language)} --`} className="dark:bg-surface-card">
-                    <option value="প্লে">{localizeClassName("প্লে", language)}</option>
-                    <option value="নার্সারি">{localizeClassName("নার্সারি", language)}</option>
-                  </optgroup>
-                  <optgroup label={`-- ${localizeDeptName("প্রাথমিক", language)} --`} className="dark:bg-surface-card">
-                    <option value="প্রথম">{localizeClassName("প্রথম", language)}</option>
-                    <option value="দ্বিতীয়">{localizeClassName("দ্বিতীয়", language)}</option>
-                    <option value="তৃতীয়">{localizeClassName("তৃতীয়", language)}</option>
-                    <option value="চতুর্থ">{localizeClassName("চতুর্থ", language)}</option>
-                    <option value="পঞ্চম">{localizeClassName("পঞ্চম", language)}</option>
-                  </optgroup>
-                  <optgroup label={`-- ${localizeDeptName("মাধ্যমিক", language)} --`} className="dark:bg-surface-card">
-                    <option value="ষষ্ঠ">{localizeClassName("ষষ্ঠ", language)}</option>
-                    <option value="সপ্তম">{localizeClassName("সপ্তম", language)}</option>
-                    <option value="অষ্টম">{localizeClassName("অষ্টম", language)}</option>
-                    <option value="নবম">{localizeClassName("নবম", language)}</option>
-                    <option value="দশম">{localizeClassName("দশম", language)}</option>
-                  </optgroup>
-                </>
+                <optgroup label="-- আফটার স্কুল মাকতাব বিভাগ ও কোর্স --" className="dark:bg-surface-card">
+                  {MAKTAB_DEPARTMENT_LIST.map((dept) => (
+                    <option key={dept} value={dept}>
+                      {dept}
+                    </option>
+                  ))}
+                </optgroup>
               )}
             </select>
           </div>

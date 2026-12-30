@@ -8,7 +8,10 @@ import {
   getOrderedSubjectsForClass,
 } from "@/lib/subjectConfig";
 import { useLanguage } from "@/context/LanguageContext";
-import { toLocalizedDigits } from "@/lib/studentUtils";
+import {
+  MAKTAB_DEPARTMENT_LIST,
+  toLocalizedDigits,
+} from "@/lib/studentUtils";
 import siteConfig from "@/config/siteConfig";
 
 export default function AdminRoutineForm() {
@@ -37,23 +40,8 @@ export default function AdminRoutineForm() {
     },
   ]);
 
-  // ম্যানুয়ালি সকল বিভাগের সকল শ্রেণির নাম ইনিশিয়াল স্টেট হিসেবে সেট করা
-  const [classes, setClasses] = useState([
-    "প্লে",
-    "নার্সারি",
-    "প্রথম",
-    "দ্বিতীয়",
-    "তৃতীয়",
-    "চতুর্থ",
-    "পঞ্চম",
-    "ষষ্ঠ",
-    "সপ্তম",
-    "অষ্টম",
-    "কায়দা/আমপারা",
-    "নাজেরা",
-    "সবক",
-    "শুনানি",
-  ]);
+  // আফটার স্কুল মাকতাবের সকল বিভাগ ও কোর্স ইনিশিয়াল স্টেট হিসেবে সেট করা
+  const [classes, setClasses] = useState([...MAKTAB_DEPARTMENT_LIST]);
 
   const [routineMatrix, setRoutineMatrix] = useState({});
   const [syllabusMap, setSyllabusMap] = useState(DEFAULT_CLASS_SUBJECTS);

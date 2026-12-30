@@ -117,17 +117,17 @@ export default function DueVoucherHtmlLayout({ voucher }) {
                 </span>
               </div>
               <div className="flex items-center justify-end gap-1 text-right">
-                <span className="font-bold text-slate-500">আইডি / রোল:</span>
+                <span className="font-bold text-slate-500">ভর্তি নং:</span>
                 <span className="font-mono font-bold text-slate-800">
-                  {student.studentId}
-                  {student.roll ? ` (রোল: ${formatBanglaNumber(student.roll)})` : ""}
+                  {student.admissionNo || student.studentId}
                 </span>
               </div>
 
               <div className="flex items-center gap-1">
-                <span className="font-bold text-slate-500">শ্রেণি ও ধরণ:</span>
+                <span className="font-bold text-slate-500">বিভাগ ও ব্যাচ:</span>
                 <span className="font-bold text-slate-800">
-                  {student.className} ({student.residentialType || "অনাবাসিক"})
+                  {student.department || student.className}
+                  {student.batch && student.batch !== "—" ? ` (${student.batch})` : ""}
                 </span>
               </div>
               <div className="flex items-center justify-end gap-1 text-right">

@@ -39,22 +39,22 @@ export const siteConfig = {
   },
 
   slogan: {
-    bn: "ভ্যারিটাস ফাউন্ডেশন-এর একটি উদ্যোগ",
-    en: "An Initiative of Veritas Foundation",
-    ar: "مبادرة من مؤسسة فيريتاس",
-    taglineBn: "জ্ঞান, চরিত্র ও বিশ্বাসের ভিত্তি",
-    taglineEn: "Foundation of Knowledge, Character & Faith",
-    taglineAr: "أساس العلم والأخلاق والإيمان",
+    bn: "“প্রজন্মের আলোকিত পাঠশালা”",
+    en: "Enlightened School of the Generation",
+    ar: "مدرسة الجيل المشرق",
+    taglineBn: "“প্রজন্মের আলোকিত পাঠশালা”",
+    taglineEn: "Enlightened School of the Generation",
+    taglineAr: "مدرسة الجيل المشرق",
   },
 
   description: {
-    bn: "স্কুলগামী শিক্ষার্থীদের জন্য কুরআন শিক্ষা, ইসলামী আদব-আখলাক, নৈতিক মূল্যবোধ এবং আরবি ভাষায় দক্ষতার মাধ্যমে গড়ে তোলা হচ্ছে জ্ঞান, চরিত্র ও বিশ্বাসের একটি শক্তিশালী ভিত্তি।",
-    en: "Building a strong foundation of knowledge, character, and faith for school-going children through Quran learning, Islamic manners, moral values, and Arabic proficiency at After School Maktab – Ishwarganj Branch.",
-    ar: "بناء أساس متين من العلم والأخلاق والإيمان لطلاب المدارس من خلال تعليم القرآن والآداب الإسلامية والقيم الأخلاقية واللغة العربية.",
+    bn: "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
+    en: "An exceptional batch-based Quran and Islamic education initiative for kindergarten, school, college, and university students, men and women, and learners of all ages at After School Maktab – Ishwarganj Branch.",
+    ar: "مبادرة متميزة لتعليم القرآن والعلوم الإسلامية بنظام الدفعات لطلاب رياض الأطفال والمدارس والكليات والجامعات والرجال والنساء وجميع الأعمار.",
     shortBn:
-      "স্কুলগামী শিশুদের কুরআন শিক্ষা, ইসলামী আদব-আখলাক, নৈতিক মূল্যবোধ ও মৌলিক শিক্ষার দৃঢ় ভিত্তি গড়ে তুলে তাদের সুন্দর চরিত্র ও আলোকিত ভবিষ্যতের পথে এগিয়ে নিতে নিবেদিত।",
+      "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
     shortEn:
-      "Dedicated to nurturing school-going children with Quran education, Islamic etiquette, moral values, and a strong foundation for a bright future in Ishwarganj.",
+      "An exceptional batch-based Quran and Islamic education initiative for students and learners of all ages in Ishwarganj.",
   },
 
   establishedYear: {
@@ -109,7 +109,7 @@ export const siteConfig = {
     siteUrl:
       process.env.NEXT_PUBLIC_SITE_URL ||
       "https://afterschoolmaktab-ishwarganj.com",
-    defaultTitle: "After School Maktab | ভ্যারিটাস ফাউন্ডেশন-এর একটি উদ্যোগ",
+    defaultTitle: "After School Maktab",
     titleTemplate: "%s | After School Maktab (ইশ্বরগঞ্জ শাখা)",
     ogImage: "/og-image.png",
     ogImageWidth: 1200,
@@ -121,7 +121,6 @@ export const siteConfig = {
       "আফটার স্কুল মাকতাব",
       "আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা",
       "After School Maktab Ishwarganj",
-      "ভ্যারিটাস ফাউন্ডেশন",
       "ইশ্বরগঞ্জ কুরআন শিক্ষা",
       "Maktab Ishwarganj",
       "Offline Quran Lessons Ishwarganj",
@@ -202,17 +201,16 @@ export const siteConfig = {
   // 4. CONTACT & LOCATION INFO (UPDATE ISHWARGANJ BRANCH PLACEHOLDERS HERE)
   // ---------------------------------------------------------------------------
   contacts: {
-    // TODO: Replace Ishwarganj Branch phone, email, and domain in this single block
-    phone: ["[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]"],
-    phoneBn: ["[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]"],
-    primaryPhone: "[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]",
-    primaryPhoneIntl: "[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]",
-    primaryPhoneBn: "[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]",
-    officePhone: "[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]",
-    officePhoneBn: "[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]",
-    whatsapp: "01XXXXXXXXX",
-    whatsappRaw: "8801XXXXXXXXX",
-    whatsappBn: "[ইশ্বরগঞ্জ শাখার ফোন নম্বর বসান]",
+    phone: ["01602-121642", "01744-652513"],
+    phoneBn: ["০১৬০২-১২১৬৪২", "০১৭৪৪-৬৫২৫১৩"],
+    primaryPhone: "01602-121642, 01744-652513",
+    primaryPhoneIntl: "+8801602-121642, +8801744-652513",
+    primaryPhoneBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    officePhone: "01602-121642, 01744-652513",
+    officePhoneBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    whatsapp: "01602-121642",
+    whatsappRaw: "8801602121642",
+    whatsappBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
     email: "[ইশ্বরগঞ্জ শাখার ইমেইল বসান]",
     emailHref: "mailto:ishwarganj@afterschoolmaktab.com",
     website: "https://afterschoolmaktab-ishwarganj.com",
@@ -222,15 +220,14 @@ export const siteConfig = {
   },
 
   address: {
-    // TODO: Replace with exact Ishwarganj branch street address
-    bn: "[ইশ্বরগঞ্জ শাখার ঠিকানা বসান], ইশ্বরগঞ্জ, ময়মনসিংহ।",
-    prospectusBn: "[ইশ্বরগঞ্জ শাখার ঠিকানা বসান], ইশ্বরগঞ্জ, ময়মনসিংহ।",
-    en: "[Enter Ishwarganj Branch Address], Ishwarganj, Mymensingh, Bangladesh.",
-    ar: "[أدخل عنوان فرع إيشوارغنج]، إيشوارغنج، ميمنسينغ، بنغلاديش.",
-    shortBn: "ইশ্বরগঞ্জ, ময়মনসিংহ",
+    bn: "কালীবাড়ি রোড [মন্দির সংলগ্ন], ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    prospectusBn: "কালীবাড়ি রোড [মন্দির সংলগ্ন], ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    en: "Kalibari Road [Adjacent to Mandir], Ishwarganj, Mymensingh, Bangladesh.",
+    ar: "طريق كاليباري [بجوار المعبد]، إيشوارغنج، ميمنسينغ، بنغلاديش.",
+    shortBn: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
     shortEn: "Ishwarganj, Mymensingh",
     shortAr: "إيشوارغنج، ميمنسينغ",
-    campusAddressBn: "[ইশ্বরগঞ্জ শাখার ঠিকানা বসান], ইশ্বরগঞ্জ, ময়মনসিংহ",
+    campusAddressBn: "কালীবাড়ি রোড [মন্দির সংলগ্ন], ঈশ্বরগঞ্জ, ময়মনসিংহ",
     district: "ময়মনসিংহ",
     districtEn: "Mymensingh",
     division: "ময়মনসিংহ",
@@ -270,54 +267,13 @@ export const siteConfig = {
     youtube: "https://www.youtube.com/",
     youtubeHandle: "@afterschoolmaktab-ishwarganj",
     youtubeLabel: "After School Maktab – Ishwarganj",
-    whatsapp: "https://wa.me/8801XXXXXXXXX",
+    whatsapp: "https://wa.me/8801602121642",
   },
 
   // ---------------------------------------------------------------------------
   // 5B. OFFICIAL GOVERNING BODY & ZAKAT / SADAQAH DONATION DETAILS
   // ---------------------------------------------------------------------------
-  governingBody: [
-    {
-      id: "president",
-      roleBn: "সভাপতি",
-      roleEn: "President",
-      nameBn: "ড. এ এফ এম সালাউদ্দিন",
-      credentialBn: "অতিরিক্ত রেজিস্ট্রার, শাবিপ্রবি, সিলেট",
-      tier: "top",
-    },
-    {
-      id: "secretary",
-      roleBn: "সেক্রেটারি",
-      roleEn: "Secretary",
-      nameBn: "মো. শফিকুল ইসলাম",
-      credentialBn: "",
-      tier: "executive",
-    },
-    {
-      id: "treasurer",
-      roleBn: "কোষাধ্যক্ষ",
-      roleEn: "Treasurer",
-      nameBn: "আবু সালেহ",
-      credentialBn: "",
-      tier: "executive",
-    },
-    {
-      id: "principal",
-      roleBn: "প্রিন্সিপাল",
-      roleEn: "Principal",
-      nameBn: "মোহাম্মদ তারেক হাসান মাদানী",
-      credentialBn: "",
-      tier: "administration",
-    },
-    {
-      id: "vice-principal",
-      roleBn: "ভাইস-প্রিন্সিপাল",
-      roleEn: "Vice-Principal",
-      nameBn: "মাহদী হাসান মাদানী",
-      credentialBn: "",
-      tier: "administration",
-    },
-  ],
+  governingBody: [],
 
   donation: {
     accountName: "As-Salam Ideal Madrasah",
@@ -478,12 +434,12 @@ export const siteConfig = {
   maktab: {
     hero: {
       bismillah: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-      badge: "ভ্যারিটাস ফাউন্ডেশন-এর একটি উদ্যোগ",
+      badge: "",
       headlinePrefix: "আফটার স্কুল",
       headlineAccent: "মাকতাব",
       branchBadge: "ইশ্বরগঞ্জ শাখা",
       description:
-        "স্কুলগামী শিক্ষার্থীদের জন্য কুরআন শিক্ষা, ইসলামী আদব-আখলাক, নৈতিক মূল্যবোধ এবং আরবি ভাষায় দক্ষতার মাধ্যমে গড়ে তোলা হচ্ছে জ্ঞান, চরিত্র ও বিশ্বাসের একটি শক্তিশালী ভিত্তি।",
+        "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
       primaryCta: { label: "ভর্তি আবেদন", href: "/admission" },
       secondaryCta: { label: "আরও জানুন", href: "/our-story" },
       quickPills: [
@@ -770,8 +726,8 @@ export const siteConfig = {
 
     footer: {
       description:
-        "স্কুলগামী শিশুদের কুরআন শিক্ষা, ইসলামী আদব-আখলাক, নৈতিক মূল্যবোধ ও মৌলিক শিক্ষার দৃঢ় ভিত্তি গড়ে তুলে তাদের সুন্দর চরিত্র ও আলোকিত ভবিষ্যতের পথে এগিয়ে নিতে নিবেদিত।",
-      badge: "ভ্যারিটাস ফাউন্ডেশন-এর একটি উদ্যোগ",
+        "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
+      badge: "“প্রজন্মের আলোকিত পাঠশালা”",
       sitemapLinks: [
         { name: "Home", href: "/" },
         { name: "Our Story", href: "/our-story" },
@@ -796,18 +752,9 @@ export const siteConfig = {
     },
 
     leadership: {
-      chiefAdvisor: {
-        roleBn: "প্রধান উপদেষ্টা",
-        roleEn: "Chief Advisor",
-        nameBn: "প্রফেসর ডক্টর ফজলে ইলাহী",
-      },
-      chiefCoordinator: {
-        roleBn: "প্রধান সমন্বয়ক",
-        roleEn: "Chief Coordinator",
-        nameBn: "ব্রিঃ জেঃ (অবঃ) হাসান মোঃ শামসুদ্দীন",
-        messageBn:
-          "সন্তান আল্লাহর পক্ষ থেকে এক মহান নেয়ামত ও আমানত। বর্তমান সময়ে প্রযুক্তি আসক্তি, নৈতিক অবক্ষয় ও দ্বীন থেকে দূরত্বের কারণে সন্তানদের সঠিক দ্বীনি শিক্ষায় গড়ে তোলা অত্যন্ত জরুরি। এই দায়িত্ববোধ থেকেই ভ্যারিটাস ফাউন্ডেশনের উদ্যোগে “আফটার স্কুল মাকতাব” — স্কুল শিক্ষার্থীদের জন্য কুরআন ও বেসিক দ্বীন শিক্ষার একটি সুন্দর প্রয়াস। ইশ্বরগঞ্জ শাখায় আপনার সন্তানের সুন্দর ভবিষ্যৎ গড়ার এই যাত্রায় আপনিও আমাদের সাথে যুক্ত হোন। আল্লাহ আমাদের এই প্রচেষ্টা কবুল করুন। আমীন।",
-      },
+      boardMembers: [],
+      chiefAdvisor: null,
+      chiefCoordinator: null,
     },
   },
 

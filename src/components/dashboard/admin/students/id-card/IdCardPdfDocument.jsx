@@ -122,13 +122,13 @@ export const IdCardPdfDocument = ({ students, getStudentClassDetails }) => {
                       "N/A"}
                   </Text>
                   <Text style={styles.idTag}>
-                    আইডি: {student.studentId || "N/A"}
+                    ভর্তি নং: {student.admissionNo || student.studentId || "N/A"}
                   </Text>
                   <Text style={styles.infoText}>
-                    বিভাগ: {details.divisionName}
+                    বিভাগ: {details.department || details.divisionName}
                   </Text>
                   <Text style={styles.infoText}>
-                    শ্রেণি: {details.className}
+                    ব্যাচ: {details.batch && details.batch !== "—" ? details.batch : details.className}
                   </Text>
                   <Text style={styles.infoText}>
                     মোবাইল:{" "}

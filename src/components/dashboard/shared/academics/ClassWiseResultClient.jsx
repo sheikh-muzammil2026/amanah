@@ -39,7 +39,10 @@ import Pagination from "@/components/common/Pagination";
 import PrintSignatures from "@/components/print/PrintSignatures";
 import PrintSocialFooter from "@/components/print/PrintSocialFooter";
 import useUrlPagination from "@/hooks/useUrlPagination";
-import { toLocalizedDigits } from "@/lib/studentUtils";
+import {
+  MAKTAB_DEPARTMENT_LIST,
+  toLocalizedDigits,
+} from "@/lib/studentUtils";
 import { useReactToPrint } from "react-to-print";
 import { Printer, Loader2 } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
@@ -80,7 +83,9 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
   }, [user]);
 
   const [selectedClass, setSelectedClass] = useState(() =>
-    isAdmin ? "প্রথম" : assignedClassNames[0] || "",
+    isAdmin
+      ? MAKTAB_DEPARTMENT_LIST[0] || "আফটার স্কুল মাকতাব"
+      : assignedClassNames[0] || "",
   );
   const [notAssignedError, setNotAssignedError] = useState(false);
   const [examType, setExamType] = useState("term1");
@@ -1581,34 +1586,13 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
                     </optgroup>
                   ))
                 ) : (
-                  <>
-                    <optgroup label={`-- ${localizeDeptName("প্রি-হিফজ", language)} --`}>
-                      <option value="কায়দা/আমপারা">{localizeClassName("কায়দা/আমপারা", language)}</option>
-                      <option value="নাজেরা">{localizeClassName("নাজেরা", language)}</option>
-                    </optgroup>
-                    <optgroup label={`-- ${localizeDeptName("হিফজ", language)} --`}>
-                      <option value="সবক">{localizeClassName("সবক", language)}</option>
-                      <option value="শুনানি">{localizeClassName("শুনানি", language)}</option>
-                    </optgroup>
-                    <optgroup label={`-- ${localizeDeptName("প্রাক-প্রাথমিক", language)} --`}>
-                      <option value="প্লে">{localizeClassName("প্লে", language)}</option>
-                      <option value="নার্সারি">{localizeClassName("নার্সারি", language)}</option>
-                    </optgroup>
-                    <optgroup label={`-- ${localizeDeptName("প্রাথমিক", language)} --`}>
-                      <option value="প্রথম">{localizeClassName("প্রথম", language)}</option>
-                      <option value="দ্বিতীয়">{localizeClassName("দ্বিতীয়", language)}</option>
-                      <option value="তৃতীয়">{localizeClassName("তৃতীয়", language)}</option>
-                      <option value="চতুর্থ">{localizeClassName("চতুর্থ", language)}</option>
-                      <option value="পঞ্চম">{localizeClassName("পঞ্চম", language)}</option>
-                    </optgroup>
-                    <optgroup label={`-- ${localizeDeptName("মাধ্যমিক", language)} --`}>
-                      <option value="ষষ্ঠ">{localizeClassName("ষষ্ঠ", language)}</option>
-                      <option value="সপ্তম">{localizeClassName("সপ্তম", language)}</option>
-                      <option value="অষ্টম">{localizeClassName("অষ্টম", language)}</option>
-                      <option value="নবম">{localizeClassName("নবম", language)}</option>
-                      <option value="দশম">{localizeClassName("দশম", language)}</option>
-                    </optgroup>
-                  </>
+                  <optgroup label="-- আফটার স্কুল মাকতাব বিভাগ ও কোর্স --">
+                    {MAKTAB_DEPARTMENT_LIST.map((dept) => (
+                      <option key={dept} value={dept}>
+                        {dept}
+                      </option>
+                    ))}
+                  </optgroup>
                 )}
               </select>
             </div>

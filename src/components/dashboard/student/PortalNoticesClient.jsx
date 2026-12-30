@@ -29,7 +29,12 @@ const AUDIENCE_META = {
     icon: UserCheck,
   },
   class_students: {
-    label: "শ্রেণি নোটিশ",
+    label: "বিভাগ / ব্যাচ নোটিশ",
+    badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
+    icon: GraduationCap,
+  },
+  department_batch: {
+    label: "বিভাগ / ব্যাচ নোটিশ",
     badge: "bg-indigo-50 text-indigo-700 border-indigo-200",
     icon: GraduationCap,
   },
@@ -116,7 +121,11 @@ export default function PortalNoticeInboxPage({
     const list = Array.isArray(data?.notices) ? data.notices : [];
     const q = searchTerm.trim().toLowerCase();
     return list.filter((n) => {
-      const audMatch = activeFilter === "all" || n.audienceType === activeFilter;
+      const audMatch =
+        activeFilter === "all" ||
+        n.audienceType === activeFilter ||
+        (activeFilter === "class_students" &&
+          n.audienceType === "department_batch");
       const searchMatch =
         !q ||
         (n.title && n.title.toLowerCase().includes(q)) ||
@@ -159,8 +168,8 @@ export default function PortalNoticeInboxPage({
             </h1>
             <p className="text-xs text-text-muted">
               {student
-                ? `${student.name} • শ্রেণি: ${student.className} — প্রশাসন ও শ্রেণি শিক্ষকের সকল অফিসিয়াল বিজ্ঞপ্তি`
-                : "প্রশাসন ও শ্রেণি শিক্ষকের সকল অফিসিয়াল বিজ্ঞপ্তি"}
+                ? `${student.name} • বিভাগ: ${student.department || student.className}${student.batch && student.batch !== "—" ? ` (${student.batch})` : ""} — প্রশাসন ও শিক্ষকদের সকল অফিসিয়াল বিজ্ঞপ্তি`
+                : "প্রশাসন ও শিক্ষকদের সকল অফিসিয়াল বিজ্ঞপ্তি"}
             </p>
           </div>
 

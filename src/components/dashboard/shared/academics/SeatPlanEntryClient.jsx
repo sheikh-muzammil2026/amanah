@@ -92,12 +92,13 @@ export default function AllStudentsPage() {
     const [savingId, setSavingId] = useState(null);
     const [isSavingAll, setIsSavingAll] = useState(false);
 
-    // ফিল্টারিং স্টেটসমূহ
+    // ফিল্টারিং স্টেটসমূহ (After School Maktab)
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedSession, setSelectedSession] = useState("all");
-    const [selectedDivision, setSelectedDivision] = useState("all"); // preHifz, hifz, academy
-    const [selectedAcademyType, setSelectedAcademyType] = useState("all");
-    const [selectedClass, setSelectedClass] = useState("all");
+    const [selectedDepartment, setSelectedDepartment] = useState("all");
+    const [selectedBatch, setSelectedBatch] = useState("all");
+    const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
+    const [selectedGender, setSelectedGender] = useState("all");
 
     // পরীক্ষার তালিকা লাইভ লোড করা
     useEffect(() => {
@@ -366,20 +367,38 @@ export default function AllStudentsPage() {
 
                 const studentYear = (student.sessionYear || "").split(/[-–/]/)[0].trim();
                 const matchesSession = selectedSession === "all" || studentYear === selectedSession;
-                const matchesDivision = selectedDivision === "all" || details.divisionKey === selectedDivision;
-                const matchesAcademyType = selectedAcademyType === "all" || details.academyType === selectedAcademyType;
-                const matchesClass = selectedClass === "all" || details.className === selectedClass;
+                const matchesDepartment =
+                    selectedDepartment === "all" ||
+                    String(details.department || details.divisionName || "").includes(selectedDepartment);
+                const matchesBatch =
+                    selectedBatch === "all" ||
+                    String(details.batch || "").includes(selectedBatch);
+                const matchesStatus =
+                    selectedStudentStatus === "all" ||
+                    details.studentStatus === selectedStudentStatus;
+                const matchesGender =
+                    selectedGender === "all" ||
+                    details.gender === selectedGender;
 
                 return (
                     matchesSearch &&
                     matchesSession &&
-                    matchesDivision &&
-                    matchesAcademyType &&
-                    matchesClass
+                    matchesDepartment &&
+                    matchesBatch &&
+                    matchesStatus &&
+                    matchesGender
                 );
             })
             .sort(compareStudentsByClassAndRoll);
-    }, [students, searchTerm, selectedSession, selectedDivision, selectedAcademyType, selectedClass]);
+    }, [
+        students,
+        searchTerm,
+        selectedSession,
+        selectedDepartment,
+        selectedBatch,
+        selectedStudentStatus,
+        selectedGender,
+    ]);
 
     // সকল পরিবর্তিত সিট প্ল্যান একসাথে বাল্ক সেভ
     const handleBulkSave = async () => {
@@ -611,23 +630,24 @@ export default function AllStudentsPage() {
                 </div>
             </div>
 
-            {/* ৩. এডভান্সড ফিল্টারিং সেকশন */}
+            {/* ৩. এডভান্সড ফিল্টারিং সেকশন (After School Maktab) */}
             <StudentFilterBar
                 variant="card"
                 theme="emerald"
                 className="print:hidden"
-                includeHigherSecondary={false}
                 searchTerm={searchTerm}
                 onSearchChange={setSearchTerm}
                 selectedSession={selectedSession}
                 onSessionChange={setSelectedSession}
                 sessionYears={sessionYears}
-                selectedDivision={selectedDivision}
-                onDivisionChange={setSelectedDivision}
-                selectedAcademyType={selectedAcademyType}
-                onAcademyTypeChange={setSelectedAcademyType}
-                selectedClass={selectedClass}
-                onClassChange={setSelectedClass}
+                selectedDepartment={selectedDepartment}
+                onDepartmentChange={setSelectedDepartment}
+                selectedBatch={selectedBatch}
+                onBatchChange={setSelectedBatch}
+                selectedStudentStatus={selectedStudentStatus}
+                onStudentStatusChange={setSelectedStudentStatus}
+                selectedGender={selectedGender}
+                onGenderChange={setSelectedGender}
             />
 
             {/* ৪. মেইন ডাটা টেবিল (সিট প্ল্যান / সিট প্ল্যান প্রিভিউ) */}

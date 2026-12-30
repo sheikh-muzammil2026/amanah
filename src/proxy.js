@@ -98,7 +98,7 @@ export async function proxy(request) {
     );
   }
 
-  // 4b. Redirect legacy/alias Super Admin dashboard URLs to unified /dashboard/admin
+  // 4b. Redirect legacy/alias Super Admin dashboard URLs to unified /dashboard/admin (Super Admin only)
   if (
     pathname === "/dashboard/super_admin" ||
     pathname.startsWith("/dashboard/super_admin/") ||
@@ -107,7 +107,7 @@ export async function proxy(request) {
     pathname === "/dashboard/superadmin" ||
     pathname.startsWith("/dashboard/superadmin/")
   ) {
-    if (isAdminOrSuper) {
+    if (isSuperAdmin) {
       const targetSuffix = pathname
         .replace(/^\/dashboard\/(super_admin|super-admin|superadmin)/i, "")
         .trim();
@@ -137,9 +137,9 @@ export async function proxy(request) {
     );
   }
 
-  // Unified Student & Parent Portal: accessible to student, parent, and Super Admin
+  // Unified Student & Parent Portal: strictly isolated to student and parent roles
   if (pathname.startsWith("/dashboard/parent")) {
-    if (userRole === "parent" || userRole === "student" || isSuperAdmin) {
+    if (userRole === "parent" || userRole === "student") {
       return NextResponse.next();
     }
     return NextResponse.redirect(
@@ -147,9 +147,9 @@ export async function proxy(request) {
     );
   }
 
-  // Redirect /dashboard/student to the unified /dashboard/parent portal for student, parent, and Super Admin
+  // Redirect /dashboard/student to the unified /dashboard/parent portal for student and parent roles only
   if (pathname.startsWith("/dashboard/student")) {
-    if (userRole === "student" || userRole === "parent" || isSuperAdmin) {
+    if (userRole === "student" || userRole === "parent") {
       return NextResponse.redirect(new URL("/dashboard/parent", request.url));
     }
     return NextResponse.redirect(
@@ -157,9 +157,9 @@ export async function proxy(request) {
     );
   }
 
-  // Check /dashboard/staff routes (accessible to staff role and Super Admin)
+  // Check /dashboard/staff routes (strictly isolated to staff role only)
   if (pathname.startsWith("/dashboard/staff")) {
-    if (userRole === "staff" || isSuperAdmin) {
+    if (userRole === "staff") {
       return NextResponse.next();
     }
     return NextResponse.redirect(

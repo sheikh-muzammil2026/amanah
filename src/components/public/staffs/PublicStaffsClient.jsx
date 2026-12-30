@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import PersonDetailsModal from "@/components/common/PersonDetailsModal";
 import StaffCard from "@/components/common/StaffCard";
+import SectionEmptyState from "@/components/common/SectionEmptyState";
 import siteConfig from "@/config/siteConfig";
 
 export default function StaffsPage({ initialData = {} }) {
@@ -159,6 +160,8 @@ export default function StaffsPage({ initialData = {} }) {
               </div>
             ))}
           </div>
+        ) : staffList.length === 0 ? (
+          <SectionEmptyState icon={UserCheck} />
         ) : filteredStaff.length === 0 ? (
           <div className="bg-white rounded-2xl border border-dashed border-border-soft p-12 text-center">
             <UserCheck className="w-12 h-12 text-slate-400 mx-auto mb-3" />

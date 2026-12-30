@@ -83,14 +83,13 @@ export default function AdmitCardGenerator() {
   const [examList, setExamList] = useState([]);
   const [examTime, setExamTime] = useState("");
 
-  // ফিল্টারিং স্টেটসমূহ
+  // ফিল্টারিং স্টেটসমূহ (After School Maktab)
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSession, setSelectedSession] = useState("all");
-  const [selectedDivision, setSelectedDivision] = useState("all");
-  const [selectedAcademyType, setSelectedAcademyType] = useState("all");
-  const [selectedClass, setSelectedClass] = useState("all");
-  const [selectedType, setSelectedType] = useState("all");
-  const [selectedFeeCategory, setSelectedFeeCategory] = useState("all");
+  const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
+  const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
+  const [selectedGender, setSelectedGender] = useState("all");
 
   // পেজিনেশন স্টেটসমূহ
   const [currentPage, setCurrentPage] = useState(1);
@@ -135,14 +134,12 @@ export default function AdmitCardGenerator() {
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all")
         params.append("sessionYear", selectedSession);
-      if (selectedDivision !== "all")
-        params.append("division", selectedDivision);
-      if (selectedAcademyType !== "all")
-        params.append("academyType", selectedAcademyType);
-      if (selectedClass !== "all") params.append("class", selectedClass);
-      if (selectedType !== "all") params.append("type", selectedType);
-      if (selectedFeeCategory !== "all")
-        params.append("feeCategory", selectedFeeCategory);
+      if (selectedDepartment !== "all")
+        params.append("department", selectedDepartment);
+      if (selectedBatch !== "all") params.append("batch", selectedBatch);
+      if (selectedStudentStatus !== "all")
+        params.append("studentStatus", selectedStudentStatus);
+      if (selectedGender !== "all") params.append("gender", selectedGender);
 
       const response = await serverRequest(
         `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`,
@@ -172,11 +169,10 @@ export default function AdmitCardGenerator() {
     limit,
     searchTerm,
     selectedSession,
-    selectedDivision,
-    selectedAcademyType,
-    selectedClass,
-    selectedType,
-    selectedFeeCategory,
+    selectedDepartment,
+    selectedBatch,
+    selectedStudentStatus,
+    selectedGender,
     t,
   ]);
 
@@ -331,22 +327,22 @@ export default function AdmitCardGenerator() {
           </div>
         </div>
 
-        {/* ফিল্টারিং অপশনসমূহ */}
+        {/* ফিল্টারিং অপশনসমূহ (After School Maktab) */}
         <StudentFilterBar
           variant="labeled"
-          sessionLabel={t("examResults.common.sessionSlash")}
-          divisionLabel={t("examResults.common.division")}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           selectedSession={selectedSession}
           onSessionChange={setSelectedSession}
           sessionYears={sessionYears}
-          selectedDivision={selectedDivision}
-          onDivisionChange={setSelectedDivision}
-          selectedAcademyType={selectedAcademyType}
-          onAcademyTypeChange={setSelectedAcademyType}
-          selectedClass={selectedClass}
-          onClassChange={setSelectedClass}
+          selectedDepartment={selectedDepartment}
+          onDepartmentChange={setSelectedDepartment}
+          selectedBatch={selectedBatch}
+          onBatchChange={setSelectedBatch}
+          selectedStudentStatus={selectedStudentStatus}
+          onStudentStatusChange={setSelectedStudentStatus}
+          selectedGender={selectedGender}
+          onGenderChange={setSelectedGender}
           onResetPage={() => setCurrentPage(1)}
         />
 

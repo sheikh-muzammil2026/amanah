@@ -25,7 +25,9 @@ import {
   BookOpen,
 } from "lucide-react";
 import {
-  CLASS_ORDER as AVAILABLE_CLASSES,
+  MAKTAB_DEPARTMENT_LIST,
+  getMaktabBatchOptions,
+  getMaktabStudentSummary,
   parseRollNumber,
   SESSION_YEARS,
 } from "@/lib/studentUtils";
@@ -35,13 +37,27 @@ function AttendanceReportContent() {
   // Navigation tab: 'entry' (Daily Marking) | 'report' (Analytics & History)
   const [activeTab, setActiveTab] = useState("entry");
 
-  // Selection states
-  const [selectedClass, setSelectedClass] = useState("ষষ্ঠ");
+  // Selection states (After School Maktab: Department + Batch/Shift)
+  const [selectedDepartment, setSelectedDepartment] = useState(
+    MAKTAB_DEPARTMENT_LIST[0] || "আফটার স্কুল মাকতাব",
+  );
+  const [selectedBatch, setSelectedBatch] = useState("all");
   const [selectedSession, setSelectedSession] = useState(siteConfig.academicSession.currentBn);
   const [selectedDate, setSelectedDate] = useState(() => {
-    // Current date in Asia/Dhaka (UTC+6) YYYY-MM-DD
     return getDhakaTime().dateStr;
   });
+
+  const batchOptions = useMemo(
+    () => getMaktabBatchOptions(selectedDepartment),
+    [selectedDepartment],
+  );
+  const selectedClass = useMemo(
+    () =>
+      selectedBatch && selectedBatch !== "all"
+        ? `${selectedDepartment} — ${selectedBatch}`
+        : selectedDepartment,
+    [selectedDepartment, selectedBatch],
+  );
 
   // Search within class
   const [studentSearch, setStudentSearch] = useState("");
@@ -62,21 +78,24 @@ function AttendanceReportContent() {
   const [reportData, setReportData] = useState({ metrics: null, history: [] });
   const [loadingReport, setLoadingReport] = useState(false);
 
-  // 1. Fetch Students for Selected Class
+  // 1. Fetch Students for Selected Department + Batch/Shift
   const fetchStudentsForClass = useCallback(async () => {
-    if (!selectedClass) return;
+    if (!selectedDepartment) return;
 
     try {
       setLoadingStudents(true);
       setErrorStudents(null);
 
       const params = new URLSearchParams({
-        class: selectedClass,
+        department: selectedDepartment,
         sessionYear: selectedSession,
         status: "Approved",
         activity: "active",
         limit: "500",
       });
+      if (selectedBatch && selectedBatch !== "all") {
+        params.append("batch", selectedBatch);
+      }
 
       const res = await serverRequest(
         `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`
@@ -87,7 +106,11 @@ function AttendanceReportContent() {
         const sorted = (data.data || []).sort((a, b) => {
           const diff = parseRollNumber(a.roll) - parseRollNumber(b.roll);
           if (diff !== 0) return diff;
-          return String(a.studentId || "").localeCompare(String(b.studentId || ""), undefined, { numeric: true });
+          return String(a.admissionNo || a.studentId || "").localeCompare(
+            String(b.admissionNo || b.studentId || ""),
+            undefined,
+            { numeric: true },
+          );
         });
         setStudents(sorted);
       } else {
@@ -99,15 +122,17 @@ function AttendanceReportContent() {
     } finally {
       setLoadingStudents(false);
     }
-  }, [selectedClass, selectedSession]);
+  }, [selectedDepartment, selectedBatch, selectedSession]);
 
-  // 2. Fetch Existing Attendance for Class on Selected Date
+  // 2. Fetch Existing Attendance for Department + Batch on Selected Date
   const fetchDateAttendance = useCallback(async () => {
-    if (!selectedClass || !selectedDate) return;
+    if (!selectedDepartment || !selectedDate) return;
 
     try {
       setLoadingAttendance(true);
       const params = new URLSearchParams({
+        department: selectedDepartment,
+        batch: selectedBatch === "all" ? "" : selectedBatch,
         class: selectedClass,
         date: selectedDate,
         sessionYear: selectedSession,
@@ -140,18 +165,21 @@ function AttendanceReportContent() {
     } finally {
       setLoadingAttendance(false);
     }
-  }, [selectedClass, selectedDate, selectedSession]);
+  }, [selectedDepartment, selectedBatch, selectedClass, selectedDate, selectedSession]);
 
-  // 3. Fetch Class Attendance Report & History
+  // 3. Fetch Department + Batch Attendance Report & History
   const fetchReport = useCallback(async () => {
-    if (!selectedClass) return;
+    if (!selectedDepartment) return;
 
     try {
       setLoadingReport(true);
       const params = new URLSearchParams({
-        class: selectedClass,
+        department: selectedDepartment,
         sessionYear: selectedSession,
       });
+      if (selectedBatch && selectedBatch !== "all") {
+        params.append("batch", selectedBatch);
+      }
 
       const res = await serverRequest(
         `${process.env.NEXT_PUBLIC_SERVER_API}/api/students-attendance/report?${params.toString()}`
@@ -169,20 +197,29 @@ function AttendanceReportContent() {
     } finally {
       setLoadingReport(false);
     }
-  }, [selectedClass, selectedSession]);
+  }, [selectedDepartment, selectedBatch, selectedSession]);
 
   // Trigger loads
   useEffect(() => {
-    fetchStudentsForClass();
+    const timer = setTimeout(() => {
+      fetchStudentsForClass();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchStudentsForClass]);
 
   useEffect(() => {
-    fetchDateAttendance();
+    const timer = setTimeout(() => {
+      fetchDateAttendance();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchDateAttendance]);
 
   useEffect(() => {
     if (activeTab === "report") {
-      fetchReport();
+      const timer = setTimeout(() => {
+        fetchReport();
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, [activeTab, fetchReport]);
 
@@ -259,26 +296,25 @@ function AttendanceReportContent() {
     try {
       setSavingAttendance(true);
 
-      const records = students.map((s) => ({
-        studentId: s.studentId,
-        studentName: s.studentNameBangla || s.studentNameEnglish,
-        roll: s.roll || "",
-        status: attendanceMap[s.studentId]?.status || "present",
-        remarks: attendanceMap[s.studentId]?.remarks || "",
-      }));
+      const records = students.map((s) => {
+        const sum = getMaktabStudentSummary(s);
+        return {
+          studentId: s.studentId,
+          admissionNo: sum.admissionNo,
+          studentName: sum.fullName,
+          roll: s.roll || "",
+          status: attendanceMap[s.studentId]?.status || "present",
+          remarks: attendanceMap[s.studentId]?.remarks || "",
+        };
+      });
 
       const payload = {
         date: selectedDate,
+        department: selectedDepartment,
+        batch: selectedBatch === "all" ? "" : selectedBatch,
         className: selectedClass,
         sessionYear: selectedSession,
-        division:
-          students[0]?.divisionAcademy?.active
-            ? "একাডেমিক"
-            : students[0]?.divisionPreHifz?.active
-            ? "প্রি-হিফজ"
-            : students[0]?.divisionHifz?.active
-            ? "হিফজুল কুরআন"
-            : "সাধারণ",
+        division: selectedDepartment,
         records,
         recordedBy: "admin",
       };
@@ -376,27 +412,47 @@ function AttendanceReportContent() {
         </div>
       </div>
 
-      {/* 2. Control Toolbar: Class Selector, Date Picker, Session Year */}
+      {/* 2. Control Toolbar: Department + Batch Selector, Date Picker, Session Year */}
       <div className="bg-white dark:bg-slate-900 p-4 sm:p-5 rounded-3xl border border-emerald-900/10 dark:border-slate-800 shadow-xs space-y-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          {/* Class Selector Dropdown */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {/* Department Selector Dropdown */}
           <div>
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-              শ্রেণি নির্বাচন করুন:
+              বিভাগ / কোর্স নির্বাচন করুন:
             </label>
-            <div className="relative">
-              <select
-                value={selectedClass}
-                onChange={(e) => setSelectedClass(e.target.value)}
-                className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
-              >
-                {AVAILABLE_CLASSES.map((cls, idx) => (
-                  <option key={idx} value={cls}>
-                    শ্রেণি: {cls}
-                  </option>
-                ))}
-              </select>
-            </div>
+            <select
+              value={selectedDepartment}
+              onChange={(e) => {
+                setSelectedDepartment(e.target.value);
+                setSelectedBatch("all");
+              }}
+              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            >
+              {MAKTAB_DEPARTMENT_LIST.map((dept) => (
+                <option key={dept} value={dept}>
+                  {dept}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Batch / Shift Selector Dropdown */}
+          <div>
+            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              ব্যাচ / শিফট:
+            </label>
+            <select
+              value={selectedBatch}
+              onChange={(e) => setSelectedBatch(e.target.value)}
+              className="w-full px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-2xl text-xs sm:text-sm font-bold text-slate-800 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer"
+            >
+              <option value="all">সকল ব্যাচ / শিফট</option>
+              {batchOptions.map((slot) => (
+                <option key={slot} value={slot}>
+                  {slot}
+                </option>
+              ))}
+            </select>
           </div>
 
           {/* Academic Session */}

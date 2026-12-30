@@ -466,20 +466,28 @@ export default function ExamHallMapPage() {
             })
             .map((s) => {
               const seatNum = parseSeatNumber(s.seatPlan?.seatNo || s.seatNo);
+              const maktabDepts = Array.isArray(s.interestedDepartments)
+                ? s.interestedDepartments.filter(Boolean)
+                : s.department
+                  ? [s.department]
+                  : [];
               const className =
+                maktabDepts[0] ||
                 (s.divisionPreHifz?.active && s.divisionPreHifz.class) ||
                 (s.divisionHifz?.active && s.divisionHifz.class) ||
                 (s.divisionAcademy?.active && s.divisionAcademy.class) ||
                 s.officeUse?.recommendedClass ||
                 s.class ||
                 "N/A";
-              const divisionName = s.divisionPreHifz?.active
-                ? "প্রি-হিফজ"
-                : s.divisionHifz?.active
-                  ? "হিফজ"
-                  : s.divisionAcademy?.active
-                    ? "একাডেমিক"
-                    : s.divisionName || "অন্যান্য";
+              const divisionName =
+                maktabDepts.join(", ") ||
+                (s.divisionPreHifz?.active
+                  ? "প্রি-হিফজ"
+                  : s.divisionHifz?.active
+                    ? "হিফজ"
+                    : s.divisionAcademy?.active
+                      ? "একাডেমিক"
+                      : s.divisionName || "আফটার স্কুল মাকতাব");
               return {
                 _id: s._id?.$oid || s._id || s.studentId,
                 hallNo: Number(selectedHall),
@@ -493,7 +501,7 @@ export default function ExamHallMapPage() {
                 name: s.studentNameBangla || s.studentNameEnglish || s.name || "",
                 studentNameBangla: s.studentNameBangla || "",
                 studentNameEnglish: s.studentNameEnglish || "",
-                studentId: s.studentId || "",
+                studentId: s.admissionNo || s.studentId || "",
                 roll: s.roll || s.officeUse?.rollNumber || "",
                 studentImage:
                   s.studentImage ||

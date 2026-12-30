@@ -366,13 +366,17 @@ function VoucherMonochromePdfCopy({ tx, copyType, baseUrl = "" }) {
         : tx.payerName) ||
       "N/A";
     const stId =
+      tx.admissionNo ||
       tx.studentId ||
       (tx.payerName && tx.payerName.includes(" / ")
         ? tx.payerName.split(" / ")[1]
         : "") ||
       "";
-    const cls = tx.className || "";
-    subInfo = stId ? `${stId}${cls ? ` (${cls})` : ""}` : cls;
+    const dept = tx.department || tx.className || "";
+    const batch = tx.batch && tx.batch !== "—" ? ` • ${tx.batch}` : "";
+    subInfo = stId
+      ? `ভর্তি নং: ${stId}${dept ? ` • ${dept}` : ""}${batch}`
+      : `${dept}${batch}`;
   } else {
     displayName =
       tx.donorName ||

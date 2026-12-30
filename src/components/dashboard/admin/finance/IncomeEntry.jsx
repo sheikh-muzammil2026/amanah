@@ -212,8 +212,11 @@ export default function IncomeEntry({
           setStudentLedger(ledger);
           setIncomeForm((prev) => ({
             ...prev,
+            admissionNo: ledger.student?.admissionNo || ledger.student?.studentId || prev.admissionNo || "",
             studentName: ledger.student?.name || prev.studentName,
-            className: ledger.student?.className || prev.className,
+            department: ledger.student?.department || ledger.student?.division || prev.department || "",
+            batch: ledger.student?.batch || prev.batch || "",
+            className: ledger.student?.department || ledger.student?.className || prev.className,
           }));
 
           if (!lateFeeManualOverride) {
@@ -252,12 +255,43 @@ export default function IncomeEntry({
   const handleSelectStudent = (student) => {
     setLateFeeManualOverride(false);
     setShowDropdown(false);
-    setStudentQuery(`${student.name} (${student.studentId})`);
+    setStudentQuery(`${student.name} (${student.admissionNo || student.studentId})`);
     setIncomeForm((prev) => ({
       ...prev,
       studentId: student.studentId,
+      admissionNo: student.admissionNo || student.studentId,
       studentName: student.name,
-      className: student.className,
+      department: student.department || student.division || "",
+      batch: student.batch || "",
+      className: student.department || student.className,
+    }));
+  };
+
+  // One-click After School Maktab Admission + 3 Months Advance Fee (Pledge Rule #2)
+  const handleApplyAdmissionAndThreeMonthsAdvance = () => {
+    if (!studentLedger) return;
+    const admFee = Number(studentLedger.rates?.admissionFee || studentLedger.student?.officeAdmissionFee || 0);
+    const monthlyFee = Number(studentLedger.rates?.monthlyTuition || studentLedger.student?.officeMonthlyFee || 0);
+    const advanceThreeMonths = Math.round(monthlyFee * 3);
+    const nextItems = [];
+    if (admFee > 0) {
+      nextItems.push({ head: "ভর্তি ফি", amount: String(admFee) });
+    }
+    if (advanceThreeMonths > 0) {
+      nextItems.push({
+        head: "৩ মাসের অগ্রিম বেতন",
+        amount: String(advanceThreeMonths),
+      });
+    }
+    if (nextItems.length === 0) return;
+
+    setIncomeForm((prev) => ({
+      ...prev,
+      accountNumber: siteConfig.finance.defaultAccountNumber,
+      items: nextItems,
+      description:
+        prev.description ||
+        `ভর্তি ফি ও প্রথম ৩ মাসের অগ্রিম বেতন (মাসিক ৳${monthlyFee})`,
     }));
   };
 
@@ -811,21 +845,15 @@ export default function IncomeEntry({
                               )}
                             </div>
                             <div className="text-[11px] text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
-                              <span>শ্রেণি: {stu.className}</span>
-                              {stu.roll && (
-                                <span>
-                                  • রোল: {formatBanglaNumber(stu.roll)}
+                              <span>বিভাগ: {stu.department || stu.className}</span>
+                              {stu.batch && stu.batch !== "—" && (
+                                <span>• ব্যাচ: {stu.batch}</span>
+                              )}
+                              {stu.studentStatus && (
+                                <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-teal-50 text-teal-700">
+                                  {stu.studentStatus}
                                 </span>
                               )}
-                              <span
-                                className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
-                                  stu.isResidential
-                                    ? "bg-indigo-50 text-indigo-700"
-                                    : "bg-slate-100 text-slate-600"
-                                }`}
-                              >
-                                {stu.residentialType}
-                              </span>
                             </div>
                           </div>
                           <span className="font-mono text-xs font-black bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 rounded-lg shrink-0">
@@ -875,11 +903,11 @@ export default function IncomeEntry({
 
               <div>
                 <label className="text-xs font-bold text-slate-600 block mb-1">
-                  ক্লাসের নাম
+                  বিভাগ / কোর্স ও ব্যাচ
                 </label>
                 <input
                   type="text"
-                  placeholder="শ্রেণি (সার্চ করলে স্বয়ংক্রিয় আসবে)"
+                  placeholder="বিভাগ ও ব্যাচ (সার্চ করলে স্বয়ংক্রিয় আসবে)"
                   value={incomeForm.className || ""}
                   onChange={(e) =>
                     setIncomeForm({ ...incomeForm, className: e.target.value })
@@ -929,16 +957,23 @@ export default function IncomeEntry({
               {studentLedger?.student && (
                 <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
                   <span className="px-2 py-0.5 rounded-full bg-white border border-border-soft text-primary">
-                    {studentLedger.student.className}
-                    {studentLedger.student.roll
-                      ? ` • রোল ${formatBanglaNumber(studentLedger.student.roll)}`
+                    ভর্তি নং: {studentLedger.student.admissionNo || studentLedger.student.studentId} •{" "}
+                    {studentLedger.student.department || studentLedger.student.className}
+                    {studentLedger.student.batch && studentLedger.student.batch !== "—"
+                      ? ` (${studentLedger.student.batch})`
                       : ""}
                   </span>
                   <span className="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-800">
-                    {studentLedger.student.residentialType} • মাসিক ৳{" "}
+                    ভর্তি ফি ৳{" "}
+                    {formatBanglaNumber(
+                      (studentLedger.rates?.admissionFee || 0).toLocaleString("bn-BD"),
+                    )}{" "}
+                    • মাসিক ৳{" "}
                     {formatBanglaNumber(
                       (
-                        studentLedger.rates?.expectedMonthlyTotal || 0
+                        studentLedger.rates?.monthlyTuition ||
+                        studentLedger.rates?.expectedMonthlyTotal ||
+                        0
                       ).toLocaleString("bn-BD"),
                     )}
                   </span>
@@ -1040,14 +1075,25 @@ export default function IncomeEntry({
                         <Clock className="w-3.5 h-3.5 text-amber-600" />
                         <span>অপরিশোধিত মাস ও সেশন ফি</span>
                       </span>
-                      <button
-                        type="button"
-                        onClick={handleApplyDuesToVoucher}
-                        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-900 text-white text-[11px] font-bold transition-colors cursor-pointer"
-                      >
-                        <Sparkles className="w-3 h-3" />
-                        <span>বকেয়া ও {LATE_FEE_LABEL} ফর্মে যুক্ত করুন</span>
-                      </button>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={handleApplyAdmissionAndThreeMonthsAdvance}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-bold transition-colors cursor-pointer"
+                          title="ভর্তি ফিসহ প্রথম ৩ মাসের অগ্রিম বেতন একত্রে যোগ করুন"
+                        >
+                          <Sparkles className="w-3 h-3" />
+                          <span>ভর্তি ফি + ৩ মাসের অগ্রিম</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={handleApplyDuesToVoucher}
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-900 text-white text-[11px] font-bold transition-colors cursor-pointer"
+                        >
+                          <Sparkles className="w-3 h-3" />
+                          <span>বকেয়া ও {LATE_FEE_LABEL} যুক্ত করুন</span>
+                        </button>
+                      </div>
                     </div>
 
                     {studentLedger.unpaidMonths?.length > 0 ? (

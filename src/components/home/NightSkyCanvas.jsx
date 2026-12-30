@@ -15,6 +15,8 @@ export default function NightSkyCanvas({ density = 72 }) {
       typeof window !== "undefined" &&
       window.matchMedia &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isMobileViewport = () =>
+      typeof window !== "undefined" && window.innerWidth < 768;
 
     let rafId = 0;
     let width = 0;
@@ -22,11 +24,14 @@ export default function NightSkyCanvas({ density = 72 }) {
     let stars = [];
     let shooter = null;
     let nextShootAt = performance.now() + 2600;
+    let isVisible = true;
+    let staticMode = prefersReducedMotion || isMobileViewport();
 
     const initStars = () => {
+      const cap = staticMode ? Math.min(density, 28) : density;
       const count = Math.max(
-        28,
-        Math.min(density, Math.floor((width * height) / 14000)),
+        18,
+        Math.min(cap, Math.floor((width * height) / (staticMode ? 22000 : 14000))),
       );
       stars = Array.from({ length: count }, (_, idx) => ({
         x: Math.random() * width,
@@ -39,9 +44,17 @@ export default function NightSkyCanvas({ density = 72 }) {
       }));
     };
 
+    const stopLoop = () => {
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      staticMode = prefersReducedMotion || isMobileViewport();
+      const dpr = Math.min(window.devicePixelRatio || 1, staticMode ? 1.5 : 2);
       width = Math.max(1, rect.width);
       height = Math.max(1, rect.height);
       canvas.width = Math.floor(width * dpr);
@@ -55,7 +68,7 @@ export default function NightSkyCanvas({ density = 72 }) {
 
       for (let i = 0; i < stars.length; i += 1) {
         const s = stars[i];
-        const twinkle = prefersReducedMotion
+        const twinkle = staticMode
           ? 1
           : 0.55 + 0.45 * Math.sin(now * s.speed + s.phase);
         const alpha = Math.min(0.95, s.baseAlpha * twinkle);
@@ -67,7 +80,7 @@ export default function NightSkyCanvas({ density = 72 }) {
         ctx.fill();
       }
 
-      if (!prefersReducedMotion) {
+      if (!staticMode && isVisible) {
         if (!shooter && now >= nextShootAt) {
           shooter = {
             x: width * (0.25 + Math.random() * 0.65),
@@ -112,29 +125,59 @@ export default function NightSkyCanvas({ density = 72 }) {
         }
 
         rafId = window.requestAnimationFrame(drawFrame);
+      } else {
+        rafId = 0;
       }
     };
 
     resize();
     drawFrame(performance.now());
 
+    const intersectionObserver =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = Boolean(entries[0]?.isIntersecting);
+              isVisible = visible;
+              if (visible && !staticMode && !rafId) {
+                rafId = window.requestAnimationFrame(drawFrame);
+              } else if (!visible) {
+                stopLoop();
+              }
+            },
+            { threshold: 0.01 },
+          )
+        : null;
+
+    if (intersectionObserver) {
+      intersectionObserver.observe(canvas);
+    }
+
+    const handleResize = () => {
+      resize();
+      if (staticMode) {
+        stopLoop();
+        drawFrame(performance.now());
+      } else if (isVisible && !rafId) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
     const observer =
       typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => {
-            resize();
-            if (prefersReducedMotion) drawFrame(performance.now());
-          })
+        ? new ResizeObserver(handleResize)
         : null;
 
     if (observer && canvas.parentElement) {
       observer.observe(canvas.parentElement);
     }
 
-    window.addEventListener("resize", resize, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
     return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
+      stopLoop();
+      if (intersectionObserver) intersectionObserver.disconnect();
       if (observer) observer.disconnect();
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", handleResize);
     };
   }, [density]);
 

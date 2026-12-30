@@ -61,22 +61,35 @@ export default function HeroSection() {
               {hero.bismillah}
             </p>
 
-            {/* Veritas Foundation Chip */}
-            <div className="as-chip">
-              <span className="as-chip-dot" />
-              <span className="text-xs sm:text-sm font-medium text-white/95">
-                {hero.badge}
-              </span>
-              <span className="px-2.5 py-0.5 rounded-full bg-[#C79A3E]/25 border border-[#E6C97F]/40 text-[11px] font-bold text-[#F6E3AE]">
-                {hero.branchBadge}
-              </span>
-            </div>
+            {/* Branch Chip */}
+            {(hero.badge || hero.branchBadge) && (
+              <div className="as-chip">
+                <span className="as-chip-dot" />
+                {hero.badge && (
+                  <span className="text-xs sm:text-sm font-medium text-white/95">
+                    {hero.badge}
+                  </span>
+                )}
+                {hero.branchBadge && (
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#C79A3E]/25 border border-[#E6C97F]/40 text-[11px] font-bold text-[#F6E3AE]">
+                    {hero.branchBadge}
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Headline (H1) with Gold Gradient Accent */}
-            <h1 className="as-heading as-disp text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight leading-[1.18] text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.28)]">
-              {hero.headlinePrefix}{" "}
-              <em className="italic">{hero.headlineAccent}</em>
-            </h1>
+            <div className="space-y-2">
+              <h1 className="as-heading as-disp text-4xl sm:text-5xl lg:text-[64px] font-bold tracking-tight leading-[1.18] text-white drop-shadow-[0_10px_40px_rgba(0,0,0,0.28)]">
+                {hero.headlinePrefix}{" "}
+                <em className="italic">{hero.headlineAccent}</em>
+              </h1>
+              {siteConfig.slogan?.taglineBn && (
+                <p className="text-lg sm:text-xl font-bold text-[#F6E3AE] tracking-wide">
+                  {siteConfig.slogan.taglineBn}
+                </p>
+              )}
+            </div>
 
             {/* Description */}
             <p className="text-base sm:text-[17.5px] text-white/80 leading-[1.85] max-w-xl">

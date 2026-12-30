@@ -48,15 +48,16 @@ export default function SeatStickersGeneratorPage() {
     "বার্ষিক পরীক্ষা",
   ]);
 
-  // ফিল্টারিং স্টেটসমূহ
+  // ফিল্টারিং স্টেটসমূহ (After School Maktab)
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSession, setSelectedSession] = useState(
     siteConfig.academicSession?.currentBn ||
       siteConfig.academicSession?.currentEn
   );
-  const [selectedDivision, setSelectedDivision] = useState("all");
-  const [selectedAcademyType, setSelectedAcademyType] = useState("all");
-  const [selectedClass, setSelectedClass] = useState("all");
+  const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
+  const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
+  const [selectedGender, setSelectedGender] = useState("all");
   const [selectedHall, setSelectedHall] = useState("all");
   const [seatAssignmentStatus, setSeatAssignmentStatus] = useState("all"); // 'all' | 'assigned' | 'unassigned'
 
@@ -161,18 +162,32 @@ export default function SeatStickersGeneratorPage() {
         const studentYear = (student.sessionYear || "").split(/[-–/]/)[0].trim();
         const matchesSession =
           selectedSession === "all" || studentYear === selectedSession;
-        const matchesDivision =
-          selectedDivision === "all" || details.divisionKey === selectedDivision;
-        const matchesAcademyType =
-          selectedAcademyType === "all" || details.academyType === selectedAcademyType;
-        const matchesClass =
-          selectedClass === "all" || details.className === selectedClass;
+        const matchesDepartment =
+          selectedDepartment === "all" ||
+          String(details.department || details.divisionName || "").includes(
+            selectedDepartment
+          );
+        const matchesBatch =
+          selectedBatch === "all" ||
+          String(details.batch || "").includes(selectedBatch);
+        const matchesStatus =
+          selectedStudentStatus === "all" ||
+          details.studentStatus === selectedStudentStatus;
+        const matchesGender =
+          selectedGender === "all" || details.gender === selectedGender;
 
         const hall = currentSeat.hallNo || student.hallNo || "";
         const matchesHall =
           selectedHall === "all" || String(hall).trim() === selectedHall;
 
-        if (!matchesSession || !matchesDivision || !matchesAcademyType || !matchesClass || !matchesHall) {
+        if (
+          !matchesSession ||
+          !matchesDepartment ||
+          !matchesBatch ||
+          !matchesStatus ||
+          !matchesGender ||
+          !matchesHall
+        ) {
           return false;
         }
 
@@ -181,7 +196,7 @@ export default function SeatStickersGeneratorPage() {
         const q = searchTerm.toLowerCase();
         const nameBn = (student.studentNameBangla || "").toLowerCase();
         const nameEn = (student.studentNameEnglish || "").toLowerCase();
-        const sId = String(student.studentId || "");
+        const sId = String(student.admissionNo || student.studentId || "");
         const roll = String(student.roll || "");
         const seat = String(currentSeat.seatNo || student.seatNo || "");
         const hallName = String(hall).toLowerCase();
@@ -200,9 +215,10 @@ export default function SeatStickersGeneratorPage() {
     students,
     searchTerm,
     selectedSession,
-    selectedDivision,
-    selectedAcademyType,
-    selectedClass,
+    selectedDepartment,
+    selectedBatch,
+    selectedStudentStatus,
+    selectedGender,
     selectedHall,
     seatAssignmentStatus,
   ]);
@@ -372,23 +388,24 @@ export default function SeatStickersGeneratorPage() {
           </div>
         </div>
 
-        {/* স্ট্যান্ডার্ড শ্রেণি ও সেশন ফিল্টার বার */}
+        {/* স্ট্যান্ডার্ড বিভাগ ও ব্যাচ ফিল্টার বার */}
         <StudentFilterBar
           variant="card"
           theme="emerald"
           className="p-0 border-none shadow-none bg-transparent"
-          includeHigherSecondary={false}
           searchTerm={searchTerm}
           onSearchChange={setSearchTerm}
           selectedSession={selectedSession}
           onSessionChange={setSelectedSession}
           sessionYears={SESSION_YEARS}
-          selectedDivision={selectedDivision}
-          onDivisionChange={setSelectedDivision}
-          selectedAcademyType={selectedAcademyType}
-          onAcademyTypeChange={setSelectedAcademyType}
-          selectedClass={selectedClass}
-          onClassChange={setSelectedClass}
+          selectedDepartment={selectedDepartment}
+          onDepartmentChange={setSelectedDepartment}
+          selectedBatch={selectedBatch}
+          onBatchChange={setSelectedBatch}
+          selectedStudentStatus={selectedStudentStatus}
+          onStudentStatusChange={setSelectedStudentStatus}
+          selectedGender={selectedGender}
+          onGenderChange={setSelectedGender}
         />
       </div>
 

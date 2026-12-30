@@ -6,7 +6,23 @@ export default async function Page({ searchParams }) {
   const resolvedSearchParams = (await searchParams) || {};
   const user = await getServerAuthUser();
   const [students] = await Promise.all([
-    expressGet("/api/students", { params: { "status": "Approved", "activity": "active", "limit": 20, "page": resolvedSearchParams["page"], "limit": resolvedSearchParams["limit"], "class": resolvedSearchParams["class"], "division": resolvedSearchParams["division"], "academyType": resolvedSearchParams["academyType"], "type": resolvedSearchParams["type"], "feeCategory": resolvedSearchParams["feeCategory"], "search": resolvedSearchParams["search"], "sessionYear": resolvedSearchParams["sessionYear"] }, user, cache: "no-store", fallback: null }),
+    expressGet("/api/students", {
+      params: {
+        status: "Approved",
+        activity: "active",
+        limit: resolvedSearchParams["limit"] || 20,
+        page: resolvedSearchParams["page"],
+        department: resolvedSearchParams["department"],
+        batch: resolvedSearchParams["batch"],
+        studentStatus: resolvedSearchParams["studentStatus"],
+        gender: resolvedSearchParams["gender"],
+        search: resolvedSearchParams["search"],
+        sessionYear: resolvedSearchParams["sessionYear"],
+      },
+      user,
+      cache: "no-store",
+      fallback: null,
+    }),
   ]);
 
   return (

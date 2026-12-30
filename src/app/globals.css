@@ -964,10 +964,10 @@ html {
    ============================================================================== */
 @keyframes maktabMarquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -975,6 +975,7 @@ html {
   display: flex;
   width: max-content;
   animation: maktabMarquee 38s linear infinite;
+  will-change: transform;
 }
 
 .maktab-marquee-track:hover {
@@ -1679,6 +1680,45 @@ html[lang="bn"] .maktab-public .as-arabic,
     box-shadow: 0 0 0 0 rgba(199, 154, 62, 0.55);
     animation: asPulse 2.4s infinite;
     pointer-events: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .as-header {
+    background: rgba(251, 247, 238, 0.98);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .as-chip,
+  .as-float {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .as-rosette,
+  .as-lantern,
+  .as-float,
+  .as-picstar,
+  .as-chip-dot,
+  .as-callfloat::before {
+    animation: none !important;
+  }
+
+  .as-slide-img,
+  .as-slide-active .as-slide-img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .maktab-marquee-track {
+    animation-duration: 55s;
+  }
+
+  .as-feat:hover,
+  .as-pillar:hover,
+  .as-num:hover {
+    transform: none;
   }
 }
 

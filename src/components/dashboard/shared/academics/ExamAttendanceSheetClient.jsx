@@ -7,7 +7,10 @@ import siteConfig from '@/config/siteConfig';
 import PrintInstitutionalHeader from '@/components/print/PrintInstitutionalHeader';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeClassName, localizeExamName } from '@/lib/resultCalculations';
-import { toLocalizedDigits } from '@/lib/studentUtils';
+import {
+  MAKTAB_DEPARTMENT_LIST,
+  toLocalizedDigits,
+} from '@/lib/studentUtils';
 
 export default function ExamAttendanceSheet() {
     const { t, language, dir } = useLanguage();
@@ -15,24 +18,11 @@ export default function ExamAttendanceSheet() {
     const printAreaRef = useRef(null);
     const [isPrinting, setIsPrinting] = useState(false);
 
-    // নির্বাচন করার জন্য স্টেটসমূহ
-    const [classes] = useState([
-        'প্লে',
-        'নার্সারি',
-        'প্রথম',
-        'দ্বিতীয়',
-        'তৃতীয়',
-        'চতুর্থ',
-        'পঞ্চম',
-        'ষষ্ঠ',
-        'সপ্তম',
-        'অষ্টম',
-        'কায়দা/আমপারা',
-        'নাজেরা',
-        'সবক',
-        'শুনানি'
-    ]);
-    const [selectedClass, setSelectedClass] = useState('প্লে');
+    // আফটার স্কুল মাকতাবের বিভাগ ও কোর্স তালিকা
+    const [classes] = useState([...MAKTAB_DEPARTMENT_LIST]);
+    const [selectedClass, setSelectedClass] = useState(
+        MAKTAB_DEPARTMENT_LIST[0] || 'আফটার স্কুল মাকতাব'
+    );
     const [exams, setExams] = useState([]);
     const [selectedExam, setSelectedExam] = useState('');
 

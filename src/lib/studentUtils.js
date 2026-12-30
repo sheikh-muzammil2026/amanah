@@ -190,7 +190,152 @@ export const getClassOptions = (
   return [];
 };
 
-// শিক্ষার্থীর একটিভ বিভাগ, ক্লাস ও টাইপ বের করার হেলপার ফাংশন
+export const MAKTAB_DEPARTMENT_LIST = [
+  "আফটার স্কুল মাকতাব",
+  "আফটার স্কুল হিফজ",
+  "ফরজে আইন বিভাগ",
+  "মাস্তুরাত বিভাগ",
+  "এস.এস.সি পরীক্ষা পরবর্তী কোর্স",
+  "এইচ.এস.সি পরীক্ষা পরবর্তী কোর্স",
+  "রমযান মাসের বিশেষ কোর্স",
+  "ভ্যাকেশন কোর্স",
+];
+
+export const MAKTAB_BATCHES_BY_DEPARTMENT = {
+  "আফটার স্কুল মাকতাব": ["সকাল", "দুপুর", "বিকাল", "সন্ধ্যা"],
+  "আফটার স্কুল হিফজ": ["মর্নিং শিফট: ৩ ঘণ্টা", "ডে শিফট: ৩ ঘণ্টা"],
+  "ফরজে আইন বিভাগ": ["বাদ ফজর", "বাদ মাগরিব", "বাদ ইশা"],
+  "মাস্তুরাত বিভাগ": ["সকাল", "দুপুর", "বিকাল", "সন্ধ্যা"],
+};
+
+export const ALL_MAKTAB_BATCHES = [
+  "সকাল",
+  "দুপুর",
+  "বিকাল",
+  "সন্ধ্যা",
+  "মর্নিং শিফট: ৩ ঘণ্টা",
+  "ডে শিফট: ৩ ঘণ্টা",
+  "বাদ ফজর",
+  "বাদ মাগরিব",
+  "বাদ ইশা",
+];
+
+export const getMaktabBatchOptions = (department = "all") => {
+  if (!department || department === "all") return ALL_MAKTAB_BATCHES;
+  return MAKTAB_BATCHES_BY_DEPARTMENT[department] || ALL_MAKTAB_BATCHES;
+};
+
+export const extractStudentBatches = (student) => {
+  if (!student) return [];
+  const slots = [];
+  if (student.selectedBatches && typeof student.selectedBatches === "object") {
+    Object.values(student.selectedBatches).forEach((val) => {
+      if (Array.isArray(val)) {
+        val.forEach((s) => {
+          const clean = String(s || "").trim();
+          if (clean && !slots.includes(clean)) slots.push(clean);
+        });
+      } else if (typeof val === "string" && val.trim()) {
+        if (!slots.includes(val.trim())) slots.push(val.trim());
+      }
+    });
+  }
+  if (slots.length === 0 && student.batch) {
+    const clean = String(student.batch).trim();
+    if (clean) slots.push(clean);
+  }
+  if (slots.length === 0 && student.shift) {
+    const clean = String(student.shift).trim();
+    if (clean) slots.push(clean);
+  }
+  return slots;
+};
+
+export const extractStudentDepartments = (student) => {
+  if (!student) return [];
+  if (
+    Array.isArray(student.interestedDepartments) &&
+    student.interestedDepartments.length > 0
+  ) {
+    return student.interestedDepartments
+      .map((d) => String(d || "").trim())
+      .filter(Boolean);
+  }
+  if (student.department && String(student.department).trim()) {
+    return [String(student.department).trim()];
+  }
+  const legacy = [];
+  if (student.divisionPreHifz?.active) legacy.push("প্রি-হিফজ");
+  if (student.divisionHifz?.active) legacy.push("হিফজ");
+  if (student.divisionAcademy?.active) legacy.push("একাডেমিক");
+  return legacy;
+};
+
+export const getMaktabStudentSummary = (student) => {
+  if (!student) {
+    return {
+      admissionNo: "N/A",
+      formNo: "",
+      fullName: "N/A",
+      departments: [],
+      departmentLabel: "নির্ধারিত নয়",
+      batches: [],
+      batchLabel: "—",
+      studentStatus: "নতুন",
+      gender: "—",
+      guardianMobile: "N/A",
+      guardianName: "N/A",
+      academicCondition: "",
+      admissionFee: "",
+      monthlyFee: "",
+      sessionYear: "",
+    };
+  }
+  const departments = extractStudentDepartments(student);
+  const batches = extractStudentBatches(student);
+  const admissionNo =
+    student.admissionNo || student.studentId || "N/A";
+  const studentStatus =
+    student.studentStatus || student.admissionType || "নতুন";
+  const guardianMobile =
+    student.fatherMobile ||
+    student.guardianMobile ||
+    student.motherMobile ||
+    "N/A";
+  const guardianName =
+    student.fatherNameBangla ||
+    student.guardianNameAbsentParents ||
+    student.fatherNameEnglish ||
+    "N/A";
+
+  return {
+    admissionNo,
+    formNo: student.formNo || "",
+    fullName:
+      student.studentNameBangla ||
+      student.fullName ||
+      student.studentNameEnglish ||
+      "নাম বিহীন",
+    departments,
+    departmentLabel:
+      departments.length > 0 ? departments.join(", ") : "আফটার স্কুল মাকতাব",
+    batches,
+    batchLabel: batches.length > 0 ? batches.join(", ") : "—",
+    studentStatus,
+    gender: student.gender || "—",
+    guardianMobile,
+    guardianName,
+    academicCondition:
+      student.officeUse?.academicCondition ||
+      student.officeUse?.initialArabicStatus ||
+      "",
+    admissionFee: student.officeUse?.admissionFee || "",
+    monthlyFee: student.officeUse?.monthlyFee || "",
+    sessionYear: student.sessionYear || student.academicYear || "",
+  };
+};
+
+// শিক্ষার্থীর একটিভ বিভাগ, ব্যাচ/ক্লাস ও ধরন বের করার হেলপার ফাংশন (Maktab-first + legacy fallback)
 export const getStudentClassDetails = (
   student,
   { hifzLabel = "হিফজ", fallbackLabel = "অন্যান্য" } = {},
@@ -200,16 +345,48 @@ export const getStudentClassDetails = (
       divisionKey: "none",
       divisionName: "N/A",
       className: "N/A",
+      department: "N/A",
+      batch: "—",
       type: "N/A",
+      studentStatus: "নতুন",
+      gender: "—",
       academyType: "",
     };
   }
+
+  const maktabDepts = Array.isArray(student.interestedDepartments)
+    ? student.interestedDepartments.filter(Boolean)
+    : student.department
+      ? [student.department]
+      : [];
+  const maktabBatches = extractStudentBatches(student);
+
+  if (maktabDepts.length > 0) {
+    const deptText = maktabDepts.join(", ");
+    const batchText = maktabBatches.join(", ");
+    return {
+      divisionKey: deptText.includes("হিফজ") ? "hifz" : "maktab",
+      divisionName: deptText,
+      department: deptText,
+      batch: batchText || "—",
+      className: batchText || student.currentClass || deptText,
+      type: student.studentStatus || student.admissionType || "নতুন",
+      studentStatus: student.studentStatus || student.admissionType || "নতুন",
+      gender: student.gender || "—",
+      academyType: "",
+    };
+  }
+
   if (student?.divisionPreHifz?.active) {
     return {
       divisionKey: "preHifz",
       divisionName: "প্রি-হিফজ",
+      department: "প্রি-হিফজ",
+      batch: maktabBatches.join(", ") || student.divisionPreHifz.type || "—",
       className: student.divisionPreHifz.class || "N/A",
       type: student.divisionPreHifz.type || "N/A",
+      studentStatus: student.studentStatus || student.admissionType || "নতুন",
+      gender: student.gender || "—",
       academyType: "",
     };
   }
@@ -217,8 +394,12 @@ export const getStudentClassDetails = (
     return {
       divisionKey: "hifz",
       divisionName: hifzLabel,
+      department: hifzLabel,
+      batch: maktabBatches.join(", ") || student.divisionHifz.type || "—",
       className: student.divisionHifz.class || "N/A",
       type: student.divisionHifz.type || "N/A",
+      studentStatus: student.studentStatus || student.admissionType || "নতুন",
+      gender: student.gender || "—",
       academyType: "",
     };
   }
@@ -226,16 +407,25 @@ export const getStudentClassDetails = (
     return {
       divisionKey: "academy",
       divisionName: "একাডেমিক",
+      department: "একাডেমিক",
+      batch: maktabBatches.join(", ") || student.divisionAcademy.type || "—",
       className: student.divisionAcademy.class || "N/A",
       type: student.divisionAcademy.type || "N/A",
+      studentStatus: student.studentStatus || student.admissionType || "নতুন",
+      gender: student.gender || "—",
       academyType: student.divisionAcademy.academyType || "",
     };
   }
   return {
     divisionKey: "none",
     divisionName: fallbackLabel,
-    className: student?.officeUse?.recommendedClass || "N/A",
-    type: "N/A",
+    department: fallbackLabel,
+    batch: maktabBatches.join(", ") || "—",
+    className:
+      student?.currentClass || student?.officeUse?.recommendedClass || "N/A",
+    type: student.studentStatus || student.admissionType || "N/A",
+    studentStatus: student.studentStatus || student.admissionType || "নতুন",
+    gender: student.gender || "—",
     academyType: "",
   };
 };

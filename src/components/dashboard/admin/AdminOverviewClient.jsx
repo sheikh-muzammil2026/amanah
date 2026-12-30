@@ -462,10 +462,10 @@ export default function AdminDashboardOverview({ initialData = {} }) {
               <div className="min-w-0">
                 <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-start sm:items-center gap-2 leading-snug">
                   <span className="text-accent shrink-0">🏫</span>
-                  <span>শ্রেণিভিত্তিক শিক্ষার্থী বণ্টন (প্লে থেকে হিফজ)</span>
+                  <span>বিভাগ ও কোর্সভিত্তিক শিক্ষার্থী বণ্টন (আফটার স্কুল মাকতাব)</span>
                 </h3>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
-                  সক্রিয় শিক্ষার্থীদের ক্রমভিত্তিক শ্রেণি বিন্যাস
+                  সক্রিয় শিক্ষার্থীদের বিভাগ ও কোর্সভিত্তিক বিন্যাস
                 </p>
               </div>
               <span className="bg-surface-tint text-primary text-[11px] sm:text-xs font-black px-2.5 py-0.5 rounded-full border border-border-soft font-ubuntu shrink-0">
@@ -898,7 +898,7 @@ function ExecutivePrintSummarySheet({ data, formattedDateBn }) {
           <div className="border border-slate-300 rounded-lg p-2.5 flex flex-col justify-between">
             <div>
               <h4 className="text-[11px] font-black text-slate-800 border-b border-slate-200 pb-1 mb-1.5 flex items-center justify-between">
-                <span>শ্রেণিভিত্তিক শিক্ষার্থী শক্তি</span>
+                <span>বিভাগ ও কোর্সভিত্তিক শিক্ষার্থী শক্তি</span>
                 <span className="font-ubuntu text-[10px] text-slate-500">
                   মোট: {toBengaliDigits(data.students.totalActiveApproved)} জন
                 </span>

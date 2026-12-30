@@ -27,7 +27,10 @@ import {
   UserCheck,
 } from "lucide-react";
 import { toast } from "react-toastify";
-import { CLASS_ORDER } from "@/lib/studentUtils";
+import {
+  MAKTAB_DEPARTMENT_LIST,
+  getMaktabBatchOptions,
+} from "@/lib/studentUtils";
 
 const API_BASE = process.env.NEXT_PUBLIC_SERVER_API || "http://localhost:8000";
 
@@ -46,8 +49,8 @@ const AUDIENCE_OPTIONS = [
   },
   {
     id: "class_students",
-    label: "নির্দিষ্ট শ্রেণির সকল শিক্ষার্থী",
-    short: "শ্রেণিভিত্তিক",
+    label: "নির্দিষ্ট বিভাগ / কোর্স ও ব্যাচ",
+    short: "বিভাগ ও ব্যাচভিত্তিক",
     badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
   },
   {
@@ -113,6 +116,8 @@ export default function AdminNoticeManagement() {
     category: "general",
     priority: "normal",
     audienceType: "public",
+    targetDepartment: "",
+    targetBatch: "",
     targetClass: "",
     targetStudentId: "",
     targetStudentName: "",
@@ -211,6 +216,8 @@ export default function AdminNoticeManagement() {
       category: "general",
       priority: "normal",
       audienceType: "public",
+      targetDepartment: "",
+      targetBatch: "",
       targetClass: "",
       targetStudentId: "",
       targetStudentName: "",
@@ -237,7 +244,12 @@ export default function AdminNoticeManagement() {
       description: notice.description || "",
       category: notice.category || "general",
       priority: notice.priority || "normal",
-      audienceType: notice.audienceType || "public",
+      audienceType:
+        notice.audienceType === "department_batch"
+          ? "class_students"
+          : notice.audienceType || "public",
+      targetDepartment: notice.targetDepartment || notice.targetDivision || "",
+      targetBatch: notice.targetBatch || "",
       targetClass: notice.targetClass || "",
       targetStudentId: notice.targetStudentId || "",
       targetStudentName: notice.targetStudentName || "",
@@ -855,27 +867,63 @@ export default function AdminNoticeManagement() {
                   ))}
                 </div>
 
-                {/* Specific Class Picker */}
+                {/* Specific Department & Batch Picker */}
                 {formData.audienceType === "class_students" && (
-                  <div className="pt-1">
-                    <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
-                      লক্ষ্য শ্রেণি নির্বাচন করুন *
-                    </label>
-                    <select
-                      required
-                      value={formData.targetClass}
-                      onChange={(e) =>
-                        setFormData({ ...formData, targetClass: e.target.value })
-                      }
-                      className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-200"
-                    >
-                      <option value="">-- শ্রেণি নির্বাচন করুন --</option>
-                      {CLASS_ORDER.map((cls) => (
-                        <option key={cls} value={cls}>
-                          {cls}
-                        </option>
-                      ))}
-                    </select>
+                  <div className="pt-1 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        লক্ষ্য বিভাগ / কোর্স নির্বাচন করুন *
+                      </label>
+                      <select
+                        required
+                        value={formData.targetDepartment}
+                        onChange={(e) => {
+                          const dept = e.target.value;
+                          setFormData({
+                            ...formData,
+                            targetDepartment: dept,
+                            targetBatch: "",
+                            targetClass: dept,
+                          });
+                        }}
+                        className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-200"
+                      >
+                        <option value="">-- বিভাগ / কোর্স নির্বাচন করুন --</option>
+                        {MAKTAB_DEPARTMENT_LIST.map((dept) => (
+                          <option key={dept} value={dept}>
+                            {dept}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
+                        ব্যাচ / শিফট (ঐচ্ছিক)
+                      </label>
+                      <select
+                        value={formData.targetBatch}
+                        onChange={(e) => {
+                          const b = e.target.value;
+                          setFormData({
+                            ...formData,
+                            targetBatch: b,
+                            targetClass: b
+                              ? `${formData.targetDepartment} — ${b}`
+                              : formData.targetDepartment,
+                          });
+                        }}
+                        className="w-full px-3.5 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm text-slate-800 dark:text-slate-200"
+                      >
+                        <option value="">সকল ব্যাচ / শিফট</option>
+                        {getMaktabBatchOptions(formData.targetDepartment || "all").map(
+                          (slot) => (
+                            <option key={slot} value={slot}>
+                              {slot}
+                            </option>
+                          ),
+                        )}
+                      </select>
+                    </div>
                   </div>
                 )}
 

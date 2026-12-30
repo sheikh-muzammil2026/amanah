@@ -3,7 +3,15 @@
 import { serverRequest } from "@/lib/serverActionClient";
 import { useState, useEffect, useCallback, useMemo, useRef, Suspense } from "react";
 import Link from "next/link";
-import { Printer, Loader2, KeyRound, Edit3, RotateCcw } from "lucide-react";
+import {
+  Printer,
+  Loader2,
+  KeyRound,
+  Edit3,
+  RotateCcw,
+  Eye,
+  X,
+} from "lucide-react";
 import { toast } from "react-toastify";
 import { useReactToPrint } from "react-to-print";
 import Pagination from "@/components/common/Pagination";
@@ -12,9 +20,7 @@ import StudentListPrintView from "@/components/dashboard/admin/students/print/St
 import StudentPortalAccountModal from "@/components/dashboard/admin/students/StudentPortalAccountModal";
 import useUrlPagination from "@/hooks/useUrlPagination";
 import {
-  FEE_CATEGORIES,
-  getStudentClassDetails,
-  parseRollNumber,
+  getMaktabStudentSummary,
   SESSION_YEARS,
   compareStudentsByClassAndRoll,
 } from "@/lib/studentUtils";
@@ -50,6 +56,7 @@ function StudentsContent() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [portalAccountStudent, setPortalAccountStudent] = useState(null);
+  const [profileModalStudent, setProfileModalStudent] = useState(null);
   const [resettingStudentId, setResettingStudentId] = useState(null);
 
   const handleResetStudentPassword = async (student) => {
@@ -57,7 +64,7 @@ function StudentsContent() {
     if (!sid || resettingStudentId) return;
 
     const confirmed = window.confirm(
-      `শিক্ষার্থী "${student.studentNameBangla || sid}" (ID: ${sid}) এর পোর্টাল পাসওয়ার্ড ডিফল্ট শিক্ষার্থী আইডি (${sid})-এ রিসেট করবেন?`,
+      `শিক্ষার্থী "${student.studentNameBangla || sid}" (ভর্তি নং/ID: ${sid}) এর পোর্টাল পাসওয়ার্ড ডিফল্ট আইডি (${sid})-এ রিসেট করবেন?`,
     );
     if (!confirmed) return;
 
@@ -84,62 +91,22 @@ function StudentsContent() {
     }
   };
 
-  // ফিল্টারিং স্টেটসমূহ
+  // After School Maktab ফিল্টারিং স্টেটসমূহ
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedSession, setSelectedSession] = useState("all");
-  const [selectedDivision, setSelectedDivision] = useState("all"); // preHifz, hifz, academy
-  const [selectedAcademyType, setSelectedAcademyType] = useState("all"); // প্রাক-প্রাথমিক, প্রাথমিক, ইত্যাদি
-  const [selectedClass, setSelectedClass] = useState("all");
-  const [selectedType, setSelectedType] = useState("all"); // আবাসিক, অনাবাসিক, ডে-কেয়ার
-  const [selectedFeeCategory, setSelectedFeeCategory] = useState("all");
+  const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
+  const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
+  const [selectedGender, setSelectedGender] = useState("all");
 
   // পেজিনেশন ও স্ট্যাটস স্টেটসমূহ
   const [totalPages, setTotalPages] = useState(1);
   const [totalStudents, setTotalStudents] = useState(0);
-  const [divisionStats, setDivisionStats] = useState({
-    preHifzHifz: 0,
-    academy: 0,
+  const [deptStats, setDeptStats] = useState({
+    maktab: 0,
+    hifz: 0,
+    farzeAinMasturat: 0,
   });
-
-  // বিভাগভিত্তিক শিক্ষার্থী সংখ্যা ফেচ করার ফলব্যাক ফাংশন
-  const fetchDivisionCounts = useCallback(async (session) => {
-    try {
-      const baseParams = new URLSearchParams({
-        status: "Approved",
-        activity: "active",
-        limit: "1",
-      });
-      if (session && session !== "all") {
-        baseParams.append("sessionYear", session);
-      }
-
-      const preHifzParams = new URLSearchParams(baseParams);
-      preHifzParams.append("division", "preHifz");
-
-      const hifzParams = new URLSearchParams(baseParams);
-      hifzParams.append("division", "hifz");
-
-      const academyParams = new URLSearchParams(baseParams);
-      academyParams.append("division", "academy");
-
-      const [resPreHifz, resHifz, resAcademy] = await Promise.all([
-        serverRequest(`${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${preHifzParams.toString()}`).then((r) => r.json()).catch(() => ({})),
-        serverRequest(`${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${hifzParams.toString()}`).then((r) => r.json()).catch(() => ({})),
-        serverRequest(`${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${academyParams.toString()}`).then((r) => r.json()).catch(() => ({})),
-      ]);
-
-      const preHifzCount = (resPreHifz.total !== undefined ? resPreHifz.total : resPreHifz.totalCount) || 0;
-      const hifzCount = (resHifz.total !== undefined ? resHifz.total : resHifz.totalCount) || 0;
-      const academyCount = (resAcademy.total !== undefined ? resAcademy.total : resAcademy.totalCount) || 0;
-
-      setDivisionStats({
-        preHifzHifz: preHifzCount + hifzCount,
-        academy: academyCount,
-      });
-    } catch (err) {
-      console.warn("Could not fetch division stats fallback:", err);
-    }
-  }, []);
 
   const fetchStudents = useCallback(async () => {
     try {
@@ -154,27 +121,29 @@ function StudentsContent() {
       });
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all") params.append("sessionYear", selectedSession);
-      if (selectedDivision !== "all") params.append("division", selectedDivision);
-      if (selectedAcademyType !== "all") params.append("academyType", selectedAcademyType);
-      if (selectedClass !== "all") params.append("class", selectedClass);
-      if (selectedType !== "all") params.append("type", selectedType);
-      if (selectedFeeCategory !== "all") params.append("feeCategory", selectedFeeCategory);
+      if (selectedDepartment !== "all") params.append("department", selectedDepartment);
+      if (selectedBatch !== "all") params.append("batch", selectedBatch);
+      if (selectedStudentStatus !== "all") params.append("studentStatus", selectedStudentStatus);
+      if (selectedGender !== "all") params.append("gender", selectedGender);
 
-      const response = await serverRequest(`${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`);
+      const response = await serverRequest(
+        `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`,
+      );
       const result = await response.json();
 
       if (result.success || result.data) {
         setStudents(result.data || []);
         setTotalPages(result.totalPages || 1);
-        setTotalStudents(result.total !== undefined ? result.total : result.totalCount || 0);
+        setTotalStudents(
+          result.total !== undefined ? result.total : result.totalCount || 0,
+        );
 
         if (result.stats) {
-          setDivisionStats({
-            preHifzHifz: result.stats.preHifzHifz || 0,
-            academy: result.stats.academy || 0,
+          setDeptStats({
+            maktab: result.stats.maktab ?? result.stats.academy ?? 0,
+            hifz: result.stats.hifz ?? result.stats.preHifzHifz ?? 0,
+            farzeAinMasturat: result.stats.farzeAinMasturat ?? 0,
           });
-        } else {
-          fetchDivisionCounts(selectedSession);
         }
       } else {
         setError(result.message || "শিক্ষার্থীদের তথ্য লোড করা যায়নি।");
@@ -190,15 +159,12 @@ function StudentsContent() {
     currentLimit,
     searchTerm,
     selectedSession,
-    selectedDivision,
-    selectedAcademyType,
-    selectedClass,
-    selectedType,
-    selectedFeeCategory,
-    fetchDivisionCounts
+    selectedDepartment,
+    selectedBatch,
+    selectedStudentStatus,
+    selectedGender,
   ]);
 
-  // ডেটা ফেচ করার ইফেক্ট
   useEffect(() => {
     const timer = setTimeout(() => {
       fetchStudents();
@@ -206,13 +172,11 @@ function StudentsContent() {
     return () => clearTimeout(timer);
   }, [fetchStudents]);
 
-  // শ্রেণি ও রোল অনুযায়ী ক্রমানুসারে (Play -> Nursery -> ... -> Hifz) সার্বিক সর্টিং
   const filteredStudents = useMemo(() => {
     return [...students].sort(compareStudentsByClassAndRoll);
   }, [students]);
 
   const sessionYears = SESSION_YEARS;
-  const uniqueFeeCategories = FEE_CATEGORIES;
 
   // প্রিন্ট হ্যান্ডলিং স্টেটসমূহ
   const printAreaRef = useRef(null);
@@ -222,7 +186,7 @@ function StudentsContent() {
 
   const reactToPrintFn = useReactToPrint({
     contentRef: printAreaRef,
-    documentTitle: `Students-List-${selectedSession !== "all" ? selectedSession : "All"}-${selectedClass !== "all" ? selectedClass : "All"}`,
+    documentTitle: `Maktab-Students-${selectedSession !== "all" ? selectedSession : "All"}-${selectedDepartment !== "all" ? selectedDepartment : "All"}`,
     pageStyle: STUDENT_LIST_PAGE_STYLE,
     onBeforePrint: () => {
       setIsPrinting(true);
@@ -243,8 +207,6 @@ function StudentsContent() {
 
     try {
       setIsPreparingPrint(true);
-
-      // ১. যদি বর্তমান লোডকৃত ডাটাতেই ফিল্টার করা সকল শিক্ষার্থী থাকে
       if (totalStudents <= students.length) {
         setPrintStudents(filteredStudents);
         setTimeout(() => {
@@ -253,119 +215,136 @@ function StudentsContent() {
         return;
       }
 
-      // ২. পেজিনেশন বাইপাস করে ফিল্টারের সকল শিক্ষার্থী ব্যাকএন্ড থেকে ফেচ করা
       const params = new URLSearchParams({
         status: "Approved",
         activity: "active",
         page: "1",
-        limit: String(totalStudents || 10000),
+        limit: String(Math.max(totalStudents, 1000)),
       });
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all") params.append("sessionYear", selectedSession);
-      if (selectedDivision !== "all") params.append("division", selectedDivision);
-      if (selectedAcademyType !== "all") params.append("academyType", selectedAcademyType);
-      if (selectedClass !== "all") params.append("class", selectedClass);
-      if (selectedType !== "all") params.append("type", selectedType);
-      if (selectedFeeCategory !== "all") params.append("feeCategory", selectedFeeCategory);
+      if (selectedDepartment !== "all") params.append("department", selectedDepartment);
+      if (selectedBatch !== "all") params.append("batch", selectedBatch);
+      if (selectedStudentStatus !== "all") params.append("studentStatus", selectedStudentStatus);
+      if (selectedGender !== "all") params.append("gender", selectedGender);
 
       const response = await serverRequest(
-        `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`
+        `${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`,
       );
       const result = await response.json();
-      const allData = result.data || [];
-      const sortedAll = [...allData].sort(compareStudentsByClassAndRoll);
+      const allFetched = Array.isArray(result.data)
+        ? [...result.data].sort(compareStudentsByClassAndRoll)
+        : filteredStudents;
 
-      setPrintStudents(sortedAll);
+      setPrintStudents(allFetched);
       setTimeout(() => {
         reactToPrintFn();
       }, 150);
     } catch (err) {
-      console.error("Error preparing student list for print:", err);
-      setIsPreparingPrint(false);
+      console.error("Print preparation error:", err);
+      setPrintStudents(filteredStudents);
+      setTimeout(() => {
+        reactToPrintFn();
+      }, 100);
     }
   };
 
   return (
-    <div className="p-3 sm:p-5 lg:p-8 bg-slate-50 min-h-screen space-y-5">
-
+    <div className="p-3 sm:p-5 lg:p-8 bg-slate-50 min-h-screen space-y-5 font-bornomala">
       {/* ১. পেজ হেডার */}
       <div className="bg-white p-4 sm:p-6 rounded-2xl border border-emerald-900/10 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-primary-dark tracking-tight">
-            সকল শিক্ষার্থী তালিকা
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-black text-emerald-950 tracking-tight">
+            শিক্ষার্থী ব্যবস্থাপনা ও তালিকা
           </h1>
-          <p className="text-xs sm:text-sm text-emerald-700/80 mt-0.5 font-medium">
-            মাদ্রাসার সকল শিক্ষার্থীর তথ্য ও ফিল্টারিং ব্যবস্থা
+          <p className="text-xs sm:text-sm text-emerald-800/80 mt-0.5 font-medium">
+            আফটার স্কুল মাকতাব — অনুমোদিত সকল শিক্ষার্থীর বিভাগ, ব্যাচ ও অভিভাবকের তথ্য
           </p>
         </div>
+
         <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/dashboard/admin/admission"
+            className="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs rounded-xl border border-emerald-200 transition-colors"
+          >
+            + নতুন ভর্তি আবেদন
+          </Link>
           <button
             type="button"
             onClick={handlePrint}
-            disabled={totalStudents === 0 || loading || isPreparingPrint}
-            title={
-              totalStudents === 0
-                ? "তালিকায় কোনো শিক্ষার্থী নেই"
-                : "বর্তমান ফিল্টারকৃত সকল শিক্ষার্থীর তালিকা প্রিন্ট করুন"
-            }
-            className="px-4 py-2 bg-emerald-800 hover:bg-emerald-950 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl border border-emerald-950 flex items-center gap-2 transition-all shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100"
+            disabled={totalStudents === 0 || isPreparingPrint || isPrinting}
+            className="inline-flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary-hover text-white font-bold text-xs rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50"
           >
-            {isPreparingPrint ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin text-emerald-200" />
-                <span>প্রিন্ট প্রস্তুত হচ্ছে...</span>
-              </>
+            {isPreparingPrint || isPrinting ? (
+              <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <>
-                <Printer className="w-4 h-4 text-emerald-200" />
-                <span>প্রিন্ট তালিকা</span>
-              </>
+              <Printer className="w-4 h-4" />
             )}
+            <span>তালিকা প্রিন্ট (A4)</span>
           </button>
-          <span className="inline-block px-3 py-2 bg-emerald-100 text-primary-dark font-bold text-xs rounded-xl border border-emerald-200">
-            মোট শিক্ষার্থী: {totalStudents} জন
-          </span>
         </div>
       </div>
 
-      {/* ২. সংক্ষিপ্ত স্ট্যাটস/পরিসংখ্যান */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      {/* ২. বিভাগভিত্তিক সংক্ষিপ্ত পরিসংখ্যান */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-white p-4 rounded-2xl border border-emerald-900/10 shadow-xs flex items-center gap-3.5">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
-            🔍
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
+            👥
           </div>
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">ফিল্টারকৃত সংখ্যা</p>
-            <p className="text-xl sm:text-2xl font-black text-amber-600">{totalStudents} জন</p>
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+              মোট সক্রিয় শিক্ষার্থী
+            </p>
+            <p className="text-xl sm:text-2xl font-black text-emerald-900">
+              {totalStudents} জন
+            </p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-emerald-900/10 shadow-xs flex items-center gap-3.5">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
+        <div className="bg-white p-4 rounded-2xl border border-teal-900/10 shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
             📖
           </div>
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">প্রি-হিফজ / হিফজ</p>
-            <p className="text-xl sm:text-2xl font-black text-blue-900">
-              {divisionStats.preHifzHifz} জন
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+              আফটার স্কুল মাকতাব
+            </p>
+            <p className="text-xl sm:text-2xl font-black text-teal-900">
+              {deptStats.maktab} জন
             </p>
           </div>
         </div>
 
-        <div className="bg-white p-4 rounded-2xl border border-emerald-900/10 shadow-xs flex items-center gap-3.5">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
-            🏫
+        <div className="bg-white p-4 rounded-2xl border border-blue-900/10 shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
+            🕌
           </div>
           <div>
-            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 uppercase tracking-wider">একাডেমিক বিভাগ</p>
-            <p className="text-xl sm:text-2xl font-black text-purple-900">
-              {divisionStats.academy} জন
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+              আফটার স্কুল হিফজ
+            </p>
+            <p className="text-xl sm:text-2xl font-black text-blue-900">
+              {deptStats.hifz} জন
+            </p>
+          </div>
+        </div>
+
+        <div className="bg-white p-4 rounded-2xl border border-amber-900/10 shadow-xs flex items-center gap-3.5">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg sm:text-xl shrink-0">
+            🎓
+          </div>
+          <div>
+            <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500">
+              ফরজে আইন / মাস্তুরাত ও কোর্স
+            </p>
+            <p className="text-xl sm:text-2xl font-black text-amber-900">
+              {deptStats.farzeAinMasturat} জন
             </p>
           </div>
         </div>
       </div>
 
-      {/* ৩. এডভান্সড ফিল্টারিং সেকশন */}
+      {/* ৩. এডভান্সড ফিল্টারিং সেকশন (Maktab Filters) */}
       <StudentFilterBar
         variant="card"
         theme="emerald"
@@ -374,19 +353,14 @@ function StudentsContent() {
         selectedSession={selectedSession}
         onSessionChange={setSelectedSession}
         sessionYears={sessionYears}
-        selectedDivision={selectedDivision}
-        onDivisionChange={setSelectedDivision}
-        selectedAcademyType={selectedAcademyType}
-        onAcademyTypeChange={setSelectedAcademyType}
-        selectedClass={selectedClass}
-        onClassChange={setSelectedClass}
-        showType
-        selectedType={selectedType}
-        onTypeChange={setSelectedType}
-        showFeeCategory
-        selectedFeeCategory={selectedFeeCategory}
-        onFeeCategoryChange={setSelectedFeeCategory}
-        feeCategories={uniqueFeeCategories}
+        selectedDepartment={selectedDepartment}
+        onDepartmentChange={setSelectedDepartment}
+        selectedBatch={selectedBatch}
+        onBatchChange={setSelectedBatch}
+        selectedStudentStatus={selectedStudentStatus}
+        onStudentStatusChange={setSelectedStudentStatus}
+        selectedGender={selectedGender}
+        onGenderChange={setSelectedGender}
         onResetPage={resetPageToFirst}
       />
 
@@ -395,7 +369,9 @@ function StudentsContent() {
         {loading ? (
           <div className="p-10 text-center space-y-3">
             <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto"></div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-600">শিক্ষার্থীদের তথ্য লোড হচ্ছে...</p>
+            <p className="text-xs sm:text-sm font-semibold text-slate-600">
+              শিক্ষার্থীদের তথ্য লোড হচ্ছে...
+            </p>
           </div>
         ) : error ? (
           <div className="p-8 text-center text-red-500 font-medium space-y-3">
@@ -410,70 +386,154 @@ function StudentsContent() {
         ) : filteredStudents.length === 0 ? (
           <div className="p-10 text-center text-slate-500 space-y-2">
             <p className="text-3xl">📂</p>
-            <p className="text-sm sm:text-base font-semibold">কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি!</p>
-            <p className="text-xs text-slate-400">আপনার নির্বাচন করা ফিল্টার পরিবর্তন করে দেখতে পারেন।</p>
+            <p className="text-sm sm:text-base font-semibold">
+              কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি!
+            </p>
+            <p className="text-xs text-slate-400">
+              আপনার নির্বাচন করা ফিল্টার পরিবর্তন করে দেখতে পারেন।
+            </p>
           </div>
         ) : (
           <div className="w-full">
-            {/* ১. ডেস্কটপ ও ট্যাবলেট ভিউ (md:block) */}
+            {/* ১. ডেস্কটপ ও ট্যাবলেট ভিউ */}
             <div className="hidden md:block overflow-x-auto rounded-lg border border-slate-200">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-primary-dark text-emerald-100 text-xs uppercase tracking-wider font-bold">
-                    <th className="py-3.5 px-4">শিক্ষার্থী ও আইডি</th>
-                    <th className="py-3.5 px-4">বিভাগ, শ্রেণি ও টাইপ</th>
-                    <th className="py-3.5 px-4">পিতার নাম</th>
-                    <th className="py-3.5 px-4">যোগাযোগ মাধ্যম ও নম্বর</th>
-                    <th className="py-3.5 px-4">জেলা</th>
-                    <th className="py-3.5 px-4 text-center">অ্যাকশন</th>
+                  <tr className="bg-primary-dark text-emerald-100 text-xs tracking-wider font-bold">
+                    <th className="py-3.5 px-3.5">ভর্তি নং</th>
+                    <th className="py-3.5 px-3.5">নাম</th>
+                    <th className="py-3.5 px-3.5">বিভাগ / কোর্স</th>
+                    <th className="py-3.5 px-3.5">ব্যাচ / শিফট</th>
+                    <th className="py-3.5 px-3">নতুন / পুরাতন</th>
+                    <th className="py-3.5 px-3">লিঙ্গ</th>
+                    <th className="py-3.5 px-3.5">অভিভাবকের মোবাইল</th>
+                    <th className="py-3.5 px-3.5 text-center">অ্যাকশন</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 text-sm font-medium text-slate-700">
                   {filteredStudents.map((student) => {
-                    const details = getStudentClassDetails(student);
+                    const summary = getMaktabStudentSummary(student);
                     const id = student._id?.$oid || student._id;
 
-                    const primaryMethod = student.primaryContactMethod || "পিতা";
-                    let contactNumber = student.fatherMobile || "N/A";
-                    if (primaryMethod === "মাতা" && student.motherMobile) contactNumber = student.motherMobile;
-                    if (primaryMethod === "অভিভাবক" && student.guardianMobile) contactNumber = student.guardianMobile;
-
                     return (
-                      <tr key={id} className="hover:bg-emerald-50/40 transition-colors duration-150">
-                        <td className="py-3 px-4">
+                      <tr
+                        key={id}
+                        className="hover:bg-emerald-50/40 transition-colors duration-150"
+                      >
+                        <td className="py-3 px-3.5">
+                          <span className="font-mono font-extrabold text-xs text-emerald-900 bg-amber-400/20 px-2 py-0.5 rounded-md inline-block">
+                            {summary.admissionNo}
+                          </span>
+                          {summary.formNo && (
+                            <div className="text-[10px] text-slate-400 mt-0.5">
+                              ফরম: {summary.formNo}
+                            </div>
+                          )}
+                        </td>
+
+                        <td className="py-3 px-3.5">
                           <div className="flex items-center gap-2.5">
                             <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center overflow-hidden shrink-0 border border-emerald-200 text-xs">
                               {student.studentImage ? (
-                                <img src={student.studentImage} alt={student.studentNameBangla} className="w-full h-full object-cover" />
+                                // eslint-disable-next-line @next/next/no-img-element
+                                <img
+                                  src={student.studentImage}
+                                  alt={summary.fullName}
+                                  className="w-full h-full object-cover"
+                                />
                               ) : (
-                                student.studentNameBangla?.charAt(0) || "S"
+                                summary.fullName.charAt(0) || "S"
                               )}
                             </div>
                             <div>
-                              <p className="font-bold text-slate-900 leading-tight">{student.studentNameBangla || "নাম বিহীন"}</p>
-                              <span className="text-[10px] text-emerald-800 font-extrabold bg-amber-400/20 px-1.5 py-0.5 rounded-md mt-0.5 inline-block">
-                                ID: {student.studentId || "N/A"}
-                              </span>
+                              <p className="font-bold text-slate-900 leading-tight">
+                                {summary.fullName}
+                              </p>
+                              <p className="text-[11px] text-slate-500">
+                                পিতা: {summary.guardianName}
+                              </p>
                             </div>
                           </div>
                         </td>
 
-                        <td className="py-3 px-4">
-                          <div className="font-bold text-slate-800">{details.className}</div>
-                          <div className="text-[11px] text-slate-500">{details.divisionName} {details.type !== "N/A" && `(${details.type})`}</div>
+                        <td className="py-3 px-3.5">
+                          <div className="flex flex-wrap gap-1 max-w-[200px]">
+                            {summary.departments.length > 0 ? (
+                              summary.departments.map((d, i) => (
+                                <span
+                                  key={i}
+                                  className="text-[11px] font-bold bg-emerald-50 text-emerald-900 border border-emerald-200/70 px-2 py-0.5 rounded-md"
+                                >
+                                  {d}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="text-xs text-slate-500">
+                                {summary.departmentLabel}
+                              </span>
+                            )}
+                          </div>
                         </td>
-                        <td className="py-3 px-4 font-semibold text-slate-800">{student.fatherNameBangla || "N/A"}</td>
-                        <td className="py-3 px-4">
-                          <div className="font-semibold text-slate-800">📞 {contactNumber !== "0" ? contactNumber : "N/A"}</div>
-                          <div className="text-[10px] text-slate-400">মাধ্যম: {primaryMethod}</div>
+
+                        <td className="py-3 px-3.5">
+                          <div className="flex flex-wrap gap-1 max-w-[160px]">
+                            {summary.batches.length > 0 ? (
+                              summary.batches.map((b, i) => (
+                                <span
+                                  key={i}
+                                  className="text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200/70 px-2 py-0.5 rounded-md"
+                                >
+                                  {b}
+                                </span>
+                              ))
+                            ) : (
+                              <span className="text-xs text-slate-400">—</span>
+                            )}
+                          </div>
                         </td>
-                        <td className="py-3 px-4 text-slate-600">{student.currentAddress?.district || student.permanentAddress?.district || "N/A"}</td>
-                        <td className="py-3 px-4 text-center">
+
+                        <td className="py-3 px-3">
+                          <span
+                            className={`text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+                              summary.studentStatus === "পুরাতন"
+                                ? "bg-indigo-50 text-indigo-700 border-indigo-200"
+                                : "bg-teal-50 text-teal-700 border-teal-200"
+                            }`}
+                          >
+                            {summary.studentStatus}
+                          </span>
+                        </td>
+
+                        <td className="py-3 px-3 text-xs font-semibold text-slate-700">
+                          {summary.gender}
+                        </td>
+
+                        <td className="py-3 px-3.5">
+                          <div className="font-mono font-semibold text-slate-800 text-xs">
+                            📞 {summary.guardianMobile}
+                          </div>
+                          {student.guardianMobile &&
+                            student.guardianMobile !== student.fatherMobile && (
+                              <div className="text-[10px] text-slate-400 font-mono">
+                                অভিভাবক: {student.guardianMobile}
+                              </div>
+                            )}
+                        </td>
+
+                        <td className="py-3 px-3.5 text-center">
                           <div className="flex items-center justify-center gap-1">
                             <button
                               type="button"
+                              onClick={() => setProfileModalStudent(student)}
+                              title="বিস্তারিত প্রোফাইল দেখুন"
+                              className="p-1.5 text-slate-600 hover:text-emerald-800 hover:bg-emerald-50 rounded-lg transition-all cursor-pointer"
+                            >
+                              <Eye className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
                               onClick={() => setPortalAccountStudent(student)}
-                              title="পোর্টাল লগইন সেটআপ (Student ID)"
+                              title="পোর্টাল লগইন সেটআপ"
                               className="p-1.5 text-slate-600 hover:text-primary hover:bg-surface-tint rounded-lg transition-all cursor-pointer"
                             >
                               <KeyRound className="w-4 h-4" />
@@ -482,7 +542,7 @@ function StudentsContent() {
                               type="button"
                               onClick={() => handleResetStudentPassword(student)}
                               disabled={resettingStudentId === student.studentId}
-                              title={`Reset Password to Student ID (${student.studentId || ""})`}
+                              title={`Reset Password to ID (${student.studentId || ""})`}
                               className="p-1.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-all cursor-pointer disabled:opacity-50"
                             >
                               {resettingStudentId === student.studentId ? (
@@ -493,7 +553,7 @@ function StudentsContent() {
                             </button>
                             <Link
                               href={`/dashboard/admin/students-management/edit/${id}`}
-                              title="এডিট করুন"
+                              title="এডিট ও প্রিন্ট করুন"
                               className="p-1.5 text-slate-600 hover:text-amber-700 hover:bg-amber-100 rounded-lg transition-all"
                             >
                               <Edit3 className="w-4 h-4" />
@@ -507,87 +567,105 @@ function StudentsContent() {
               </table>
             </div>
 
-            {/* ২. মোবাইল ভিউ (md:hidden) - ফিল্ডগুলোকে সুন্দর কার্ড আকারে উপস্থাপন */}
-            <div className="grid grid-cols-1 gap-3 md:hidden">
+            {/* ২. মোবাইল ভিউ */}
+            <div className="grid grid-cols-1 gap-3 p-3 md:hidden">
               {filteredStudents.map((student) => {
-                const details = getStudentClassDetails(student);
+                const summary = getMaktabStudentSummary(student);
                 const id = student._id?.$oid || student._id;
 
-                const primaryMethod = student.primaryContactMethod || "পিতা";
-                let contactNumber = student.fatherMobile || "N/A";
-                if (primaryMethod === "মাতা" && student.motherMobile) contactNumber = student.motherMobile;
-                if (primaryMethod === "অভিভাবক" && student.guardianMobile) contactNumber = student.guardianMobile;
-
                 return (
-                  <div key={id} className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm space-y-3">
-                    {/* প্রোফাইল হেডার */}
+                  <div
+                    key={id}
+                    className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs space-y-3"
+                  >
                     <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                       <div className="flex items-center gap-2.5">
                         <div className="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center overflow-hidden shrink-0 border border-emerald-200 text-sm">
                           {student.studentImage ? (
-                            <img src={student.studentImage} alt={student.studentNameBangla} className="w-full h-full object-cover" />
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img
+                              src={student.studentImage}
+                              alt={summary.fullName}
+                              className="w-full h-full object-cover"
+                            />
                           ) : (
-                            student.studentNameBangla?.charAt(0) || "S"
+                            summary.fullName.charAt(0) || "S"
                           )}
                         </div>
                         <div>
-                          <p className="font-bold text-slate-900 text-sm">{student.studentNameBangla || "নাম বিহীন"}</p>
-                          <span className="text-[10px] text-emerald-800 font-extrabold bg-amber-400/20 px-1.5 py-0.5 rounded-md inline-block">
-                            ID: {student.studentId || "N/A"}
-                          </span>
+                          <p className="font-bold text-slate-900 text-sm">
+                            {summary.fullName}
+                          </p>
+                          <div className="flex items-center gap-1.5 mt-0.5">
+                            <span className="text-[10px] text-emerald-800 font-extrabold bg-amber-400/20 px-1.5 py-0.5 rounded-md font-mono">
+                              ভর্তি নং: {summary.admissionNo}
+                            </span>
+                            <span className="text-[10px] bg-slate-100 text-slate-700 px-1.5 py-0.5 rounded-md font-semibold">
+                              {summary.studentStatus} • {summary.gender}
+                            </span>
+                          </div>
                         </div>
                       </div>
-                      {/* অ্যাকশন বাটন */}
+
                       <div className="flex items-center gap-1 bg-slate-50 p-1 rounded-lg border border-slate-200">
                         <button
                           type="button"
-                          onClick={() => setPortalAccountStudent(student)}
-                          className="p-1.5 text-slate-600 hover:text-primary hover:bg-surface-tint rounded-md cursor-pointer"
-                          title="পোর্টাল লগইন সেটআপ"
+                          onClick={() => setProfileModalStudent(student)}
+                          className="p-1.5 text-slate-600 hover:text-emerald-800 rounded-md cursor-pointer"
+                          title="বিস্তারিত"
                         >
-                          <KeyRound className="w-4 h-4" />
+                          <Eye className="w-4 h-4" />
                         </button>
                         <button
                           type="button"
-                          onClick={() => handleResetStudentPassword(student)}
-                          disabled={resettingStudentId === student.studentId}
-                          className="p-1.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-md cursor-pointer disabled:opacity-50"
-                          title={`Reset Password to Student ID (${student.studentId || ""})`}
+                          onClick={() => setPortalAccountStudent(student)}
+                          className="p-1.5 text-slate-600 hover:text-primary rounded-md cursor-pointer"
+                          title="পোর্টাল লগইন"
                         >
-                          {resettingStudentId === student.studentId ? (
-                            <Loader2 className="w-4 h-4 animate-spin" />
-                          ) : (
-                            <RotateCcw className="w-4 h-4" />
-                          )}
+                          <KeyRound className="w-4 h-4" />
                         </button>
                         <Link
                           href={`/dashboard/admin/students-management/edit/${id}`}
                           className="p-1.5 text-slate-600 hover:bg-amber-100 rounded-md"
-                          title="এডিট করুন"
+                          title="এডিট"
                         >
                           <Edit3 className="w-4 h-4" />
                         </Link>
                       </div>
                     </div>
 
-                    {/* বিস্তারিত তথ্য বিবরণী */}
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div>
-                        <span className="text-slate-400 block text-[10px]">শ্রেণি ও বিভাগ:</span>
-                        <span className="font-bold text-slate-800">{details.className}</span>
-                        <span className="text-[10px] text-slate-500 block">{details.divisionName} {details.type !== "N/A" && `(${details.type})`}</span>
+                        <span className="text-slate-400 block text-[10px]">
+                          বিভাগ / কোর্স:
+                        </span>
+                        <span className="font-bold text-slate-800">
+                          {summary.departmentLabel}
+                        </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px]">পিতার নাম:</span>
-                        <span className="font-semibold text-slate-800">{student.fatherNameBangla || "N/A"}</span>
+                        <span className="text-slate-400 block text-[10px]">
+                          ব্যাচ / শিফট:
+                        </span>
+                        <span className="font-semibold text-amber-800">
+                          {summary.batchLabel}
+                        </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px]">যোগাযোগ ({primaryMethod}):</span>
-                        <span className="font-semibold text-slate-800">📞 {contactNumber !== "0" ? contactNumber : "N/A"}</span>
+                        <span className="text-slate-400 block text-[10px]">
+                          পিতা / অভিভাবক:
+                        </span>
+                        <span className="font-semibold text-slate-800">
+                          {summary.guardianName}
+                        </span>
                       </div>
                       <div>
-                        <span className="text-slate-400 block text-[10px]">জেলা:</span>
-                        <span className="text-slate-700 font-medium">{student.currentAddress?.district || student.permanentAddress?.district || "N/A"}</span>
+                        <span className="text-slate-400 block text-[10px]">
+                          অভিভাবকের মোবাইল:
+                        </span>
+                        <span className="font-mono font-semibold text-slate-800">
+                          📞 {summary.guardianMobile}
+                        </span>
                       </div>
                     </div>
                   </div>
@@ -606,10 +684,160 @@ function StudentsContent() {
               onLimitChange={(newLimit) => updatePaginationParams(1, newLimit)}
               itemName="students"
             />
-
           </div>
         )}
       </div>
+
+      {/* বিস্তারিত শিক্ষার্থী প্রোফাইল মডাল */}
+      {profileModalStudent && (() => {
+        const s = profileModalStudent;
+        const summary = getMaktabStudentSummary(s);
+        const editId = s._id?.$oid || s._id;
+        return (
+          <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-white rounded-2xl shadow-2xl border border-emerald-900/15 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+              <div className="sticky top-0 bg-primary text-white px-5 py-4 flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-full bg-white/15 flex items-center justify-center overflow-hidden font-bold border border-white/30">
+                    {s.studentImage ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img
+                        src={s.studentImage}
+                        alt={summary.fullName}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      summary.fullName.charAt(0)
+                    )}
+                  </div>
+                  <div>
+                    <h2 className="text-base font-black">{summary.fullName}</h2>
+                    <p className="text-[11px] text-emerald-100">
+                      ভর্তি নং: <strong>{summary.admissionNo}</strong>
+                      {summary.formNo ? ` • ফরম নং: ${summary.formNo}` : ""} •{" "}
+                      {summary.studentStatus} ({summary.gender})
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setProfileModalStudent(null)}
+                  className="p-1.5 rounded-lg hover:bg-white/15 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="p-5 space-y-4 text-xs">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-emerald-50/60 p-3.5 rounded-xl border border-emerald-200/70">
+                  <div>
+                    <span className="text-slate-500 block">বিভাগ / কোর্স</span>
+                    <strong className="text-emerald-950">{summary.departmentLabel}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">ব্যাচ / শিফট</span>
+                    <strong className="text-amber-900">{summary.batchLabel}</strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">শিক্ষাবর্ষ ও ভর্তির তারিখ</span>
+                    <strong className="text-slate-800">
+                      {summary.sessionYear || "—"} {s.admissionDate ? `(${s.admissionDate})` : ""}
+                    </strong>
+                  </div>
+                  <div>
+                    <span className="text-slate-500 block">জন্ম তারিখ ও বয়স</span>
+                    <strong className="text-slate-800">
+                      {s.dateOfBirth || "—"} {s.age ? `(${s.age})` : ""}
+                    </strong>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3 rounded-xl border border-slate-200 space-y-1">
+                    <p className="font-bold text-primary border-b border-slate-100 pb-1">
+                      বর্তমান স্কুলের তথ্য
+                    </p>
+                    <p>প্রতিষ্ঠান: <strong>{s.currentSchool || s.currentSchoolName || "—"}</strong></p>
+                    <p>অধ্যয়নরত ক্লাস: <strong>{s.currentClass || "—"}</strong></p>
+                    <p>ক্লাসে অবস্থান: <strong>{s.classPosition || "—"}</strong></p>
+                  </div>
+
+                  <div className="p-3 rounded-xl border border-slate-200 space-y-1">
+                    <p className="font-bold text-primary border-b border-slate-100 pb-1">
+                      অফিস কর্তৃক পূরণীয়
+                    </p>
+                    <p>ভর্তি ফি: <strong>{summary.admissionFee ? `৳${summary.admissionFee}` : "—"}</strong></p>
+                    <p>মাসিক বেতন: <strong>{summary.monthlyFee ? `৳${summary.monthlyFee}` : "—"}</strong></p>
+                    <p>তা&apos;লীমি অবস্থা: <strong>{summary.academicCondition || "—"}</strong></p>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-3 rounded-xl border border-slate-200 space-y-1">
+                    <p className="font-bold text-primary border-b border-slate-100 pb-1">
+                      পিতা ও বর্তমান অভিভাবক
+                    </p>
+                    <p>পিতা: <strong>{s.fatherNameBangla || "—"}</strong> ({s.fatherProfession || "—"})</p>
+                    <p>পিতার মোবাইল: <strong className="font-mono">{s.fatherMobile || "—"}</strong></p>
+                    {s.guardianNameAbsentParents && (
+                      <>
+                        <p>বর্তমান অভিভাবক: <strong>{s.guardianNameAbsentParents}</strong> ({s.guardianRelation || "—"})</p>
+                        <p>অভিভাবকের মোবাইল: <strong className="font-mono">{s.guardianMobile || "—"}</strong></p>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="p-3 rounded-xl border border-slate-200 space-y-1">
+                    <p className="font-bold text-primary border-b border-slate-100 pb-1">
+                      ঠিকানা
+                    </p>
+                    <p>
+                      বর্তমান:{" "}
+                      <strong>
+                        {[
+                          s.currentAddress?.house,
+                          s.currentAddress?.road,
+                          s.currentAddress?.area || s.currentAddress?.village,
+                        ]
+                          .filter(Boolean)
+                          .join(", ") || "—"}
+                      </strong>
+                    </p>
+                    <p>
+                      স্থায়ী:{" "}
+                      <strong>
+                        {[
+                          s.permanentAddress?.village,
+                          s.permanentAddress?.upazila || s.permanentAddress?.thana,
+                          s.permanentAddress?.district,
+                        ]
+                          .filter(Boolean)
+                          .join(", ") || "—"}
+                      </strong>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100">
+                  <button
+                    type="button"
+                    onClick={() => setProfileModalStudent(null)}
+                    className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold cursor-pointer"
+                  >
+                    বন্ধ করুন
+                  </button>
+                  <Link
+                    href={`/dashboard/admin/students-management/edit/${editId}`}
+                    className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-white font-bold"
+                  >
+                    ✏️ এডিট ও ফরম প্রিন্ট
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {/* পোর্টাল লগইন অ্যাকাউন্ট সেটআপ মডাল */}
       {portalAccountStudent && (
@@ -619,7 +847,7 @@ function StudentsContent() {
         />
       )}
 
-      {/* অফস্ক্রিন প্রিন্ট এলিমেন্ট (react-to-print এর জন্য প্রস্তুত) */}
+      {/* অফস্ক্রিন প্রিন্ট এলিমেন্ট */}
       <div
         aria-hidden="true"
         style={{
@@ -636,11 +864,10 @@ function StudentsContent() {
           activeFilters={{
             searchTerm,
             selectedSession,
-            selectedDivision,
-            selectedAcademyType,
-            selectedClass,
-            selectedType,
-            selectedFeeCategory,
+            selectedDepartment,
+            selectedBatch,
+            selectedStudentStatus,
+            selectedGender,
           }}
           totalCount={totalStudents}
         />
@@ -649,9 +876,15 @@ function StudentsContent() {
   );
 }
 
-export default function AllStudentsPage() {
+export default function AdminStudentsManagementClient() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-slate-500 font-medium">লোড হচ্ছে...</div>}>
+    <Suspense
+      fallback={
+        <div className="p-10 text-center text-sm font-bold text-emerald-900">
+          ⏳ শিক্ষার্থী তালিকা লোড হচ্ছে...
+        </div>
+      }
+    >
       <StudentsContent />
     </Suspense>
   );

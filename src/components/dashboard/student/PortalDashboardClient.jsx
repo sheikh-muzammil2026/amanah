@@ -171,20 +171,29 @@ export default function UnifiedStudentParentDashboard({
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-border-soft">
                 <span>
-                  আইডি:{" "}
+                  ভর্তি নং:{" "}
                   <strong className="text-white font-mono">
-                    {student?.studentId || "—"}
+                    {student?.admissionNo || student?.studentId || "—"}
                   </strong>
                 </span>
                 <span>
-                  শ্রেণি: <strong className="text-white">{student?.className || "—"}</strong>
+                  বিভাগ:{" "}
+                  <strong className="text-white">
+                    {student?.department || student?.division || "—"}
+                  </strong>
                 </span>
                 <span>
-                  রোল: <strong className="text-white">{student?.roll || "—"}</strong>
+                  ব্যাচ/শিফট:{" "}
+                  <strong className="text-white">
+                    {student?.batch && student.batch !== "—"
+                      ? student.batch
+                      : student?.className || "—"}
+                  </strong>
                 </span>
-                {student?.division && (
+                {student?.studentStatus && (
                   <span>
-                    বিভাগ: <strong className="text-white">{student.division}</strong>
+                    ধরন:{" "}
+                    <strong className="text-white">{student.studentStatus}</strong>
                   </span>
                 )}
                 {student?.sessionYear && (
@@ -194,6 +203,12 @@ export default function UnifiedStudentParentDashboard({
                   </span>
                 )}
               </div>
+              {student?.academicCondition && (
+                <div className="inline-flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-white/10 border border-white/20 text-emerald-50">
+                  <span>ভর্তিকালীন তা&apos;লীমি অবস্থা:</span>
+                  <strong className="text-white">{student.academicCondition}</strong>
+                </div>
+              )}
             </div>
           </div>
 
@@ -421,8 +436,20 @@ export default function UnifiedStudentParentDashboard({
             {attendance && attendance.totalDays > 0 ? (
               <>
                 <div className="flex items-center gap-5 my-4">
-                  <div className="relative w-24 h-24 rounded-full border-4 border-accent flex flex-col items-center justify-center bg-surface-tint flex-shrink-0">
-                    <span className="text-2xl font-black text-primary">
+                  <div
+                    className={`relative w-24 h-24 rounded-full border-4 flex flex-col items-center justify-center flex-shrink-0 ${
+                      attendance.percentage >= 80
+                        ? "border-emerald-600 bg-emerald-50"
+                        : "border-rose-500 bg-rose-50"
+                    }`}
+                  >
+                    <span
+                      className={`text-2xl font-black ${
+                        attendance.percentage >= 80
+                          ? "text-emerald-800"
+                          : "text-rose-700"
+                      }`}
+                    >
                       {attendance.percentage}%
                     </span>
                     <span className="text-[10px] text-text-muted font-medium">
@@ -451,7 +478,39 @@ export default function UnifiedStudentParentDashboard({
                     </div>
                   </div>
                 </div>
-                <p className="text-xs text-text-muted bg-surface-tint/50 p-3 rounded-2xl border border-border-soft/30">
+
+                {/* ৮০% বাধ্যতামূলক উপস্থিতি নীতিমালা ইন্ডিকেটর */}
+                <div
+                  className={`text-xs p-3 rounded-2xl border mb-2 ${
+                    attendance.percentage >= 80
+                      ? "bg-emerald-50/70 border-emerald-200 text-emerald-900"
+                      : "bg-rose-50/80 border-rose-200 text-rose-900"
+                  }`}
+                >
+                  <div className="flex items-center justify-between font-bold mb-1">
+                    <span>পরীক্ষায় অংশগ্রহণের যোগ্যতা (৮০% নীতি)</span>
+                    <span>
+                      {attendance.percentage >= 80 ? "✓ যোগ্য" : "⚠ ৮০%-এর কম"}
+                    </span>
+                  </div>
+                  <div className="w-full bg-white/80 h-1.5 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full rounded-full ${
+                        attendance.percentage >= 80
+                          ? "bg-emerald-600"
+                          : "bg-rose-500"
+                      }`}
+                      style={{ width: `${Math.min(100, attendance.percentage)}%` }}
+                    />
+                  </div>
+                  <p className="text-[10.5px] mt-1 opacity-90">
+                    {attendance.percentage >= 80
+                      ? "নিয়মিত উপস্থিতি বজায় রয়েছে — সাময়িক ও বার্ষিক পরীক্ষায় অংশগ্রহণের জন্য যোগ্য।"
+                      : "পরীক্ষায় অংশগ্রহণের জন্য কমপক্ষে ৮০% উপস্থিতি বাধ্যতামূলক। অনুগ্রহ করে নিয়মিত ক্লাসে উপস্থিত হন।"}
+                  </p>
+                </div>
+
+                <p className="text-xs text-text-muted bg-surface-tint/50 p-2.5 rounded-2xl border border-border-soft/30">
                   মোট {attendance.totalDays} কর্মদিবসের রেকর্ড সংরক্ষিত রয়েছে।
                   {attendance.lastDate ? ` সর্বশেষ তারিখ: ${attendance.lastDate}` : ""}
                 </p>

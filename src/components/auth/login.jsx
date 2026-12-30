@@ -8,6 +8,7 @@ import { authClient } from "@/lib/auth-client";
 import {
   getRoleDashboardPath,
   isAdminOrSuperRole,
+  isSuperAdminRole,
   normalizeRole,
 } from "@/lib/roleRouting";
 import { toast } from "react-toastify";
@@ -145,9 +146,10 @@ export default function LoginPage({ onClose }) {
         }
 
         const userRole = normalizeRole(authoritativeUser?.role || "student");
+        const isSuperAdmin = isSuperAdminRole(userRole);
         const isAdminOrSuper = isAdminOrSuperRole(userRole);
 
-        // 1. Check for callbackUrl query parameter
+        // 1. Check for callbackUrl query parameter with strict per-role boundary checks
         let callbackUrl = null;
         if (typeof window !== "undefined") {
           const params = new URLSearchParams(window.location.search);
@@ -166,21 +168,50 @@ export default function LoginPage({ onClose }) {
               /^\/dashboard\/(super_admin|super-admin|superadmin)(\/|$)/i,
               "/dashboard/admin$2",
             );
-            const isStudentOrParentCallback =
-              (userRole === "student" || userRole === "parent") &&
-              (normalizedCallback.startsWith("/dashboard/parent") ||
-                normalizedCallback.startsWith("/dashboard/student"));
-            if (
-              isAdminOrSuper ||
-              isStudentOrParentCallback ||
-              normalizedCallback.startsWith(`/dashboard/${userRole}`) ||
-              normalizedCallback.startsWith("/dashboard/profile-settings") ||
-              normalizedCallback.startsWith("/dashboard/shared")
-            ) {
+            const isBareDashboard =
+              normalizedCallback === "/dashboard" ||
+              normalizedCallback === "/dashboard/";
+            const isProfileSettings = normalizedCallback.startsWith(
+              "/dashboard/profile-settings",
+            );
+
+            let isCallbackAllowed = isBareDashboard || isProfileSettings;
+
+            if (!isCallbackAllowed) {
+              if (isAdminOrSuper) {
+                const isIsolatedOtherPortal =
+                  normalizedCallback.startsWith("/dashboard/parent") ||
+                  normalizedCallback.startsWith("/dashboard/student") ||
+                  normalizedCallback.startsWith("/dashboard/staff");
+                const isSuperOnlyAudit = normalizedCallback.startsWith(
+                  "/dashboard/admin/audit-logs",
+                );
+                isCallbackAllowed =
+                  !isIsolatedOtherPortal && (!isSuperOnlyAudit || isSuperAdmin);
+              } else if (userRole === "teacher") {
+                isCallbackAllowed =
+                  normalizedCallback.startsWith("/dashboard/teacher") ||
+                  normalizedCallback.startsWith("/dashboard/shared");
+              } else if (userRole === "accountant") {
+                isCallbackAllowed =
+                  normalizedCallback.startsWith("/dashboard/accountant") ||
+                  normalizedCallback.startsWith(
+                    "/dashboard/teacher/teachers-attendance",
+                  );
+              } else if (userRole === "staff") {
+                isCallbackAllowed =
+                  normalizedCallback.startsWith("/dashboard/staff");
+              } else if (userRole === "student" || userRole === "parent") {
+                isCallbackAllowed =
+                  normalizedCallback.startsWith("/dashboard/parent") ||
+                  normalizedCallback.startsWith("/dashboard/student");
+              }
+            }
+
+            if (isCallbackAllowed) {
               targetUrl = normalizedCallback.startsWith("/dashboard/student")
                 ? "/dashboard/parent"
-                : normalizedCallback === "/dashboard" ||
-                    normalizedCallback === "/dashboard/"
+                : isBareDashboard
                   ? resolveRoleDashboard(userRole)
                   : normalizedCallback;
             }

@@ -5,7 +5,7 @@ import { serverRequest } from "@/lib/serverActionClient";
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import siteConfig from '@/config/siteConfig';
-import { toBengaliDigits, toLocalizedDigits } from '@/lib/studentUtils';
+import { MAKTAB_DEPARTMENT_LIST, toBengaliDigits, toLocalizedDigits } from '@/lib/studentUtils';
 import { formatAcademicYear } from '@/lib/academicYear';
 import { useLanguage } from '@/context/LanguageContext';
 import { localizeClassName } from '@/lib/resultCalculations';
@@ -74,25 +74,8 @@ const normalizeYearDisplay = (val) => {
     return cleaned ? toBengaliDigits(cleaned) : '';
 };
 
-// শ্রেণি অনুযায়ী ডাটা তালিকা (প্লে থেকে হিফজ পর্যন্ত নিখুঁত ক্রম)
-const CLASSES_LIST = [
-    'প্লে',
-    'নার্সারি',
-    'প্রথম',
-    'দ্বিতীয়',
-    'তৃতীয়',
-    'চতুর্থ',
-    'পঞ্চম',
-    'ষষ্ঠ',
-    'সপ্তম',
-    'অষ্টম',
-    'নবম',
-    'দশম',
-    'কায়দা/আমপারা',
-    'নাজেরা',
-    'সবক',
-    'হিফজ',
-];
+// আফটার স্কুল মাকতাবের বিভাগ ও কোর্স অনুযায়ী ডাটা তালিকা
+const CLASSES_LIST = [...MAKTAB_DEPARTMENT_LIST];
 
 // প্রিন্ট ডেট ফরম্যাট করার হেলপার
 const formatPrintDate = () => {

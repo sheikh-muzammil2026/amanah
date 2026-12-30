@@ -23,11 +23,12 @@ function InactiveStudentsContent() {
 
   // ফিল্টারিং স্টেটসমূহ
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedActivity, setSelectedActivity] = useState("all"); // "all", "active", "inactive", "temporary_inactive", "permanent_inactive"
+  const [selectedActivity, setSelectedActivity] = useState("all");
   const [selectedSession, setSelectedSession] = useState("all");
-  const [selectedDivision, setSelectedDivision] = useState("all"); // preHifz, hifz, academy
-  const [selectedAcademyType, setSelectedAcademyType] = useState("all");
-  const [selectedClass, setSelectedClass] = useState("all");
+  const [selectedDepartment, setSelectedDepartment] = useState("all");
+  const [selectedBatch, setSelectedBatch] = useState("all");
+  const [selectedStudentStatus, setSelectedStudentStatus] = useState("all");
+  const [selectedGender, setSelectedGender] = useState("all");
 
   // পেজিনেশন স্টেটসমূহ
   const [totalPages, setTotalPages] = useState(1);
@@ -46,9 +47,10 @@ function InactiveStudentsContent() {
       });
       if (searchTerm) params.append("search", searchTerm);
       if (selectedSession !== "all") params.append("sessionYear", selectedSession);
-      if (selectedDivision !== "all") params.append("division", selectedDivision);
-      if (selectedAcademyType !== "all") params.append("academyType", selectedAcademyType);
-      if (selectedClass !== "all") params.append("class", selectedClass);
+      if (selectedDepartment !== "all") params.append("department", selectedDepartment);
+      if (selectedBatch !== "all") params.append("batch", selectedBatch);
+      if (selectedStudentStatus !== "all") params.append("studentStatus", selectedStudentStatus);
+      if (selectedGender !== "all") params.append("gender", selectedGender);
 
       const response = await serverRequest(`${process.env.NEXT_PUBLIC_SERVER_API}/api/students?${params.toString()}`);
       const result = await response.json();
@@ -72,9 +74,10 @@ function InactiveStudentsContent() {
     searchTerm,
     selectedActivity,
     selectedSession,
-    selectedDivision,
-    selectedAcademyType,
-    selectedClass,
+    selectedDepartment,
+    selectedBatch,
+    selectedStudentStatus,
+    selectedGender,
   ]);
 
   // ডেটা ফেচ করার ইফেক্ট
@@ -235,12 +238,14 @@ function InactiveStudentsContent() {
         onSessionChange={setSelectedSession}
         sessionYears={sessionYears}
         sessionAllLabel="সকল শিক্ষাবর্ষ"
-        selectedDivision={selectedDivision}
-        onDivisionChange={setSelectedDivision}
-        selectedAcademyType={selectedAcademyType}
-        onAcademyTypeChange={setSelectedAcademyType}
-        selectedClass={selectedClass}
-        onClassChange={setSelectedClass}
+        selectedDepartment={selectedDepartment}
+        onDepartmentChange={setSelectedDepartment}
+        selectedBatch={selectedBatch}
+        onBatchChange={setSelectedBatch}
+        selectedStudentStatus={selectedStudentStatus}
+        onStudentStatusChange={setSelectedStudentStatus}
+        selectedGender={selectedGender}
+        onGenderChange={setSelectedGender}
         onResetPage={resetPageToFirst}
       />
 

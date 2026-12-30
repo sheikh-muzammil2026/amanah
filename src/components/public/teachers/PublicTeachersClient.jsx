@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import PersonDetailsModal from "@/components/common/PersonDetailsModal";
 import TeacherCard from "@/components/common/TeacherCard";
+import SectionEmptyState from "@/components/common/SectionEmptyState";
 import siteConfig from "@/config/siteConfig";
 
 export default function TeachersPage({ initialData = {} }) {
@@ -158,6 +159,8 @@ export default function TeachersPage({ initialData = {} }) {
               </div>
             ))}
           </div>
+        ) : teachers.length === 0 ? (
+          <SectionEmptyState icon={Users} />
         ) : filteredTeachers.length === 0 ? (
           <div className="bg-white rounded-2xl border border-dashed border-border-soft p-12 text-center">
             <Users className="w-12 h-12 text-slate-400 mx-auto mb-3" />

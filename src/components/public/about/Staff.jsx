@@ -2,9 +2,10 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { ArrowRight, Pause, Play, UserCheck } from "lucide-react";
 import PersonDetailsModal from "@/components/common/PersonDetailsModal";
 import StaffCard from "@/components/common/StaffCard";
+import SectionEmptyState from "@/components/common/SectionEmptyState";
 
 export default function Staff({ initialStaffs, data, onLoaded }) {
   const fallbackData = {
@@ -99,11 +100,7 @@ export default function Staff({ initialStaffs, data, onLoaded }) {
       </div>
 
       {trackItems.length === 0 ? (
-        <div className="text-center py-12 bg-surface-card rounded-2xl border border-dashed border-border-soft p-8">
-          <p className="text-text-muted">
-            বর্তমানে কোনো কর্মকর্তা বা কর্মচারীর তথ্য পাওয়া যায়নি। শীঘ্রই আপডেট করা হবে।
-          </p>
-        </div>
+        <SectionEmptyState icon={UserCheck} />
       ) : (
         <div className="relative w-full overflow-hidden py-4 group-marquee">
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-surface-subtle to-transparent z-10" />

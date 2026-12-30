@@ -170,10 +170,6 @@ export default function Sidebar({ initialUser = null }) {
       permissions: ["manage_academics"],
       dropdown: [
         {
-          title: "ক্লাস রুটিন",
-          href: "/dashboard/shared/academics/class-routine",
-        },
-        {
           title: "পরীক্ষা ও ফলাফল",
           submenu: [
             {
@@ -516,12 +512,13 @@ export default function Sidebar({ initialUser = null }) {
     if (item.id === "parent-management" || item.id === "parent-portal") {
       return isAdmin;
     }
-    // Unified Student & Parent Corner is accessible to student, parent, and Super Admin
+    // Unified Student & Parent Corner is strictly isolated to student and parent roles
     if (item.id === "parent-corner") {
-      return userRole === "parent" || userRole === "student" || isSuper;
+      return userRole === "parent" || userRole === "student";
     }
+    // Staff Corner is strictly isolated to staff role
     if (item.id === "staff-corner") {
-      return userRole === "staff" || isSuper;
+      return userRole === "staff";
     }
     // Avoid duplicate /dashboard/teacher link when user's primary role is already "teacher"
     if (item.id === "teacher-cv-profile" && userRole === "teacher") {
