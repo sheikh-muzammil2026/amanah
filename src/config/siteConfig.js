@@ -40,7 +40,7 @@ export const siteConfig = {
   },
 
   slogan: {
-    bn: "“প্রজন্মের আলোকিত পাঠশালা”",
+    bn: "প্রজন্মের আলোকিত পাঠশালা",
     en: "Enlightened School of the Generation",
     ar: "مدرسة الجيل المشرق",
     taglineBn: "“প্রজন্মের আলোকিত পাঠশালা”",

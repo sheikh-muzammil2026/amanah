@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { headers } from "next/headers";
 import { auth } from "@/lib/auth";
+import { normalizeRole } from "@/lib/roleRouting";
 
 /**
  * Resolves the Express backend base URL on the server.
@@ -50,7 +51,7 @@ function buildHeaders(user, extraHeaders = {}) {
     merged["x-user-email"] = user.email;
   }
   if (user?.role) {
-    merged["x-user-role"] = String(user.role).toLowerCase();
+    merged["x-user-role"] = normalizeRole(user.role);
   }
   if (user?.id || user?._id) {
     merged["x-user-id"] = String(user.id || user._id);
@@ -170,7 +171,7 @@ export async function expressGet(
   const url = buildUrl(path, params);
 
   const userEmail = activeUser?.email || "";
-  const userRole = activeUser?.role ? String(activeUser.role).toLowerCase() : "";
+  const userRole = activeUser?.role ? normalizeRole(activeUser.role) : "";
   const userId = activeUser?.id || activeUser?._id ? String(activeUser.id || activeUser._id) : "";
   const studentId = activeUser?.studentId ? String(activeUser.studentId) : "";
   const revalidateKey = typeof revalidate === "number" ? String(revalidate) : "";

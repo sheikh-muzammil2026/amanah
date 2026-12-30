@@ -9,6 +9,7 @@ import {
   getServerAuthUser,
 } from "@/lib/expressApi";
 import { resolveRevalidationTargets } from "@/lib/cacheRevalidation";
+import { normalizeRole } from "@/lib/roleRouting";
 
 /**
  * Normalizes raw client paths or full URLs into clean Express API relative paths.
@@ -75,11 +76,12 @@ export async function executeExpressAction({
       headers?.["x-user-email"] ||
       headers?.["X-User-Email"] ||
       undefined,
-    role:
+    role: normalizeRole(
       sessionUser?.role ||
-      headers?.["x-user-role"] ||
-      headers?.["X-User-Role"] ||
-      undefined,
+        headers?.["x-user-role"] ||
+        headers?.["X-User-Role"] ||
+        "",
+    ) || undefined,
   };
 
   let parsedBody = body;
@@ -198,7 +200,7 @@ export async function uploadImageAction(formData, targetPath = "/api/upload") {
         forwardHeaders["x-user-email"] = sessionUser.email;
       }
       if (sessionUser?.role) {
-        forwardHeaders["x-user-role"] = String(sessionUser.role).toLowerCase();
+        forwardHeaders["x-user-role"] = normalizeRole(sessionUser.role);
       }
       if (sessionUser?.id || sessionUser?._id) {
         forwardHeaders["x-user-id"] = String(sessionUser.id || sessionUser._id);

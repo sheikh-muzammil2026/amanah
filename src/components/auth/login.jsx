@@ -161,9 +161,14 @@ export default function LoginPage({ onClose }) {
           callbackUrl &&
           callbackUrl.startsWith("/") &&
           !callbackUrl.startsWith("//") &&
-          !callbackUrl.startsWith("/login")
+          !callbackUrl.startsWith("/login") &&
+          !callbackUrl.startsWith("/dashboard/unauthorized")
         ) {
           if (callbackUrl.startsWith("/dashboard")) {
+            const isSuperAdminAliasCallback =
+              /^\/dashboard\/(super_admin|super-admin|superadmin)(\/|$)/i.test(
+                callbackUrl,
+              );
             const normalizedCallback = callbackUrl.replace(
               /^\/dashboard\/(super_admin|super-admin|superadmin)(\/|$)/i,
               "/dashboard/admin$2",
@@ -179,15 +184,16 @@ export default function LoginPage({ onClose }) {
 
             if (!isCallbackAllowed) {
               if (isAdminOrSuper) {
-                const isIsolatedOtherPortal =
-                  normalizedCallback.startsWith("/dashboard/parent") ||
-                  normalizedCallback.startsWith("/dashboard/student") ||
-                  normalizedCallback.startsWith("/dashboard/staff");
+                const isAdminOrSharedTarget =
+                  normalizedCallback.startsWith("/dashboard/admin") ||
+                  normalizedCallback.startsWith("/dashboard/shared");
                 const isSuperOnlyAudit = normalizedCallback.startsWith(
                   "/dashboard/admin/audit-logs",
                 );
-                isCallbackAllowed =
-                  !isIsolatedOtherPortal && (!isSuperOnlyAudit || isSuperAdmin);
+                const passesSuperCheck =
+                  (!isSuperOnlyAudit && !isSuperAdminAliasCallback) ||
+                  isSuperAdmin;
+                isCallbackAllowed = isAdminOrSharedTarget && passesSuperCheck;
               } else if (userRole === "teacher") {
                 isCallbackAllowed =
                   normalizedCallback.startsWith("/dashboard/teacher") ||

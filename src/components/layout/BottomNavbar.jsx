@@ -4,7 +4,7 @@ import React, { useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { getRoleDashboardPath, getRoleDisplayName } from "@/lib/roleRouting";
+import { getRoleDisplayName } from "@/lib/roleRouting";
 import { performHardLogout } from "@/lib/logoutClient";
 import { useLanguage } from "@/context/LanguageContext";
 import LinkPendingHint from "@/components/common/LinkPendingHint";
@@ -44,10 +44,8 @@ export default function BottomNavbar() {
   const userRole = session?.user?.role;
   const userName = session?.user?.name;
 
-  const getDashboardPath = () => {
-    if (!userRole) return "/dashboard";
-    return getRoleDashboardPath(userRole);
-  };
+  // Always enter via /dashboard so proxy.js resolves the live MongoDB role server-side
+  const getDashboardPath = () => "/dashboard";
 
   const handleLogout = async () => {
     setIsMenuOpen(false);

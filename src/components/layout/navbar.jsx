@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   LogOut,
   ChevronDown,
@@ -17,7 +17,6 @@ import {
   PenTool,
 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
-import { getRoleDashboardPath } from "@/lib/roleRouting";
 import { performHardLogout } from "@/lib/logoutClient";
 import { useLanguage } from "@/context/LanguageContext";
 import siteConfig from "@/config/siteConfig";
@@ -35,7 +34,6 @@ const FIRST_SECTION_HASHES = new Set([
 export default function Navbar() {
   const { language, t } = useLanguage();
   const pathname = usePathname();
-  const router = useRouter();
   const headerRef = useRef(null);
 
   const [darkMode, setDarkMode] = useState(false);
@@ -45,7 +43,6 @@ export default function Navbar() {
 
   const { data: session, refetch } = authClient.useSession();
   const isLoggedIn = mounted && !!session?.user;
-  const userRole = session?.user?.role;
   const isArabic = language === "ar";
 
   useEffect(() => {
@@ -162,10 +159,8 @@ export default function Navbar() {
     await performHardLogout();
   };
 
-  const getDashboardPath = () => {
-    if (!userRole) return "/dashboard";
-    return getRoleDashboardPath(userRole);
-  };
+  // Always enter via /dashboard so proxy.js resolves the live MongoDB role server-side
+  const getDashboardPath = () => "/dashboard";
 
   const scrollToElementCleanly = useCallback((hash) => {
     if (typeof window === "undefined" || !hash) return false;
@@ -475,7 +470,6 @@ export default function Navbar() {
                   <Link
                     href={getDashboardPath()}
                     prefetch={false}
-                    onMouseEnter={() => router.prefetch(getDashboardPath())}
                     title={t("menu.dashboard")}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#F4ECDB] hover:bg-[#C79A3E] text-[#0E2A4A] border border-[#C79A3E]/40 text-xs sm:text-sm font-bold transition-all cursor-pointer"
                   >

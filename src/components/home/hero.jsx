@@ -69,9 +69,7 @@ export default function HeroSection() {
             {branchBadge && (
               <div className="as-chip">
                 <span className="as-chip-dot" />
-                <span className="px-2.5 py-0.5 rounded-full bg-[#C79A3E]/25 border border-[#E6C97F]/40 text-[11px] font-bold text-[#F6E3AE]">
-                  {branchBadge}
-                </span>
+                {slogan}
               </div>
             )}
 
@@ -80,11 +78,7 @@ export default function HeroSection() {
                 {t("home.hero.headlinePrefix")}{" "}
                 <em className="italic">{t("home.hero.headlineAccent")}</em>
               </h1>
-              {slogan && (
-                <p className="text-lg sm:text-xl font-bold text-[#F6E3AE] tracking-wide">
-                  {slogan}
-                </p>
-              )}
+
             </div>
 
             <p className="text-base sm:text-[17.5px] text-white/80 leading-[1.85] max-w-xl">

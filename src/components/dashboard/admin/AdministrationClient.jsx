@@ -44,7 +44,7 @@ const AVAILABLE_PERMISSIONS = [
 
 const ROLES = [
   { value: "all", label: "সকল রোল" },
-  { value: "superadmin", label: "Super Admin" },
+  { value: "super_admin", label: "Super Admin" },
   { value: "admin", label: "Admin" },
   { value: "teacher", label: "Teacher" },
   { value: "staff", label: "Staff (স্টাফ)" },
@@ -571,7 +571,7 @@ export default function AdministrationPage() {
                             title="রোল পরিবর্তন করুন"
                             onClick={() => {
                               setRoleModalUser(user);
-                              setSelectedRole(user.role || "student");
+                              setSelectedRole(normalizeRole(user.role || "student"));
                             }}
                             className="p-1.5 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition-colors"
                           >

@@ -22,7 +22,9 @@ export async function proxy(request) {
 
   const redirectToLogin = (clearInvalidCookies = false) => {
     const loginUrl = new URL("/login", request.url);
-    loginUrl.searchParams.set("callbackUrl", pathname);
+    if (pathname && pathname !== "/dashboard/unauthorized") {
+      loginUrl.searchParams.set("callbackUrl", pathname);
+    }
     const res = NextResponse.redirect(loginUrl);
     res.headers.set(
       "Cache-Control",
