@@ -6,11 +6,13 @@ import { Pause, Play, ArrowRight, Users } from "lucide-react";
 import PersonDetailsModal from "@/components/common/PersonDetailsModal";
 import TeacherCard from "@/components/common/TeacherCard";
 import SectionEmptyState from "@/components/common/SectionEmptyState";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function Faculty({ initialTeachers, data, onLoaded }) {
+  const { t, dir } = useLanguage();
   const fallbackData = {
-    title: "আমাদের শিক্ষকমণ্ডলী",
-    subtitle: "দ্বীন ও আধুনিক শিক্ষার সমন্বয়ে শিক্ষার্থীদের গড়ে তুলছেন যাঁরা",
+    title: t("pages.aboutPage.facultyTitle"),
+    subtitle: t("pages.aboutPage.facultySubtitle"),
   };
 
   const facultyList = useMemo(() => {
@@ -49,7 +51,7 @@ export default function Faculty({ initialTeachers, data, onLoaded }) {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div dir={dir} className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="text-center mb-10">
         <h2 className="heading-primary flex items-center justify-center gap-3">
           <span className="hidden sm:inline text-accent">❖</span>
@@ -66,35 +68,22 @@ export default function Faculty({ initialTeachers, data, onLoaded }) {
             href="/teachers"
             className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-xs font-semibold bg-primary hover:bg-primary-hover text-text-on-primary transition-all shadow-sm group"
           >
-            <span>সকল শিক্ষক দেখুন</span>
-            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+            <span>{t("pages.aboutPage.viewAllTeachers")}</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform rtl:rotate-180" />
           </Link>
 
           {trackItems.length > 0 && (
-            <>
-              <span className="inline-flex items-center gap-1.5 bg-surface-tint text-primary px-3 py-1 rounded-full border border-border-soft">
-                <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                মাউস রাখলে স্ক্রলিং স্থগিত থাকবে
-              </span>
-              <button
-                type="button"
-                onClick={() => setIsPaused((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-border-soft bg-surface-card text-text-body hover:bg-surface-tint hover:text-primary transition-all cursor-pointer shadow-2xs"
-                title={isPaused ? "স্ক্রলিং শুরু করুন" : "স্ক্রলিং বিরতি দিন"}
-              >
-                {isPaused ? (
-                  <>
-                    <Play className="w-3 h-3 text-accent fill-accent" />
-                    <span>চালু করুন</span>
-                  </>
-                ) : (
-                  <>
-                    <Pause className="w-3 h-3 text-primary fill-primary" />
-                    <span>বিরতি</span>
-                  </>
-                )}
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => setIsPaused((prev) => !prev)}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-border-soft bg-surface-card text-text-body hover:bg-surface-tint hover:text-primary transition-all cursor-pointer shadow-2xs"
+            >
+              {isPaused ? (
+                <Play className="w-3 h-3 text-accent fill-accent" />
+              ) : (
+                <Pause className="w-3 h-3 text-primary fill-primary" />
+              )}
+            </button>
           )}
         </div>
       </div>

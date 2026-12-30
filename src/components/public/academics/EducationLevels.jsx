@@ -1,98 +1,50 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, BookOpen, Building2, Clock } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import {
-  ArrowRight,
-  BookMarked,
-  BookOpen,
-  Building2,
-  CheckCircle2,
-  GraduationCap,
-  Languages,
-  School,
-  Sparkles,
-} from "lucide-react";
-import siteConfig from "@/config/siteConfig";
-
-const ICON_MAP = {
-  BookOpen,
-  BookMarked,
-  Sparkles,
-  GraduationCap,
-  School,
-  Languages,
-};
+  MAKTAB_DEPARTMENTS,
+  MAKTAB_BATCH_COLUMNS,
+} from "@/components/dashboard/shared/admission/maktabAdmissionSchema";
 
 export default function EducationLevels() {
-  const { departments } = siteConfig.prospectus;
-  const [activeCategory, setActiveCategory] = useState("all");
+  const { t, dir, formatNumber } = useLanguage();
+  const coursesMap = t("pages.admissionForm.courses");
+  const batchesMap = t("pages.admissionForm.batches");
 
-  const filteredDepartments =
-    activeCategory === "all"
-      ? departments.items
-      : departments.items.filter((item) => item.category === activeCategory);
+  const trCourse = (label) =>
+    coursesMap && typeof coursesMap === "object" && coursesMap[label]
+      ? coursesMap[label]
+      : label;
+  const trBatch = (slot) =>
+    batchesMap && typeof batchesMap === "object" && batchesMap[slot]
+      ? batchesMap[slot]
+      : slot;
 
   return (
-    <div className="site-container">
-      {/* Section Heading */}
+    <div dir={dir} className="site-container">
       <div className="text-center mb-8 sm:mb-10">
         <span className="badge-accent mb-3">
           <Building2 className="w-3.5 h-3.5" />
-          <span>{departments.subtitleEn}</span>
+          <span>{t("pages.academicsPage.levelsBadge")}</span>
         </span>
         <h1 className="heading-primary dark:text-accent-soft">
-          {departments.titleBn}
+          {t("pages.academicsPage.levelsTitle")}
         </h1>
         <p className="text-sm text-text-muted mt-2 max-w-2xl mx-auto">
-          {siteConfig.home?.departmentsSummaryBn}
+          {t("pages.academicsPage.levelsSubtitle")}
         </p>
         <div className="w-24 h-1 bg-accent mx-auto mt-4 rounded-full relative">
           <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
         </div>
-
-        {/* Program Modes Banner */}
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
-          <span className="text-xs sm:text-sm font-bold text-text-muted">
-            পরিচালনা ব্যবস্থা:
-          </span>
-          {departments.programModes.map((mode) => (
-            <span
-              key={mode}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold bg-primary text-white shadow-2xs"
-            >
-              <CheckCircle2 className="w-3.5 h-3.5 text-accent-soft" />
-              <span>{mode}</span>
-            </span>
-          ))}
-        </div>
       </div>
 
-      {/* Category Filter Tabs */}
-      <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
-        {departments.categories.map((cat) => {
-          const isActive = activeCategory === cat.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                isActive
-                  ? "bg-primary text-white border-primary shadow-sm"
-                  : "bg-surface-card text-text-body border-border-soft hover:bg-surface-tint hover:text-primary dark:hover:text-accent-soft"
-              }`}
-            >
-              {cat.labelBn}
-            </button>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {MAKTAB_DEPARTMENTS.map((dept, idx) => {
+          const batchCol = MAKTAB_BATCH_COLUMNS.find(
+            (c) => c.label === dept.label,
           );
-        })}
-      </div>
-
-      {/* 6 Authentic Department Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {filteredDepartments.map((dept) => {
-          const IconComponent = ICON_MAP[dept.iconName] || BookOpen;
           return (
             <article
               key={dept.id}
@@ -102,46 +54,40 @@ export default function EducationLevels() {
 
               <div>
                 <div className="flex items-start justify-between gap-3 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
-                    <IconComponent className="w-6 h-6" />
+                  <div className="w-11 h-11 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft group-hover:bg-primary group-hover:text-white transition-colors shrink-0">
+                    <BookOpen className="w-5 h-5" />
                   </div>
                   <span className="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-surface-tint text-primary dark:text-accent-soft border border-border-soft">
-                    বিভাগ {dept.numberBn}
+                    {formatNumber(String(idx + 1).padStart(2, "0"))}
                   </span>
                 </div>
 
-                <h2 className="text-lg sm:text-xl font-extrabold text-primary dark:text-accent-soft leading-snug">
-                  {dept.titleBn}
+                <h2 className="text-base sm:text-lg font-extrabold text-primary dark:text-accent-soft leading-snug mb-3">
+                  {trCourse(dept.label)}
                 </h2>
-                <p className="text-xs sm:text-sm font-bold text-accent mt-1">
-                  {dept.subLabelBn}
-                </p>
-                <p className="text-[11px] font-medium text-text-muted mt-0.5 mb-3">
-                  {dept.titleEn}
-                </p>
 
-                <p className="text-sm text-text-body leading-relaxed text-justify">
-                  {dept.descriptionBn}
-                </p>
+                {batchCol && (
+                  <div className="flex flex-wrap gap-1.5">
+                    {batchCol.slots.map((slot) => (
+                      <span
+                        key={slot}
+                        className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-surface-subtle text-primary dark:text-accent-soft border border-border-soft/80"
+                      >
+                        <Clock className="w-3 h-3 text-accent" />
+                        <span>{trBatch(slot)}</span>
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
 
-              <div className="mt-5 pt-3.5 border-t border-border-soft/50 flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {dept.modes.map((mode) => (
-                    <span
-                      key={mode}
-                      className="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-surface-subtle text-primary dark:text-accent-soft border border-border-soft/80"
-                    >
-                      {mode}
-                    </span>
-                  ))}
-                </div>
+              <div className="mt-5 pt-3.5 border-t border-border-soft/50 flex justify-end">
                 <Link
                   href="/admission/form"
                   className="inline-flex items-center gap-1 text-xs font-bold text-primary dark:text-accent-soft hover:text-accent transition-colors"
                 >
-                  <span>ভর্তি আবেদন</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>{t("common.applyNow")}</span>
+                  <ArrowRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </Link>
               </div>
             </article>

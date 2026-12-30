@@ -2,8 +2,11 @@
 
 import React, { useMemo } from "react";
 import NoticeList from "@/components/public/notices/NoticeList";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function NoticesPage({ initialData = {} }) {
+  const { t, dateLocale } = useLanguage();
+
   const data = useMemo(() => {
     const noticesPayload = initialData?.notices;
     const rawList = Array.isArray(noticesPayload?.notices)
@@ -12,35 +15,35 @@ export default function NoticesPage({ initialData = {} }) {
         ? noticesPayload.data
         : [];
 
-    if (rawList.length === 0) return null;
-
     const formattedList = rawList.map((n) => ({
-      id: n._id,
+      id: n._id || n.id,
       type: n.category || "general",
       title: n.title,
       description: n.description,
       date: n.publishDate
-        ? new Date(n.publishDate).toLocaleDateString("bn-BD")
-        : "তারিখ বিহীন",
-      size: n.attachmentUrl ? "ডকুমেন্ট ফাইল" : "টেক্সট নোটিশ",
+        ? new Date(n.publishDate).toLocaleDateString(dateLocale)
+        : t("pages.notices.noDate"),
+      size: n.attachmentUrl
+        ? t("pages.notices.docFile")
+        : t("pages.notices.textNotice"),
       attachmentUrl: n.attachmentUrl,
       priority: n.priority,
     }));
 
     return {
-      title: "মাদরাসা নোটিশ বোর্ড",
-      subtitle: "গুরুত্বপূর্ণ ঘোষণা, ভর্তি, পরীক্ষা ও ছুটি সংক্রান্ত সর্বশেষ আপডেট",
+      title: t("pages.notices.title"),
+      subtitle: t("pages.notices.subtitle"),
       categories: [
-        { id: "all", label: "সকল নোটিশ" },
-        { id: "exam", label: "পরীক্ষা সংক্রান্ত" },
-        { id: "holiday", label: "ছুটির নোটিশ" },
-        { id: "admission", label: "ভর্তি সংক্রান্ত" },
-        { id: "general", label: "সাধারণ" },
-        { id: "urgent", label: "জরুরি ঘোষণা" },
+        { id: "all", label: t("pages.notices.categories.all") },
+        { id: "exam", label: t("pages.notices.categories.exam") },
+        { id: "holiday", label: t("pages.notices.categories.holiday") },
+        { id: "admission", label: t("pages.notices.categories.admission") },
+        { id: "general", label: t("pages.notices.categories.general") },
+        { id: "urgent", label: t("pages.notices.categories.urgent") },
       ],
       list: formattedList,
     };
-  }, [initialData]);
+  }, [initialData, t, dateLocale]);
 
   return (
     <div className="page-wrapper">

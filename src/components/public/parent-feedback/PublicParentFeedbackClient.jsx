@@ -3,6 +3,7 @@
 import { serverRequest } from "@/lib/serverActionClient";
 import siteConfig from "@/config/siteConfig";
 import { DEFAULT_CLASS_SUBJECTS } from "@/lib/subjectConfig";
+import { useLanguage } from "@/context/LanguageContext";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
@@ -76,7 +77,180 @@ const Q9_IMPROVEMENT_OPTIONS = [
 ];
 
 export default function ParentFeedbackPage({ initialData = {} }) {
+  const { language, dir, t, formatNumber } = useLanguage();
   const initialMeta = initialData?.meta?.success ? initialData.meta : null;
+
+  const ui = {
+    bn: {
+      backHome: "হোমপেজে ফিরে যান",
+      copyLink: "লিংক কপি করুন",
+      copied: "লিংক কপি হয়েছে!",
+      introLabel: "ভূমিকা:",
+      greeting: "সম্মানিত অভিভাবক, আসসালামু আলাইকুম।",
+      introBody:
+        "আপনার সন্তানের শিক্ষা, নৈতিক ও চারিত্রিক উন্নয়ন এবং প্রতিষ্ঠানের সার্বিক কার্যক্রম সম্পর্কে আপনার মূল্যবান মতামত জানতে আমরা আগ্রহী। আপনার মতামত প্রতিষ্ঠানের শিক্ষার মানোন্নয়নে গুরুত্বপূর্ণ ভূমিকা রাখবে।",
+      introThanks: "আপনার মূল্যবান সময় ও সহযোগিতার জন্য আন্তরিক ধন্যবাদ।",
+      thanksTitle: "আপনাকে আন্তরিক ধন্যবাদ।",
+      thanksDesc:
+        "আপনার মূল্যবান মতামত আমাদের আগামী দিনের পথচলাকে আরও সুন্দর, সমৃদ্ধ ও কার্যকর করতে সহায়তা করবে।",
+      anotherBtn: "অন্য সন্তানের জন্য মতামত দিন",
+      quickFill: "দ্রুত তথ্য পূরণ (ঐচ্ছিক)",
+      lookupTitle: "শিক্ষার্থীর আইডি / ভর্তি নং অথবা নাম দিয়ে খুঁজুন",
+      lookupPlaceholder: "শিক্ষার্থীর আইডি, রোল অথবা নাম লিখুন...",
+      searching: "খোঁজা হচ্ছে...",
+      searchBtn: "খুঁজুন",
+      q1: "১. শিক্ষার্থীর নাম",
+      q1Ph: "শিক্ষার্থীর পূর্ণ নাম লিখুন...",
+      q2: "২. শিক্ষার্থীর কোর্স / বিভাগ",
+      q2Ph: "-- কোর্স নির্বাচন করুন --",
+      q9: "৯. আগামী শিক্ষাবর্ষে প্রতিষ্ঠানের কোন বিষয়গুলোর উন্নয়ন বেশি প্রয়োজন বলে মনে করেন?",
+      q9Hint: "(একাধিক নির্বাচন করা যাবে)",
+      q10: "১০. বিষয়ভিত্তিক শিক্ষক সম্পর্কে আপনার মতামত (ঐচ্ছিক)",
+      q10Hint: "যে সকল বিষয়ের শিক্ষকের ব্যাপারে মতামত দিতে চান, শুধুমাত্র সেই ঘরগুলোতে লিখুন।",
+      q11: "১১. প্রতিষ্ঠানের প্রতি আপনার কোনো পরামর্শ, অভিযোগ বা প্রত্যাশা থাকলে লিখুন।",
+      q11Ph: "আপনার পরামর্শ, অভিযোগ বা প্রত্যাশা বিস্তারিত লিখুন...",
+      submitBtn: "মতামত জমা দিন",
+      submitting: "মতামত জমা হচ্ছে...",
+    },
+    en: {
+      backHome: "Back to Home",
+      copyLink: "Copy Link",
+      copied: "Link Copied!",
+      introLabel: "Introduction:",
+      greeting: "Respected Guardian, Assalamu Alaikum.",
+      introBody:
+        "We value your thoughtful feedback regarding your child's learning, moral growth, and overall institutional quality. Your insights play a vital role in continuously improving our maktab.",
+      introThanks: "Thank you sincerely for your valuable time and cooperation.",
+      thanksTitle: "Thank You Sincerely!",
+      thanksDesc:
+        "Your valuable feedback will help make our educational journey even stronger and more effective.",
+      anotherBtn: "Submit Feedback for Another Child",
+      quickFill: "Quick Auto-Fill (Optional)",
+      lookupTitle: "Search by Student ID / Admission No or Name",
+      lookupPlaceholder: "Enter Student ID, roll, or name...",
+      searching: "Searching...",
+      searchBtn: "Search",
+      q1: "1. Student's Name",
+      q1Ph: "Enter student's full name...",
+      q2: "2. Student's Course / Department",
+      q2Ph: "-- Select Course --",
+      q9: "9. Which areas do you feel need the most improvement in the upcoming academic year?",
+      q9Hint: "(Multiple selections allowed)",
+      q10: "10. Feedback on Subject Teachers (Optional)",
+      q10Hint: "Write comments only for the subjects you wish to provide feedback on.",
+      q11: "11. Please share any additional suggestions, concerns, or expectations.",
+      q11Ph: "Write your suggestions, feedback, or expectations in detail...",
+      submitBtn: "Submit Feedback",
+      submitting: "Submitting...",
+    },
+    ar: {
+      backHome: "العودة إلى الرئيسية",
+      copyLink: "نسخ الرابط",
+      copied: "تم نسخ الرابط!",
+      introLabel: "مقدمة:",
+      greeting: "ولي الأمر الكريم، السلام عليكم ورحمة الله وبركاته.",
+      introBody:
+        "يسعدنا معرفة رأيكم القيّم حول تقدم أبنائكم التعليمي والأخلاقي ومستوى أنشطة المكتب، فملاحظاتكم تسهم بشكل كبير في الارتقاء بجودة التعليم.",
+      introThanks: "شكراً جزيلاً لوقتكم الثمين وتعاونكم.",
+      thanksTitle: "شكراً جزيلاً لكم!",
+      thanksDesc:
+        "ستساعدنا ملاحظاتكم القيّمة في جعل مسيرتنا التعليمية أكثر تميزاً وفعالية.",
+      anotherBtn: "تقديم ملاحظة لطفل آخر",
+      quickFill: "تعبئة سريعة (اختياري)",
+      lookupTitle: "ابحث برقم الطالب / القبول أو الاسم",
+      lookupPlaceholder: "أدخل رقم الطالب أو الاسم...",
+      searching: "جارٍ البحث...",
+      searchBtn: "بحث",
+      q1: "١. اسم الطالب",
+      q1Ph: "أدخل الاسم الكامل للطالب...",
+      q2: "٢. الدورة / القسم",
+      q2Ph: "-- اختر الدورة --",
+      q9: "٩. ما الجوانب التي ترى أنها بحاجة لمزيد من التطوير في العام الدراسي القادم؟",
+      q9Hint: "(يمكن اختيار أكثر من خيار)",
+      q10: "١٠. ملاحظات حول معلمي المواد (اختياري)",
+      q10Hint: "اكتب ملاحظاتك فقط للمواد التي تود التعليق عليها.",
+      q11: "١١. يرجى كتابة أي مقترحات أو ملاحظات أو تطلعات إضافية.",
+      q11Ph: "اكتب مقترحاتك أو ملاحظاتك بالتفصيل...",
+      submitBtn: "إرسال الملاحظة",
+      submitting: "جارٍ الإرسال...",
+    },
+  }[language] || {
+    backHome: "হোমপেজে ফিরে যান",
+    copyLink: "লিংক কপি করুন",
+    copied: "লিংক কপি হয়েছে!",
+    introLabel: "ভূমিকা:",
+    greeting: "সম্মানিত অভিভাবক, আসসালামু আলাইকুম।",
+    introBody: "",
+    introThanks: "",
+    thanksTitle: "আপনাকে আন্তরিক ধন্যবাদ।",
+    thanksDesc: "",
+    anotherBtn: "অন্য সন্তানের জন্য মতামত দিন",
+    quickFill: "দ্রুত তথ্য পূরণ (ঐচ্ছিক)",
+    lookupTitle: "শিক্ষার্থীর আইডি অথবা নাম দিয়ে খুঁজুন",
+    lookupPlaceholder: "শিক্ষার্থীর আইডি বা নাম লিখুন...",
+    searching: "খোঁজা হচ্ছে...",
+    searchBtn: "খুঁজুন",
+    q1: "১. শিক্ষার্থীর নাম",
+    q1Ph: "শিক্ষার্থীর পূর্ণ নাম লিখুন...",
+    q2: "২. শিক্ষার্থীর কোর্স",
+    q2Ph: "-- কোর্স নির্বাচন করুন --",
+    q9: "৯. উন্নয়ন প্রয়োজন এমন বিষয়সমূহ",
+    q9Hint: "(একাধিক নির্বাচন করা যাবে)",
+    q10: "১০. বিষয়ভিত্তিক শিক্ষক সম্পর্কে মতামত (ঐচ্ছিক)",
+    q10Hint: "",
+    q11: "১১. পরামর্শ বা অভিযোগ",
+    q11Ph: "বিস্তারিত লিখুন...",
+    submitBtn: "মতামত জমা দিন",
+    submitting: "মতামত জমা হচ্ছে...",
+  };
+
+  const localizedMcq = useMemo(() => {
+    if (language === "bn") return MCQ_QUESTIONS;
+    if (language === "ar") {
+      return [
+        { id: "q3_overallProgress", number: formatNumber(3), label: "كيف تقيّم التقدم التعليمي العام لطفلك؟", options: ["ممتاز", "جيد", "متوسط", "دون المتوقع"] },
+        { id: "q4_islamicEducation", number: formatNumber(4), label: "ما رأيك في جودة التعليم الديني والقرآني بالمؤسسة؟", options: ["ممتاز", "جيد", "متوسط", "يحتاج تطوير"] },
+        { id: "q5_teachingCare", number: formatNumber(5), label: "كيف كان أسلوب التدريس واهتمام المعلمين بالطلاب؟", options: ["ممتاز", "جيد", "متوسط", "يحتاج تطوير"] },
+        { id: "q6_disciplineManagement", number: formatNumber(6), label: "ما مدى رضاك عن الانضباط والبيئة والإدارة بالمؤسسة؟", options: ["راضٍ جداً", "راضٍ", "راضٍ نوعاً ما", "غير راضٍ"] },
+        { id: "q7_moralBehavioralChange", number: formatNumber(7), label: "هل لاحظت تغيراً إيجابياً في أخلاق وسلوك طفلك؟", options: ["تغير كبير", "تغير جزئي", "لم ألاحظ تغيراً", "لا أعلم"] },
+        { id: "q8_overallSatisfaction", number: formatNumber(8), label: `ما مدى رضاك العام عن أنشطة ${t("common.brandName")}؟`, options: ["راضٍ جداً", "راضٍ", "راضٍ نوعاً ما", "غير راضٍ"] },
+      ];
+    }
+    return [
+      { id: "q3_overallProgress", number: "3", label: "How has your child's overall educational progress been?", options: ["Excellent", "Good", "Average", "Needs Improvement"] },
+      { id: "q4_islamicEducation", number: "4", label: "What is your opinion on the quality of Islamic education?", options: ["Excellent", "Good", "Average", "Needs Improvement"] },
+      { id: "q5_teachingCare", number: "5", label: "How was the teaching quality and care shown by teachers?", options: ["Excellent", "Good", "Average", "Needs Improvement"] },
+      { id: "q6_disciplineManagement", number: "6", label: "How satisfied are you with discipline, environment, and management?", options: ["Very Satisfied", "Satisfied", "Somewhat Satisfied", "Dissatisfied"] },
+      { id: "q7_moralBehavioralChange", number: "7", label: "Have you noticed positive moral and behavioral improvement in your child?", options: ["Significant Improvement", "Some Improvement", "Little Change", "Not Sure"] },
+      { id: "q8_overallSatisfaction", number: "8", label: `Overall, how satisfied are you with ${t("common.brandName")}?`, options: ["Very Satisfied", "Satisfied", "Somewhat Satisfied", "Dissatisfied"] },
+    ];
+  }, [language, formatNumber, t]);
+
+  const localizedImprovementOptions = useMemo(() => {
+    if (language === "bn") return Q9_IMPROVEMENT_OPTIONS;
+    if (language === "ar") {
+      return [
+        "جودة التعليم العام",
+        "تعليم القرآن والحفظ",
+        "تعليم اللغة العربية",
+        "أسلوب تدريس المعلمين",
+        "الانضباط والمتابعة",
+        "الأنشطة اللامنهجية",
+        "التواصل مع أولياء الأمور",
+        "المرافق والبيئة الدراسية",
+      ];
+    }
+    return [
+      "General Education Quality",
+      "Quran & Hifz Education",
+      "Arabic Language Learning",
+      "Teaching Methodology",
+      "Discipline & Supervision",
+      "Co-Curricular Activities",
+      "Communication with Guardians",
+      "Campus & Facilities",
+    ];
+  }, [language]);
 
   // Dynamic DB Syllabus State (Classes & Class-wise Subjects hydrated from SSR)
   const [dbClasses, setDbClasses] = useState(() => {
@@ -409,16 +583,15 @@ export default function ParentFeedbackPage({ initialData = {} }) {
   };
 
   return (
-    <div className="page-wrapper font-bornomala">
+    <div dir={dir} className="page-wrapper">
       <div className="site-container space-y-6">
-        {/* Top Utility Bar: Back to Home & Shareable Copy Link Button */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:text-accent hover:underline"
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>হোমপেজে ফিরে যান</span>
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+            <span>{ui.backHome}</span>
           </Link>
 
           <button
@@ -429,57 +602,52 @@ export default function ParentFeedbackPage({ initialData = {} }) {
             {copiedLink ? (
               <>
                 <Check className="w-4 h-4 text-accent" />
-                <span>লিংক কপি হয়েছে!</span>
+                <span>{ui.copied}</span>
               </>
             ) : (
               <>
                 <Copy className="w-4 h-4 text-primary" />
-                <span>লিংক কপি করুন</span>
+                <span>{ui.copyLink}</span>
               </>
             )}
           </button>
         </div>
 
-        {/* Official Institutional Header Card */}
         <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary via-primary-hover to-primary text-white p-6 sm:p-10 shadow-xl border border-border-soft/40">
           <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-accent/20 rounded-full blur-3xl" />
           <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 bg-border-soft/20 rounded-full blur-3xl" />
 
           <div className="relative z-10 text-center space-y-3">
-            <p className="text-lg sm:text-2xl font-bold text-border-soft tracking-wide">
+            <p
+              dir="rtl"
+              lang="ar"
+              className="text-lg sm:text-2xl font-bold text-border-soft tracking-wide"
+            >
               بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
             </p>
 
-            <h2 className="text-sm sm:text-base md:text-lg font-extrabold tracking-widest uppercase text-white font-ubuntu">
-              {siteConfig.name.upperEn}
+            <h2 className="text-sm sm:text-base md:text-lg font-extrabold tracking-wide text-white">
+              {t("common.brandFull")}
             </h2>
 
             <div className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-accent/30 border border-border-soft/40 text-white text-xs sm:text-sm font-bold">
               <Sparkles className="w-4 h-4 text-border-soft" />
-              <span>Parents Feedback</span>
+              <span>{t("pages.parentFeedback.badge")}</span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white pt-1">
-              অভিভাবক মতামত
+              {t("pages.parentFeedback.title")}
             </h1>
 
-            <div className="max-w-3xl mx-auto mt-4 pt-4 border-t border-white/20 text-xs sm:text-sm md:text-base text-surface-tint leading-relaxed text-left bg-black/15 rounded-2xl p-4 sm:p-5 border border-border-soft/20">
-              <p className="font-bold text-border-soft mb-1.5">ভূমিকা:</p>
-              <p>সম্মানিত অভিভাবক, আসসালামু আলাইকুম।</p>
-              <p className="mt-1">
-                {siteConfig.academicSession.currentBn} শিক্ষাবর্ষে আপনার সন্তানের শিক্ষা, নৈতিক ও চারিত্রিক উন্নয়ন এবং
-                প্রতিষ্ঠানের সার্বিক কার্যক্রম সম্পর্কে আপনার মূল্যবান মতামত জানতে আমরা
-                আগ্রহী। আপনার মতামত আগামী শিক্ষাবর্ষে প্রতিষ্ঠানের শিক্ষার মানোন্নয়নে
-                গুরুত্বপূর্ণ ভূমিকা রাখবে।
-              </p>
-              <p className="mt-1 font-semibold text-white">
-                আপনার মূল্যবান সময় ও সহযোগিতার জন্য আন্তরিক ধন্যবাদ।
-              </p>
+            <div className="max-w-3xl mx-auto mt-4 pt-4 border-t border-white/20 text-xs sm:text-sm md:text-base text-surface-tint leading-relaxed text-start bg-black/15 rounded-2xl p-4 sm:p-5 border border-border-soft/20">
+              <p className="font-bold text-border-soft mb-1.5">{ui.introLabel}</p>
+              <p>{ui.greeting}</p>
+              <p className="mt-1">{ui.introBody}</p>
+              <p className="mt-1 font-semibold text-white">{ui.introThanks}</p>
             </div>
           </div>
         </div>
 
-        {/* Post-Submission Thank You Screen */}
         {isSubmitted ? (
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-border-soft shadow-lg text-center space-y-5">
             <div className="w-16 h-16 rounded-full bg-surface-tint text-primary border border-border-soft flex items-center justify-center mx-auto shadow-md">
@@ -487,12 +655,11 @@ export default function ParentFeedbackPage({ initialData = {} }) {
             </div>
 
             <h2 className="text-2xl sm:text-3xl font-black text-primary">
-              আপনাকে আন্তরিক ধন্যবাদ।
+              {ui.thanksTitle}
             </h2>
 
             <p className="text-sm sm:text-base text-text-body max-w-xl mx-auto leading-relaxed">
-              আপনার মূল্যবান মতামত আমাদের আগামী দিনের পথচলাকে আরও সুন্দর, সমৃদ্ধ ও
-              কার্যকর করতে সহায়তা করবে।
+              {ui.thanksDesc}
             </p>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
@@ -501,39 +668,34 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                 onClick={handleResetForm}
                 className="btn-primary px-6 py-2.5 text-xs sm:text-sm shadow-md"
               >
-                অন্য সন্তানের জন্য মতামত দিন
+                {ui.anotherBtn}
               </button>
               <Link
                 href="/"
                 className="px-6 py-2.5 rounded-xl border border-border-soft text-primary font-bold text-xs sm:text-sm hover:bg-surface-tint transition-all"
               >
-                হোমপেজে ফিরে যান
+                {ui.backHome}
               </Link>
             </div>
           </div>
         ) : (
           <>
-            {/* Controlled Student Lookup Card (Auto-fills Name, Class & Class Subjects from DB) */}
             <div className="bg-white rounded-3xl p-5 sm:p-7 border border-border-soft shadow-sm space-y-4">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <span className="inline-flex items-center gap-1.5 text-xs font-bold text-primary bg-surface-tint px-3 py-1 rounded-full border border-border-soft">
                     <UserCheck className="w-3.5 h-3.5 text-accent" />
-                    দ্রুত তথ্য পূরণ (ঐচ্ছিক)
+                    {ui.quickFill}
                   </span>
                   <h3 className="text-base sm:text-lg font-extrabold text-primary mt-2">
-                    শিক্ষার্থীর আইডি / রোল অথবা নাম দিয়ে খুঁজুন
+                    {ui.lookupTitle}
                   </h3>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    আইডি বা নাম দিয়ে খুঁজলে শিক্ষার্থীর নাম, শ্রেণি এবং ওই শ্রেণির
-                    বিষয়সমূহ স্বয়ংক্রিয়ভাবে পূরণ হয়ে যাবে।
-                  </p>
                 </div>
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <div className="relative flex-1">
-                  <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-slate-400 absolute start-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={lookupQuery}
@@ -544,8 +706,8 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                         handleStudentLookup(e);
                       }
                     }}
-                    placeholder="শিক্ষার্থীর আইডি (যেমন: 04189), রোল অথবা নাম লিখুন..."
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-border-soft bg-white text-xs sm:text-sm text-text-body focus:outline-hidden focus:ring-2 focus:ring-accent"
+                    placeholder={ui.lookupPlaceholder}
+                    className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-border-soft bg-white text-xs sm:text-sm text-text-body focus:outline-hidden focus:ring-2 focus:ring-accent"
                   />
                 </div>
                 <button
@@ -557,12 +719,12 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                   {searchingStudent ? (
                     <>
                       <RefreshCw className="w-4 h-4 animate-spin" />
-                      <span>খোঁজা হচ্ছে...</span>
+                      <span>{ui.searching}</span>
                     </>
                   ) : (
                     <>
                       <Search className="w-4 h-4" />
-                      <span>খুঁজুন (Search)</span>
+                      <span>{ui.searchBtn}</span>
                     </>
                   )}
                 </button>
@@ -628,10 +790,9 @@ export default function ParentFeedbackPage({ initialData = {} }) {
               {/* Questions 1 & 2: Student Name & Student Class */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-border-soft shadow-sm space-y-5">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  {/* Question 1 */}
                   <div>
                     <label className="block text-sm sm:text-base font-extrabold text-primary mb-2">
-                      ১. শিক্ষার্থীর নাম <span className="text-rose-500">*</span>
+                      {ui.q1} <span className="text-rose-500">*</span>
                     </label>
                     <input
                       type="text"
@@ -640,15 +801,14 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                       onChange={(e) =>
                         setFormData({ ...formData, studentName: e.target.value })
                       }
-                      placeholder="শিক্ষার্থীর পূর্ণ নাম লিখুন..."
+                      placeholder={ui.q1Ph}
                       className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-white text-xs sm:text-sm text-text-body focus:outline-hidden focus:ring-2 focus:ring-accent"
                     />
                   </div>
 
-                  {/* Question 2 */}
                   <div>
                     <label className="block text-sm sm:text-base font-extrabold text-primary mb-2">
-                      ২. শিক্ষার্থীর শ্রেণি <span className="text-rose-500">*</span>
+                      {ui.q2} <span className="text-rose-500">*</span>
                     </label>
                     <select
                       required
@@ -658,9 +818,7 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                       className="w-full px-4 py-2.5 rounded-xl border border-border-soft bg-white text-xs sm:text-sm font-semibold text-text-body focus:outline-hidden focus:ring-2 focus:ring-accent"
                     >
                       <option value="">
-                        {loadingMeta
-                          ? "শ্রেণি লোড হচ্ছে..."
-                          : "-- শ্রেণি নির্বাচন করুন --"}
+                        {loadingMeta ? t("common.loading") : ui.q2Ph}
                       </option>
                       {dbClasses.map((cls) => (
                         <option key={cls} value={cls}>
@@ -672,8 +830,9 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                 </div>
               </div>
 
-              {/* Questions 3 to 8: Multiple Choice Questions */}
-              {MCQ_QUESTIONS.map((q) => (
+              {localizedMcq.map((q, qIdx) => {
+                const canonicalOptions = MCQ_QUESTIONS[qIdx]?.options || q.options;
+                return (
                 <div
                   key={q.id}
                   className="bg-white rounded-3xl p-6 sm:p-7 border border-border-soft shadow-sm space-y-4"
@@ -683,17 +842,18 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                   </label>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                    {q.options.map((opt) => {
-                      const isSelected = formData[q.id] === opt;
+                    {q.options.map((optLabel, oIdx) => {
+                      const optValue = canonicalOptions[oIdx] || optLabel;
+                      const isSelected = formData[q.id] === optValue;
                       return (
                         <button
-                          key={opt}
+                          key={optValue}
                           type="button"
                           onClick={() =>
-                            setFormData((prev) => ({ ...prev, [q.id]: opt }))
+                            setFormData((prev) => ({ ...prev, [q.id]: optValue }))
                           }
                           aria-pressed={isSelected}
-                          className={`cursor-pointer w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border text-xs sm:text-sm font-bold transition-all select-none ${isSelected
+                          className={`cursor-pointer w-full text-start flex items-center gap-3 p-3.5 rounded-2xl border text-xs sm:text-sm font-bold transition-all select-none ${isSelected
                               ? "bg-accent text-white border-accent shadow-md"
                               : "bg-white text-text-body border-border-soft hover:bg-surface-tint"
                             }`}
@@ -708,48 +868,39 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                               <span className="w-2 h-2 rounded-full bg-accent" />
                             )}
                           </span>
-                          <span>{opt}</span>
+                          <span>{optLabel}</span>
                         </button>
                       );
                     })}
                   </div>
                 </div>
-              ))}
+                );
+              })}
 
-              {/* Question 9: Checkboxes (Multiple Selection) */}
               <div className="bg-white rounded-3xl p-6 sm:p-7 border border-border-soft shadow-sm space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
                     <label className="block text-sm sm:text-base font-extrabold text-primary">
-                      ৯. আগামী শিক্ষাবর্ষে প্রতিষ্ঠানের কোন বিষয়গুলোর উন্নয়ন বেশি
-                      প্রয়োজন বলে মনে করেন?
+                      {ui.q9}
                     </label>
                     <p className="text-xs text-accent font-semibold mt-1">
-                      (একাধিক নির্বাচন করা যাবে)
+                      {ui.q9Hint}
                     </p>
                   </div>
-
-                  {formData.q9_improvementAreas.length > 0 && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-tint text-primary text-xs font-extrabold border border-border-soft">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
-                      <span>
-                        {formData.q9_improvementAreas.length} টি নির্বাচিত
-                      </span>
-                    </span>
-                  )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {Q9_IMPROVEMENT_OPTIONS.map((option) => {
+                  {localizedImprovementOptions.map((optionLabel, optIdx) => {
+                    const optionValue = Q9_IMPROVEMENT_OPTIONS[optIdx] || optionLabel;
                     const isChecked =
-                      formData.q9_improvementAreas.includes(option);
+                      formData.q9_improvementAreas.includes(optionValue);
                     return (
                       <button
-                        key={option}
+                        key={optionValue}
                         type="button"
-                        onClick={() => handleCheckboxToggle(option)}
+                        onClick={() => handleCheckboxToggle(optionValue)}
                         aria-pressed={isChecked}
-                        className={`cursor-pointer w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border text-xs sm:text-sm font-bold transition-all select-none ${isChecked
+                        className={`cursor-pointer w-full text-start flex items-center gap-3 p-3.5 rounded-2xl border text-xs sm:text-sm font-bold transition-all select-none ${isChecked
                             ? "bg-surface-tint text-primary border-accent ring-2 ring-accent/20 shadow-xs"
                             : "bg-white text-text-body border-border-soft hover:bg-surface-tint"
                           }`}
@@ -762,36 +913,24 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                         >
                           {isChecked && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                         </span>
-                        <span className="flex-1">{option}</span>
+                        <span className="flex-1">{optionLabel}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Question 10: Auto-Display Comment Fields for All Class Subjects / Subject Teachers (Optional) */}
               <div className="bg-white rounded-3xl p-6 sm:p-7 border border-border-soft shadow-sm space-y-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-5 h-5 text-accent shrink-0" />
                       <label className="block text-sm sm:text-base font-extrabold text-primary">
-                        ১০. বিষয়ভিত্তিক শিক্ষক সম্পর্কে আপনার মতামত (ঐচ্ছিক)
+                        {ui.q10}
                       </label>
                     </div>
-                    <p className="text-xs text-slate-500 pl-7">
-                      আপনার সন্তানের শ্রেণির সকল বিষয়ের তালিকা নিচে দেওয়া হলো। যে সকল
-                      বিষয়ের শিক্ষকের ব্যাপারে মতামত দিতে চান, শুধুমাত্র সেই ঘরগুলোতে
-                      লিখুন (বাকিগুলো খালি রাখা যাবে)।
-                    </p>
+                    <p className="text-xs text-slate-500 ps-7">{ui.q10Hint}</p>
                   </div>
-
-                  {formData.className && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-tint border border-border-soft text-xs font-extrabold text-primary">
-                      শ্রেণি: {formData.className} (
-                      {availableSubjectsForClass.length} টি বিষয়)
-                    </span>
-                  )}
                 </div>
 
                 {!formData.className ? (
@@ -867,13 +1006,11 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                 )}
               </div>
 
-              {/* Question 11: Overall Suggestions, Complaints or Expectations */}
               <div className="bg-white rounded-3xl p-6 sm:p-7 border border-border-soft shadow-sm space-y-3">
                 <div className="flex items-center gap-2">
                   <MessageSquare className="w-5 h-5 text-accent shrink-0" />
                   <label className="block text-sm sm:text-base font-extrabold text-primary">
-                    ১১. প্রতিষ্ঠানের প্রতি আপনার কোনো পরামর্শ, অভিযোগ বা প্রত্যাশা
-                    থাকলে লিখুন।
+                    {ui.q11}
                   </label>
                 </div>
 
@@ -886,20 +1023,18 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                       q11_suggestionsOrComplaints: e.target.value,
                     }))
                   }
-                  placeholder="আপনার পরামর্শ, অভিযোগ বা প্রত্যাশা বিস্তারিত লিখুন..."
+                  placeholder={ui.q11Ph}
                   className="w-full px-4 py-3 rounded-2xl border border-border-soft bg-white text-xs sm:text-sm text-text-body focus:outline-hidden focus:ring-2 focus:ring-accent"
                 />
               </div>
 
-              {/* Footer Message & Submit Button */}
               <div className="bg-white rounded-3xl p-6 sm:p-8 border border-border-soft shadow-sm space-y-5 text-center">
                 <div className="p-4 rounded-2xl bg-surface-tint border border-border-soft">
                   <p className="text-sm sm:text-base font-extrabold text-primary">
-                    আপনাকে আন্তরিক ধন্যবাদ।
+                    {ui.thanksTitle}
                   </p>
                   <p className="text-xs sm:text-sm text-text-body mt-1">
-                    আপনার মূল্যবান মতামত আমাদের আগামী দিনের পথচলাকে আরও সুন্দর,
-                    সমৃদ্ধ ও কার্যকর করতে সহায়তা করবে।
+                    {ui.thanksDesc}
                   </p>
                 </div>
 
@@ -908,12 +1043,8 @@ export default function ParentFeedbackPage({ initialData = {} }) {
                   disabled={isSubmitting}
                   className="btn-primary w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-10 py-3.5 rounded-2xl text-sm sm:text-base shadow-lg hover:shadow-xl transition-all disabled:opacity-60 active:scale-95 cursor-pointer"
                 >
-                  <Send className="w-4 h-4 text-white" />
-                  <span>
-                    {isSubmitting
-                      ? "মতামত জমা হচ্ছে, অপেক্ষা করুন..."
-                      : "মতামত জমা দিন (Submit Feedback)"}
-                  </span>
+                  <Send className="w-4 h-4 text-white rtl:rotate-180" />
+                  <span>{isSubmitting ? ui.submitting : ui.submitBtn}</span>
                 </button>
               </div>
             </form>

@@ -18,13 +18,11 @@ import {
   Link2,
 } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function PersonDetailsModal({ person, isOpen, onClose, type = "teacher" }) {
-  const [imgError, setImgError] = useState(false);
-
-  useEffect(() => {
-    setImgError(false);
-  }, [person]);
+  const { t, dir } = useLanguage();
+  const [failedPhotoUrl, setFailedPhotoUrl] = useState("");
 
   useEffect(() => {
     if (!isOpen) return;
@@ -48,8 +46,11 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
   if (!isOpen || !person) return null;
 
   const isTeacher = type === "teacher";
-  const name = person.fullName || person.name || "তথ্য নেই";
-  const designation = person.designation || person.role || (isTeacher ? "শিক্ষক" : "স্টাফ");
+  const name = person.fullName || person.name || t("common.noResults");
+  const designation =
+    person.designation ||
+    person.role ||
+    (isTeacher ? t("pages.teachers.teacherRole") : t("pages.staffs.staffRole"));
   const idNo = person.teacherId || person.staffId || "";
   const photo = person.profileImage || person.image || "";
   const phone = person.phone || person.contact || person.mobile || "";
@@ -67,6 +68,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
 
   return (
     <div
+      dir={dir}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
       onClick={onClose}
       role="dialog"
@@ -84,7 +86,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
             type="button"
             onClick={onClose}
             className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white flex items-center justify-center transition-all cursor-pointer backdrop-blur-xs"
-            aria-label="বন্ধ করুন"
+            aria-label={t("pages.teachers.modal.close")}
           >
             <X className="w-5 h-5" />
           </button>
@@ -94,17 +96,19 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
         <div className="px-6 sm:px-8 pb-4 relative -mt-14 sm:-mt-16 flex flex-col sm:flex-row items-center sm:items-end gap-4 border-b border-gray-100 dark:border-slate-800">
           {/* অবতার */}
           <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl p-1 bg-white dark:bg-slate-900 border-4 border-white dark:border-slate-900 shadow-xl overflow-hidden flex-shrink-0 relative">
-            {photo && !imgError ? (
+            {photo && failedPhotoUrl !== photo ? (
               <img
                 src={photo}
                 alt={name}
-                onError={() => setImgError(true)}
+                onError={() => setFailedPhotoUrl(photo)}
                 className="w-full h-full object-cover rounded-xl"
               />
             ) : (
               <div className="w-full h-full rounded-xl bg-brand-gradient flex flex-col items-center justify-center text-white select-none">
-                <span className="text-2xl font-bold font-shalda">
-                  {isTeacher ? "উস্তাদ" : "স্টাফ"}
+                <span className="text-2xl font-bold">
+                  {isTeacher
+                    ? t("pages.teachers.teacherRole")
+                    : t("pages.staffs.staffRole")}
                 </span>
                 <span className="text-xs text-amber-300 font-mono">
                   {siteConfig.name.initials}
@@ -117,7 +121,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
           <div className="flex-1 text-center sm:text-left min-w-0">
             <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
               <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                {isTeacher ? "শিক্ষক পরিচিতি" : "কর্মকর্তা / কর্মচারী"}
+                {isTeacher
+                  ? t("pages.teachers.teacherRole")
+                  : t("pages.staffs.staffRole")}
               </span>
               {idNo && (
                 <span className="text-xs font-mono font-medium px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
@@ -143,7 +149,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3 flex items-center gap-2">
               <User className="w-3.5 h-3.5 text-emerald-600" />
-              ব্যক্তিগত ও প্রাতিষ্ঠানিক তথ্য
+              {t("common.viewProfile")}
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {phone && (
@@ -152,7 +158,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <Phone className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">মোবাইল নম্বর</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.teachers.modal.phone")}
+                    </p>
                     <a
                       href={`tel:${phone}`}
                       className="text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300 font-mono hover:underline truncate block"
@@ -169,7 +177,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <Mail className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">ইমেইল</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.teachers.modal.email")}
+                    </p>
                     <a
                       href={`mailto:${email}`}
                       className="text-xs sm:text-sm font-semibold text-amber-800 dark:text-amber-300 hover:underline truncate block"
@@ -187,7 +197,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <Droplets className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">রক্তের গ্রুপ</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.teachers.modal.bloodGroup")}
+                    </p>
                     <p className="text-xs sm:text-sm font-bold text-red-600 dark:text-red-400">
                       {bloodGroup}
                     </p>
@@ -201,7 +213,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <BookOpen className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">বিভাগ / বিষয়</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.teachers.modal.department")}
+                    </p>
                     <p className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 truncate">
                       {department}
                     </p>
@@ -215,7 +229,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <Calendar className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">যোগদানের তারিখ</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.teachers.modal.joiningDate")}
+                    </p>
                     <p className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 font-mono">
                       {joiningDate}
                     </p>
@@ -229,7 +245,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <Calendar className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">জন্ম তারিখ</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.admissionForm.p1.dob")}
+                    </p>
                     <p className="text-xs sm:text-sm font-semibold text-gray-800 dark:text-gray-200 font-mono">
                       {dob}
                     </p>
@@ -243,7 +261,9 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-400">বর্তমান ঠিকানা</p>
+                    <p className="text-[11px] text-gray-500 dark:text-gray-400">
+                      {t("pages.teachers.modal.address")}
+                    </p>
                     <p className="text-xs sm:text-sm font-medium text-gray-800 dark:text-gray-200 mt-0.5">
                       {address}
                     </p>
@@ -258,7 +278,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2.5 flex items-center gap-2">
                 <GraduationCap className="w-3.5 h-3.5 text-amber-600" />
-                শিক্ষাগত যোগ্যতা
+                {t("pages.teachers.modal.education")}
               </h4>
               {academicList.length > 0 ? (
                 <div className="space-y-2">
@@ -291,7 +311,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2.5 flex items-center gap-2">
                 <Briefcase className="w-3.5 h-3.5 text-teal-600" />
-                কর্মঅভিজ্ঞতা
+                {t("pages.teachers.modal.experience")}
               </h4>
               <div className="space-y-2">
                 {experienceList.map((item, idx) => (
@@ -318,7 +338,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-2">
                 <User className="w-3.5 h-3.5 text-emerald-600" />
-                সংক্ষিপ্ত পরিচিতি
+                {t("pages.teachers.modal.bio")}
               </h4>
               <div className="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800 text-xs sm:text-sm text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line">
                 {bio}
@@ -331,7 +351,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-2 flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-blue-600" />
-                ওয়েব ও সামাজিক মাধ্যম
+                {t("pages.contactPage.socialTitle")}
               </h4>
               <div className="flex flex-wrap gap-2">
                 {socialLinks.website && (
@@ -342,7 +362,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-gray-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 text-gray-700 dark:text-gray-200 transition-colors"
                   >
                     <Globe className="w-3.5 h-3.5 text-emerald-600" />
-                    ওয়েবসাইট
+                    {t("common.website")}
                   </a>
                 )}
                 {socialLinks.linkedin && (
@@ -353,7 +373,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
                     className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-50 dark:bg-blue-950/40 hover:bg-blue-100 text-blue-700 dark:text-blue-300 transition-colors"
                   >
                     <Link2 className="w-3.5 h-3.5 text-blue-600" />
-                    লিঙ্কডইন
+                    LinkedIn
                   </a>
                 )}
               </div>
@@ -368,7 +388,7 @@ export default function PersonDetailsModal({ person, isOpen, onClose, type = "te
             onClick={onClose}
             className="px-5 py-2 rounded-xl text-sm font-semibold bg-emerald-800 hover:bg-emerald-700 text-white transition-colors cursor-pointer shadow-sm"
           >
-            বন্ধ করুন
+            {t("pages.teachers.modal.close")}
           </button>
         </div>
       </div>

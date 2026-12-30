@@ -4,11 +4,13 @@ import { serverRequest } from "@/lib/serverActionClient";
 import siteConfig from "@/config/siteConfig";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ClassWiseRoutinePage({
   initialData = {},
   initialSearchParams = {},
 }) {
+  const { t, dir } = useLanguage();
   const initialExamsList = Array.isArray(initialData?.exams?.data)
     ? initialData.exams.data
     : [];
@@ -24,7 +26,7 @@ export default function ClassWiseRoutinePage({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(
     initialExamsList.length === 0 && initialData?.exams
-      ? "কোনো পরীক্ষার তথ্য পাওয়া যায়নি।"
+      ? "NO_DATA"
       : null,
   );
   const [selectedClass, setSelectedClass] = useState("all");
@@ -123,19 +125,15 @@ export default function ClassWiseRoutinePage({
     }) || [];
 
   return (
-    <div className="page-wrapper py-8 px-4 sm:px-6 lg:px-8 text-text-body">
-      {/* ========================================== */}
-      {/* স্ক্রিন কন্ট্রোল সেকশন (প্রিন্ট করার সময় দেখা যাবে না) */}
-      {/* ========================================== */}
+    <div dir={dir} className="page-wrapper py-8 px-4 sm:px-6 lg:px-8 text-text-body">
       <div className="no-print site-container mb-8 bg-white p-6 rounded-2xl border border-border-soft shadow-md">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
           <div>
             <h1 className="heading-primary">
-              শ্রেণি-ভিত্তিক পরীক্ষার রুটিন 🖨️
+              {t("pages.academicsPage.examRoutinePageTitle")} 🖨️
             </h1>
             <p className="text-xs sm:text-sm text-text-body mt-1">
-              পরীক্ষার নাম ও শ্রেণি অনুযায়ী ফিল্টার করে রুটিন প্রিন্ট বা ডাউনলোড
-              করুন
+              {t("pages.academicsPage.examRoutinePageSubtitle")}
             </p>
           </div>
           <div className="flex gap-2">
@@ -143,23 +141,23 @@ export default function ClassWiseRoutinePage({
               href="/academics"
               className="px-4 py-2 border border-border-soft text-primary rounded-xl text-xs font-bold hover:bg-surface-tint transition-all"
             >
-              ← ব্যাক টু একাডেমি
+              ← {t("common.back")}
             </Link>
             <button
+              type="button"
               onClick={handlePrint}
               disabled={!routine || filteredRoutineData.length === 0}
               className="btn-primary px-5 py-2 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              🖨️ রুটিন প্রিন্ট করুন
+              🖨️ {t("pages.academicsPage.printRoutine")}
             </button>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* পরীক্ষা সিলেকশন ড্রপডাউন */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold text-primary">
-              পরীক্ষা নির্বাচন করুন:
+              {t("pages.academicsPage.selectExam")}:
             </label>
             <select
               value={selectedExam}
@@ -177,10 +175,9 @@ export default function ClassWiseRoutinePage({
             </select>
           </div>
 
-          {/* শ্রেণি সিলেকশন ড্রপডাউন */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs font-bold text-primary">
-              শ্রেণি ফিল্টার করুন:
+              {t("pages.academicsPage.selectDivision")}:
             </label>
             <select
               value={selectedClass}
@@ -188,7 +185,7 @@ export default function ClassWiseRoutinePage({
               disabled={!routine}
               className="p-2.5 border border-border-soft rounded-xl text-sm bg-white focus:outline-hidden focus:ring-2 focus:ring-accent font-bold text-text-body disabled:opacity-50"
             >
-              <option value="all">সকল শ্রেণির রুটিন (All Classes)</option>
+              <option value="all">{t("pages.academicsPage.allDivisions")}</option>
               {availableClasses.map((cls, idx) => (
                 <option key={idx} value={cls}>
                   {cls}
@@ -199,25 +196,21 @@ export default function ClassWiseRoutinePage({
         </div>
       </div>
 
-      {/* লোডিং ও এরর হ্যান্ডলিং */}
       {loading && (
         <div className="no-print text-center py-12">
           <div className="w-10 h-10 border-4 border-accent border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
           <p className="text-sm font-semibold text-slate-500">
-            রুটিন ডাটা লোড হচ্ছে...
+            {t("common.loading")}
           </p>
         </div>
       )}
 
       {!loading && error && (
         <div className="no-print site-container bg-red-50 border border-red-200 text-red-700 p-4 rounded-xl text-sm font-bold text-center">
-          ⚠️ {error}
+          ⚠️ {error === "NO_DATA" ? t("pages.academicsPage.noRoutine") : error}
         </div>
       )}
 
-      {/* ========================================== */}
-      {/* রুটিন প্রিন্ট লেআউট এরিয়া */}
-      {/* ========================================== */}
       {!loading && routine && filteredRoutineData.length > 0 && (
         <div className="max-w-3xl mx-auto space-y-8">
           {filteredRoutineData.map((clsData) => (
@@ -225,93 +218,82 @@ export default function ClassWiseRoutinePage({
               key={clsData.class}
               className="print-card bg-white p-6 sm:p-8 rounded-2xl border border-border-soft shadow-sm relative overflow-hidden"
             >
-              {/* প্রাতিষ্ঠানিক হেডার */}
               <div className="text-center pb-4 mb-6 border-b-2 border-primary space-y-1">
                 <h2 className="text-xl sm:text-2xl font-black text-primary">
-                  {siteConfig.name.headerBn} 🕌
+                  {t("common.brandName")} 🕌
                 </h2>
                 <p className="text-xs text-slate-500">
-                  {siteConfig.slogan.bn}
+                  {t("common.slogan")}
                 </p>
                 <h3 className="text-md sm:text-lg font-bold bg-surface-tint text-primary border border-border-soft py-1.5 px-3 rounded-lg inline-block mt-2">
-                  পরীক্ষার সময়সূচী ও রুটিন
+                  {t("pages.academicsPage.examRoutinePageTitle")}
                 </h3>
               </div>
 
-              {/* রুটিন ইনফো সেকশন */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6 text-xs sm:text-sm font-bold text-text-body">
                 <div className="space-y-1.5">
                   <p>
                     📂{" "}
                     <span className="font-semibold text-slate-500">
-                      পরীক্ষার নাম:
+                      {t("examResults.common.examName")}:
                     </span>{" "}
                     {routine.examTitle}
                   </p>
                   <p>
                     🏫{" "}
                     <span className="font-semibold text-slate-500">
-                      শ্রেণি:
+                      {t("examResults.common.class")}:
                     </span>{" "}
                     {clsData.class}
                   </p>
                 </div>
-                <div className="space-y-1.5 sm:text-right">
-                  <p>
-                    🌙{" "}
-                    <span className="font-semibold text-slate-500">
-                      হিজরী বর্ষ:
-                    </span>{" "}
-                    {routine.hijriYear
-                      ? String(routine.hijriYear).split(/[-–/]/)[0].trim()
-                      : "N/A"}
-                  </p>
+                <div className="space-y-1.5 sm:text-end">
                   <p>
                     📅{" "}
                     <span className="font-semibold text-slate-500">
-                      ঈসায়ী বর্ষ:
+                      {t("examResults.common.sessionYear")}:
                     </span>{" "}
                     {routine.gregorianYear
                       ? String(routine.gregorianYear).split(/[-–/]/)[0].trim()
-                      : "N/A"}
+                      : t("examResults.common.na")}
                   </p>
                 </div>
                 {routine.note && (
                   <div className="col-span-1 sm:col-span-2 bg-surface-tint/60 p-2.5 rounded-lg border border-border-soft text-[11px] sm:text-xs text-primary mt-2 font-medium">
-                    📝 <span className="font-bold">বিশেষ নির্দেশিকা:</span>{" "}
-                    {routine.note}
+                    📝 {routine.note}
                   </div>
                 )}
               </div>
 
-              {/* রুটিন টেবিল */}
               <div className="overflow-x-auto rounded-xl border border-border-soft">
-                <table className="w-full border-collapse text-left">
+                <table className="w-full border-collapse text-start">
                   <thead>
                     <tr className="bg-primary text-white text-xs sm:text-sm uppercase tracking-wider font-bold">
-                      <th className="py-3 px-4 border-r border-border-soft/40">
-                        তারিখ
+                      <th className="py-3 px-4 border-e border-border-soft/40">
+                        {t("examResults.common.date")}
                       </th>
-                      <th className="py-3 px-4 border-r border-border-soft/40">
-                        দিন
+                      <th className="py-3 px-4 border-e border-border-soft/40">
+                        {t("examResults.common.day")}
                       </th>
-                      <th className="py-3 px-4">বিষয় </th>
+                      <th className="py-3 px-4">
+                        {t("examResults.common.subject")}
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border-soft/30 text-xs sm:text-sm text-text-body">
                     {routine.dates.map((d) => {
                       const subjectName = clsData.subjects?.[d.id];
-                      if (!subjectName) return null; // বিষয় না থাকলে সেই তারিখ রুটিনে দেখাব না
+                      if (!subjectName) return null;
 
                       return (
                         <tr
                           key={d.id}
                           className="hover:bg-surface-tint/50 transition-colors"
                         >
-                          <td className="py-2.5 px-4 font-bold border-r border-border-soft/30">
+                          <td className="py-2.5 px-4 font-bold border-e border-border-soft/30">
                             {d.gregorian}
                           </td>
-                          <td className="py-2.5 px-4 border-r border-border-soft/30 font-semibold">
+                          <td className="py-2.5 px-4 border-e border-border-soft/30 font-semibold">
                             {d.day}
                           </td>
                           <td className="py-2.5 px-4 font-extrabold text-primary">
@@ -324,24 +306,23 @@ export default function ClassWiseRoutinePage({
                 </table>
               </div>
 
-              {/* স্বাক্ষর সেকশন (প্রিন্ট অপ্টিমাইজড) */}
               <div className="mt-12 flex justify-between text-[11px] sm:text-xs text-text-body pt-8 border-t border-dashed border-border-soft">
                 <div className="text-center w-28 sm:w-36 space-y-1">
                   <div className="h-6"></div>
                   <p className="border-t border-slate-400 pt-1 font-bold">
-                    অধ্যক্ষ / মোহতামিম
+                    {t("pages.admissionForm.p2.directorSig")}
                   </p>
                   <p className="text-[9px] text-slate-400">
-                    {siteConfig.name.bn}
+                    {t("common.brandName")}
                   </p>
                 </div>
                 <div className="text-center w-28 sm:w-36 space-y-1">
                   <div className="h-6"></div>
                   <p className="border-t border-slate-400 pt-1 font-bold">
-                    পরীক্ষা নিয়ন্ত্রক
+                    {t("pages.admissionForm.p2.branchInChargeSig")}
                   </p>
                   <p className="text-[9px] text-slate-400">
-                    পরীক্ষা কমিটি ({siteConfig.name.initials})
+                    {siteConfig.name.initials}
                   </p>
                 </div>
               </div>

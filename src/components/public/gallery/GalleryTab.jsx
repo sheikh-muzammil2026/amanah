@@ -18,7 +18,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { getVideoPlaybackInfo } from "@/components/public/gallery/galleryMediaUtils";
 
 export default function GalleryTab({ initialGallery = { photos: [], videos: [] } }) {
-  const { language } = useLanguage();
+  const { t, dir, formatNumber } = useLanguage();
   const [activeTab, setActiveTab] = useState("all"); // all | photos | videos
   const [selectedTag, setSelectedTag] = useState("all");
   const photos = Array.isArray(initialGallery?.photos) ? initialGallery.photos : [];
@@ -29,70 +29,24 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [activeVideo, setActiveVideo] = useState(null);
 
-  const content = {
-    bn: {
-      title: "মাদরাসা মিডিয়া গ্যালারি",
-      subtitle:
-        "আমাদের বিভিন্ন দ্বীনি মাহফিল, প্রতিযোগিতা, ক্যাম্পাস ও ভিডিওর জীবন্ত সংকলন",
-      tabs: {
-        all: "সকল মিডিয়া",
-        photos: "ফটো গ্যালারি",
-        videos: "ভিডিও গ্যালারি",
-      },
-      allTags: "সব ক্যাটাগরি",
-      viewPhoto: "বড় করে দেখুন",
-      watchVideo: "ভিডিও দেখুন",
-      emptyTitle: "কোনো মিডিয়া কন্টেন্ট খুঁজে পাওয়া যায়নি",
-      emptySubtitle:
-        "ড্যাশবোর্ড থেকে নতুন ছবি বা ভিডিও আপলোড করলে তা স্বয়ংক্রিয়ভাবে এখানে প্রদর্শিত হবে।",
-      errorText: "সার্ভার থেকে গ্যালারি লোড করা যায়নি। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
-      close: "বন্ধ করুন",
-      openExternal: "নতুন ট্যাবে ভিডিও দেখুন",
-      unsupportedEmbed: "এই ভিডিও লিংকটি সরাসরি এম্বেড করা যাচ্ছে না।",
+  const g = {
+    title: t("pages.gallery.title"),
+    subtitle: t("pages.gallery.subtitle"),
+    tabs: {
+      all: t("pages.gallery.tabs.all"),
+      photos: t("pages.gallery.tabs.photos"),
+      videos: t("pages.gallery.tabs.videos"),
     },
-    en: {
-      title: "Madrasah Media Gallery",
-      subtitle:
-        "A living collection of our Islamic events, competitions, campus life, and featured videos",
-      tabs: {
-        all: "All Media",
-        photos: "Photo Gallery",
-        videos: "Video Gallery",
-      },
-      allTags: "All Categories",
-      viewPhoto: "View Photo",
-      watchVideo: "Play Video",
-      emptyTitle: "No media items found",
-      emptySubtitle:
-        "Photos and videos uploaded from the admin dashboard will appear here automatically.",
-      errorText: "Failed to load gallery from the server. Please try again later.",
-      close: "Close",
-      openExternal: "Watch in New Tab",
-      unsupportedEmbed: "This video link cannot be embedded directly.",
-    },
-    ar: {
-      title: "معرض وسائط المدرسة",
-      subtitle:
-        "مجموعة حية من فعالياتنا الدينية ومسابقاتنا وحياة الحرم المدرسي ومقاطع الفيديو",
-      tabs: {
-        all: "جميع الوسائط",
-        photos: "معرض الصور",
-        videos: "معرض الفيديو",
-      },
-      allTags: "جميع التصنيفات",
-      viewPhoto: "تكبير الصورة",
-      watchVideo: "تشغيل الفيديو",
-      emptyTitle: "لم يتم العثور على وسائط",
-      emptySubtitle:
-        "ستظهر الصور ومقاطع الفيديو تلقائياً هنا بعد إضافتها من لوحة التحكم.",
-      errorText: "تعذر تحميل المعرض من الخادم. يرجى المحاولة لاحقاً.",
-      close: "إغلاق",
-      openExternal: "مشاهدة في نافذة جديدة",
-      unsupportedEmbed: "لا يمكن تضمين رابط الفيديو هذا مباشرة.",
-    },
+    allTags: t("pages.gallery.allTags"),
+    viewPhoto: t("pages.gallery.viewPhoto"),
+    watchVideo: t("pages.gallery.watchVideo"),
+    emptyTitle: t("pages.gallery.emptyTitle"),
+    emptySubtitle: t("pages.gallery.emptySubtitle"),
+    errorText: t("pages.gallery.errorText"),
+    close: t("pages.gallery.close"),
+    openExternal: t("pages.gallery.openExternal"),
+    unsupportedEmbed: t("pages.gallery.unsupportedEmbed"),
   };
-
-  const t = content[language] || content.bn;
 
   const photoTags = useMemo(() => {
     const tags = new Set();
@@ -165,15 +119,15 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
     : null;
 
   return (
-    <div className="site-container py-12">
+    <div dir={dir} className="site-container py-12">
       {/* হেডার সেকশন */}
       <div className="text-center mb-10 space-y-3">
         <h1 className="heading-primary flex items-center justify-center gap-2">
-          <span className="text-accent">❖</span> {t.title}{" "}
+          <span className="text-accent">❖</span> {g.title}{" "}
           <span className="text-accent">❖</span>
         </h1>
         <p className="text-sm text-text-body max-w-xl mx-auto leading-relaxed">
-          {t.subtitle}
+          {g.subtitle}
         </p>
       </div>
 
@@ -191,7 +145,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
           >
             <Sparkles className="w-4 h-4" />
             <span>
-              {t.tabs.all} ({photos.length + videos.length})
+              {g.tabs.all} ({formatNumber(photos.length + videos.length)})
             </span>
           </button>
           <button
@@ -205,7 +159,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
           >
             <Images className="w-4 h-4" />
             <span>
-              {t.tabs.photos} ({photos.length})
+              {g.tabs.photos} ({formatNumber(photos.length)})
             </span>
           </button>
           <button
@@ -219,7 +173,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
           >
             <Video className="w-4 h-4" />
             <span>
-              {t.tabs.videos} ({videos.length})
+              {g.tabs.videos} ({formatNumber(videos.length)})
             </span>
           </button>
         </div>
@@ -236,7 +190,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                   : "bg-white text-primary border-border-soft hover:bg-surface-tint"
               }`}
             >
-              {t.allTags}
+              {g.allTags}
             </button>
             {photoTags.map((tag) => (
               <button
@@ -271,17 +225,17 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
         </div>
       ) : error ? (
         <div className="text-center py-14 px-6 bg-white rounded-2xl border border-border-soft shadow-xs max-w-xl mx-auto">
-          <p className="text-sm font-bold text-primary">{t.errorText}</p>
+          <p className="text-sm font-bold text-primary">{g.errorText}</p>
         </div>
       ) : activeTab === "photos" ? (
         filteredPhotos.length === 0 ? (
           <div className="text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-border-soft max-w-xl mx-auto space-y-2">
             <Camera className="w-10 h-10 text-accent mx-auto opacity-80" />
             <h3 className="text-base font-black text-primary">
-              {t.emptyTitle}
+              {g.emptyTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
-              {t.emptySubtitle}
+              {g.emptySubtitle}
             </p>
           </div>
         ) : (
@@ -303,7 +257,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
                       <ZoomIn className="w-4 h-4" />
-                      {t.viewPhoto}
+                      {g.viewPhoto}
                     </span>
                   </div>
                   {photo.tag && (
@@ -326,10 +280,10 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
           <div className="text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-border-soft max-w-xl mx-auto space-y-2">
             <Video className="w-10 h-10 text-accent mx-auto opacity-80" />
             <h3 className="text-base font-black text-primary">
-              {t.emptyTitle}
+              {g.emptyTitle}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600">
-              {t.emptySubtitle}
+              {g.emptySubtitle}
             </p>
           </div>
         ) : (
@@ -366,7 +320,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                       </span>
                     )}
                     <span className="absolute bottom-3 left-3 z-10 text-xs font-bold text-white/95">
-                      {t.watchVideo}
+                      {g.watchVideo}
                     </span>
                   </div>
 
@@ -383,8 +337,8 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
       ) : combinedItems.length === 0 ? (
         <div className="text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-border-soft max-w-xl mx-auto space-y-2">
           <Camera className="w-10 h-10 text-accent mx-auto opacity-80" />
-          <h3 className="text-base font-black text-primary">{t.emptyTitle}</h3>
-          <p className="text-xs sm:text-sm text-slate-600">{t.emptySubtitle}</p>
+          <h3 className="text-base font-black text-primary">{g.emptyTitle}</h3>
+          <p className="text-xs sm:text-sm text-slate-600">{g.emptySubtitle}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -407,7 +361,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
                       <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
                         <ZoomIn className="w-4 h-4" />
-                        {t.viewPhoto}
+                        {g.viewPhoto}
                       </span>
                     </div>
                     {item.tag && (
@@ -456,7 +410,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                     </span>
                   )}
                   <span className="absolute bottom-3 left-3 z-10 text-xs font-bold text-white/95">
-                    {t.watchVideo}
+                    {g.watchVideo}
                   </span>
                 </div>
                 <div className="pt-3 px-1">
@@ -494,7 +448,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
-                aria-label={t.close}
+                aria-label={g.close}
                 className="p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
@@ -562,7 +516,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
               <button
                 type="button"
                 onClick={() => setActiveVideo(null)}
-                aria-label={t.close}
+                aria-label={g.close}
                 className="p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
@@ -591,7 +545,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-white p-6 text-center space-y-3">
                   <p className="text-sm font-semibold text-slate-300">
-                    {t.unsupportedEmbed}
+                    {g.unsupportedEmbed}
                   </p>
                   <a
                     href={activeVideoInfo.originalUrl}
@@ -600,7 +554,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold transition-colors"
                   >
                     <ExternalLink className="w-4 h-4" />
-                    <span>{t.openExternal}</span>
+                    <span>{g.openExternal}</span>
                   </a>
                 </div>
               )}

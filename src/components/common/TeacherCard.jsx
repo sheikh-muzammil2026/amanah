@@ -4,12 +4,14 @@ import { useState } from "react";
 import Image from "next/image";
 import { Phone, Mail, BookOpen, Eye } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function TeacherCard({
   teacher,
   onSelect,
   variant = "grid", // "grid" | "marquee"
 }) {
+  const { t } = useLanguage();
   const [imageError, setImageError] = useState(false);
   const photo = teacher.profileImage || teacher.image;
   const isMarquee = variant === "marquee";
@@ -46,9 +48,9 @@ export default function TeacherCard({
               <span
                 className={`${
                   isMarquee ? "text-xl sm:text-2xl" : "text-xl"
-                } font-bold font-shalda`}
+                } font-bold`}
               >
-                উস্তাদ
+                {t("pages.teachers.teacherRole")}
               </span>
               <span
                 className={`text-[10px] text-border-soft font-medium ${
@@ -78,7 +80,7 @@ export default function TeacherCard({
                 isMarquee ? "px-3 py-1" : "px-3 py-0.5"
               } rounded-full inline-block border border-border-soft shadow-2xs`}
             >
-              {teacher.designation || "শিক্ষক"}
+              {teacher.designation || t("pages.teachers.teacherRole")}
             </span>
 
             {teacher.department &&
@@ -99,7 +101,7 @@ export default function TeacherCard({
             className="text-xs text-text-body pt-2.5 border-t border-border-soft/30 mt-2.5 truncate"
             title={teacher.education}
           >
-            🎓 {teacher.education || "উচ্চতর ইসলামী ও সাধারণ শিক্ষা"}
+            🎓 {teacher.education || t("pages.teachers.modal.education")}
           </p>
 
           {/* যোগাযোগ */}
@@ -158,7 +160,7 @@ export default function TeacherCard({
           className="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-surface-tint text-primary hover:bg-primary hover:text-white transition-colors border border-border-soft flex items-center justify-center gap-1.5 cursor-pointer shadow-2xs group-hover:border-accent"
         >
           <Eye className="w-3.5 h-3.5" />
-          <span>বিস্তারিত দেখুন</span>
+          <span>{t("common.viewDetails")}</span>
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 {
   "header": {
-    "title_bn": "{{name.headerEn}}",
+    "title_bn": "{{name.en}}",
     "title_ar": "{{name.ar}}",
     "title_en": "{{name.fullEn}}",
     "slogan": "\"{{slogan.en}}\"",
@@ -589,6 +589,856 @@
       "hall4Short": "Hall 4 (3rd Floor - Hifz Dept.)",
       "hallNoPrefix": "Hall No.",
       "unnamedHall": "Unnamed Hall"
+    }
+  },
+  "common": {
+    "brandName": "{{name.en}}",
+    "branchName": "{{name.branchEn}}",
+    "brandFull": "{{name.fullEn}}",
+    "slogan": "{{slogan.en}}",
+    "address": "{{address.en}}",
+    "officeHours": "{{officeHours.en}}",
+    "phoneDisplay": "{{contacts.primaryPhone}}",
+    "emptySectionMessage": "Information for this section is not ready yet. It will be updated soon.",
+    "home": "Home",
+    "about": "About Us",
+    "learnMore": "Learn More",
+    "applyNow": "Apply for Admission",
+    "contactUs": "Contact Us",
+    "viewAll": "View All",
+    "viewDetails": "View Details",
+    "close": "Close",
+    "back": "Go Back",
+    "print": "Print",
+    "reset": "Reset",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "copy": "Copy",
+    "copied": "Copied!",
+    "search": "Search...",
+    "all": "All",
+    "phone": "Phone",
+    "email": "Email",
+    "addressLabel": "Address",
+    "officeHoursLabel": "Office Hours",
+    "website": "Website",
+    "account": "Account",
+    "loading": "Loading...",
+    "noResults": "No records found.",
+    "clearFilters": "Clear Filters",
+    "shift": "Shift",
+    "enrollNow": "Enroll Now",
+    "downloadForm": "Download Admission Form",
+    "viewProfile": "View Profile"
+  },
+  "footer": {
+    "colSitemap": "Sitemap",
+    "colImportant": "Important Links",
+    "colContact": "Contact Info",
+    "description": "{{description.en}}",
+    "badge": "{{slogan.en}}",
+    "sitemap": {
+      "home": "Home",
+      "our_story": "Our Story",
+      "teachers": "Our Teachers",
+      "board": "Board of Directors",
+      "gallery": "Gallery",
+      "contact": "Contact Us"
+    },
+    "important": {
+      "admission": "Admission",
+      "class_routine": "Class Schedule",
+      "notice": "Notice Board",
+      "online_quran": "Online Quran Lessons",
+      "offline_quran": "Offline Quran Lessons",
+      "application_form": "Online Application Form"
+    },
+    "bannerCta": "Admissions Open — Apply Now",
+    "copyright": "©2026 After School Maktab – Ishwarganj Branch. All rights reserved.",
+    "privacyLabel": "Privacy Policy",
+    "deleteAccountLabel": "Delete Account"
+  },
+  "widgets": {
+    "scrollTop": "Back to top",
+    "callUs": "Call Us",
+    "contactUs": "Contact Us",
+    "whatsappAria": "Contact After School Maktab – Ishwarganj Branch on WhatsApp",
+    "whatsappMessage": "{{idCard.whatsappDefaultMessageEn}}",
+    "languageAria": "Change language",
+    "aiWelcome": "{{assistant.chatbotWelcomeEn}}",
+    "aiTitle": "{{name.initials}} AI Assistant",
+    "aiStatus": "Online Portal Guide",
+    "aiOpenAria": "Open AI Chatbot",
+    "aiPlaceholder": "Ask about admission, class schedule, or syllabus...",
+    "aiSend": "Send",
+    "aiError": "Sorry, there was a server error. Please try again shortly.",
+    "aiFatwaPrompt": "Looking for an Islamic ruling (Fatwa)?",
+    "aiFatwaLink": "Ask Fatwa"
+  },
+  "home": {
+    "hero": {
+      "headlinePrefix": "After School",
+      "headlineAccent": "Maktab",
+      "branchBadge": "{{name.branchEn}}",
+      "slogan": "{{slogan.en}}",
+      "description": "{{description.en}}",
+      "primaryCta": "Apply for Admission",
+      "secondaryCta": "Learn More",
+      "quickPills": [
+        "1 Hour Daily",
+        "6 Days a Week (Sat–Thu)",
+        "Morning · Afternoon · Evening"
+      ],
+      "floatingCards": [
+        {
+          "title": "With Tajweed",
+          "subtitle": "Quran Recitation & Khatam"
+        },
+        {
+          "title": "5",
+          "subtitle": "Core Subjects: Quran · Sunnah · Aqeedah"
+        }
+      ],
+      "slideLabel": "Slide"
+    },
+    "marqueeItems": [
+      "Complete Quran Khatam with Correct Pronunciation",
+      "Practical Five Daily Prayers (Salah)",
+      "30 Selected Surahs Memorization",
+      "6 Kalimahs with Meaning",
+      "Essential Daily Masnoon Duas",
+      "Prophetic Sunnah Practices in Daily Life",
+      "10 Quranic Supplications (Munajat)",
+      "40 Selected Hadiths with Meaning",
+      "Asmaul Husna (99 Names of Allah)",
+      "Taharah & Salah Jurisprudence (Fiqh)",
+      "Core Aqeedah: Tawheed, Risalah & Akhirah",
+      "Rulings of Fasting, Hajj & Zakah",
+      "Special Classes on Islamic Etiquette & Character"
+    ],
+    "about": {
+      "eyebrow": "About Us",
+      "headingPrefix": "Foundation of Knowledge, Character &",
+      "headingAccent": "Faith",
+      "headingSuffix": "",
+      "paragraphs": [
+        "Children are a precious blessing and sacred trust (Amanah) from Allah. Alongside worldly education, it is our foremost duty to nurture Iman, love for the Quran, noble character, and Islamic values in their hearts.",
+        "In an era of digital distraction and moral decline, raising children with sound Islamic education is essential. Driven by this responsibility, “After School Maktab” was established under the supervision of Brig. Gen. (Retd.) Hasan Md. Shamsuddin—a structured initiative for Quran and foundational Islamic education for school-going learners.",
+        "Our mission is to connect every child with the Quran, inspire love for Allah and His Messenger ﷺ, and help them grow into exemplary Muslims, responsible citizens, and individuals of noble character."
+      ],
+      "routineLabel": "Class Timing",
+      "routineValue": "1 Hour Daily | 6 Days a Week (Sat–Thu) Morning · Afternoon · Evening",
+      "quote": "Join us in this humble effort to build a bright and righteous future for your child. May Allah accept our endeavor. Ameen.",
+      "cta": "Learn More",
+      "campusAlt": "After School Maktab Campus"
+    },
+    "whyDifferent": {
+      "eyebrow": "How We Are Different",
+      "headingPrefix": "A Caring",
+      "headingAccent": "Islamic Environment",
+      "headingSuffix": "for Every Child",
+      "intro": "At After School Maktab, we harmonize foundational Quranic learning, Islamic manners, and moral values alongside regular schooling. In our nurturing, stress-free environment, children build strong character, spiritual awareness, and confidence across Bengali, English, and Arabic.",
+      "cards": [
+        {
+          "number": "01",
+          "title": "Digital Classrooms",
+          "description": "Child-friendly, well-equipped, modern digital classrooms designed for joyful learning."
+        },
+        {
+          "number": "02",
+          "title": "Trained Teachers",
+          "description": "Dedicated and well-trained teachers providing attentive, compassionate instruction."
+        },
+        {
+          "number": "03",
+          "title": "Quran with Tajweed",
+          "description": "Structured Quran learning and complete Khatam with authentic pronunciation and Tajweed."
+        },
+        {
+          "number": "04",
+          "title": "Practical Salah",
+          "description": "Hands-on Salah training according to the Sunnah so children pray correctly from an early age."
+        },
+        {
+          "number": "05",
+          "title": "Adab & Manners Classes",
+          "description": "Dedicated sessions on Islamic etiquette, respect, and daily good manners."
+        },
+        {
+          "number": "06",
+          "title": "Noble Character",
+          "description": "Special focus on cultivating Akhlaq, empathy, honesty, and courteous behavior."
+        },
+        {
+          "number": "07",
+          "title": "Stories of the Prophets",
+          "description": "Engaging storytelling introducing children to the lives and ideals of the Prophets."
+        },
+        {
+          "number": "08",
+          "title": "Islamic Library",
+          "description": "An enriching Islamic library curated with age-appropriate books for children."
+        },
+        {
+          "number": "09",
+          "title": "Daily Amal Checklist",
+          "description": "Tracking and encouraging daily good deeds, prayers, and positive habits via checklists."
+        },
+        {
+          "number": "10",
+          "title": "Practical Competitions",
+          "description": "Character, Qira'at, and good-habit competitions that spark enthusiasm and confidence."
+        },
+        {
+          "number": "11",
+          "title": "Parents Meetings",
+          "description": "Regular guardian meetings to collaborate closely on every child's growth and progress."
+        },
+        {
+          "number": "12",
+          "title": "Annual Events",
+          "description": "Annual cultural, educational, and award ceremonies celebrating student talent and Islamic learning."
+        }
+      ]
+    },
+    "syllabus": {
+      "eyebrow": "After School Maktab Syllabus",
+      "headingPrefix": "Five",
+      "headingAccent": "Core Pillars",
+      "intro": "Carefully tailored to the age, capacity, and schedule of school students, the After School Maktab curriculum integrates five essential pillars: Quran, Sunnah, Islamic Aqeedah, Fiqh, and Islamic Etiquette.",
+      "pillars": [
+        {
+          "number": "1",
+          "arabic": "القرآن",
+          "title": "Quran"
+        },
+        {
+          "number": "2",
+          "arabic": "السنة",
+          "title": "Sunnah"
+        },
+        {
+          "number": "3",
+          "arabic": "العقيدة",
+          "title": "Aqeedah"
+        },
+        {
+          "number": "4",
+          "arabic": "الفقه",
+          "title": "Fiqh"
+        },
+        {
+          "number": "5",
+          "arabic": "الآداب",
+          "title": "Islamic Adab"
+        }
+      ],
+      "checklistTitle": "Desired Learning Outcomes",
+      "checklistItems": [
+        "Complete Quran Khatam with proper Tajweed",
+        "Practical method of five daily prayers",
+        "30 selected Surahs memorized",
+        "6 Kalimahs with meaning",
+        "Essential daily Masnoon Duas",
+        "Sunnah practices for everyday routines",
+        "10 Quranic supplications (Munajat)",
+        "40 Hadiths with meaning"
+      ],
+      "enrollCta": "Enroll Now",
+      "downloadCta": "Download Admission Form",
+      "imageAlt": "After School Maktab Syllabus Instruction"
+    },
+    "counters": {
+      "eyebrow": "Inside the Curriculum",
+      "headingPrefix": "What Our Children",
+      "headingAccent": "Will Master",
+      "subtitle": "Through the After School Maktab curriculum, students will memorize and practice, Insha'Allah.",
+      "items": [
+        {
+          "count": 30,
+          "unit": "+",
+          "label": "Selected Surahs"
+        },
+        {
+          "count": 40,
+          "unit": "+",
+          "label": "Hadiths with Meaning"
+        },
+        {
+          "count": 99,
+          "unit": "",
+          "label": "Asmaul Husna"
+        },
+        {
+          "count": 10,
+          "unit": "+",
+          "label": "Quranic Supplications"
+        },
+        {
+          "count": 6,
+          "unit": "",
+          "label": "Kalimahs with Meaning"
+        }
+      ]
+    },
+    "schedule": {
+      "eyebrow": "Class Schedule",
+      "headingPrefix": "Choose a Shift That",
+      "headingAccent": "Fits Your Day",
+      "intro": "1 hour daily, 6 days a week (Saturday–Thursday). Morning, Afternoon, and Evening shifts available.",
+      "shifts": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "cta": "View Full Schedule",
+      "noticeHeader": "Notice Board",
+      "noticeViewAll": "View All",
+      "noticeFallbackTitle": "Notice",
+      "noNoticesTitle": "No Notices Published Yet",
+      "noNoticesSubtitle": "New announcements published from the dashboard will appear here automatically."
+    },
+    "programs": {
+      "eyebrow": "Our Programs",
+      "headingPrefix": "Offline & Online",
+      "headingAccent": "Quran Learning",
+      "intro": "Join in-person classes at our Ishwarganj campus, or learn live online from the comfort of home.",
+      "ctaLabel": "View Details",
+      "cards": [
+        {
+          "id": "offline",
+          "badge": "In-Person · Ishwarganj",
+          "title": "Offline Quran Lessons",
+          "description": "Vibrant, well-disciplined in-person Quran and Islamic studies classes at our Ishwarganj campus under the direct guidance of experienced teachers.",
+          "href": "/offline-quran-lessons",
+          "image": "/nice_campas.jpg"
+        },
+        {
+          "id": "online",
+          "badge": "Live Online Classes",
+          "title": "Online Quran Lessons",
+          "description": "Our structured, interactive live online Quran program brings authentic and engaging Islamic education directly into your home.",
+          "href": "/online-quran-lessons",
+          "image": "/teachers_training.jpg"
+        }
+      ]
+    },
+    "gallery": {
+      "eyebrow": "Life at After School Maktab",
+      "headingPrefix": "Daily Life at",
+      "headingAccent": "Our Maktab",
+      "headingSuffix": "",
+      "cta": "View Gallery",
+      "fallbackCaption": "Gallery",
+      "highlights": [
+        "Classroom Learning",
+        "Practical Salah",
+        "Certificate Ceremony",
+        "Good Parenting Seminar",
+        "Guardians Meeting",
+        "Dua & Practice",
+        "Interactive Teaching"
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "Testimonials",
+      "headingPrefix": "Words From",
+      "headingAccent": "Our Guardians",
+      "items": [
+        {
+          "quote": "After School Maktab has been a true blessing for our family. My child has not only improved in reading Arabic and English, but has also developed wonderful Islamic manners and a genuine love for reciting the Quran.",
+          "author": "A Guardian",
+          "role": "After School Maktab"
+        },
+        {
+          "quote": "The caring, pressure-free atmosphere allows my child to learn core Islamic values alongside regular school studies. The teachers here are remarkably patient and dedicated.",
+          "author": "A Guardian",
+          "role": "After School Maktab"
+        },
+        {
+          "quote": "We love the balance this maktab maintains between academic progress and moral grounding. Seeing our child practice the Sunnah daily makes us truly proud and grateful.",
+          "author": "A Guardian",
+          "role": "After School Maktab"
+        }
+      ]
+    },
+    "contact": {
+      "eyebrow": "Contact Us",
+      "heading": "Get in Touch With Us",
+      "intro": "Have questions or ready to enroll your child? Reach out to us today. We are here to begin a joyful and meaningful journey of Islamic learning for your child.",
+      "formTitle": "Send a Message",
+      "formSubtitle": "Fill out the form and our office will contact you promptly.",
+      "successMessage": "Thank you! Your message has been received. We will contact you shortly.",
+      "fullNameLabel": "Full Name",
+      "fullNamePlaceholder": "Your full name",
+      "phoneLabel": "Phone Number",
+      "phonePlaceholder": "01XXX-XXXXXX",
+      "addressLabel": "Address",
+      "addressPlaceholder": "Area / Address",
+      "messageLabel": "Your Message (Optional)",
+      "messagePlaceholder": "Write your question or message",
+      "submitLabel": "Send Message"
+    }
+  },
+  "pages": {
+    "board": {
+      "badge": "Board of Directors",
+      "title": "Advisory & Governing Board",
+      "readCoordinatorMessage": "Read Chief Coordinator's Message"
+    },
+    "chairman": {
+      "badge": "Message from Leadership",
+      "coordinatorBadge": "Message from Chief Coordinator",
+      "title": "Message from the Chief Coordinator",
+      "roleSuffix": "'s Message",
+      "applyBtn": "Apply for Admission",
+      "learnMoreBtn": "Learn More About Us"
+    },
+    "missionVision": {
+      "badge": "Mission & Vision",
+      "title": "Our Mission & Vision",
+      "missionTitle": "Our Mission",
+      "visionTitle": "Our Vision"
+    },
+    "quranLessons": {
+      "shiftSuffix": "Shift",
+      "applyBtn": "Apply for Admission",
+      "contactBtn": "Contact Us"
+    },
+    "admissionOverview": {
+      "badge": "Admission Guide • Batch-Based Quran & Islamic Studies",
+      "title": "{{name.headerEn}} — Admission Information & Guidelines",
+      "subtitle": "Courses and batches, admission guidelines, required documents, institutional dress code, and guardian policies.",
+      "applyFormBtn": "Online Admission Form",
+      "navFees": "Fees & Eligibility",
+      "navProcess": "Documents & Uniform",
+      "navTerms": "Guardian Rules",
+      "feesBadge": "Fee Structure",
+      "feesTitle": "Age Limit & Academic Fee Structure",
+      "feesSubtitle": "Course details, age guidelines, and admission fee overview",
+      "additionalTitle": "Additional Fees & Notes",
+      "docsBadge": "Required Documents",
+      "docsTitle": "Admission Documents & Institutional Uniform",
+      "docsSubtitle": "Documents required during admission and dress code policy",
+      "rulesBadge": "Institutional Policies",
+      "rulesTitle": "Guidelines for Students & Guardians",
+      "rulesSubtitle": "Key policies to maintain a disciplined and nurturing learning environment"
+    },
+    "admissionForm": {
+      "backToAdmission": "Back to Admission Info",
+      "pageTitle": "After School Maktab — Online Admission Form & Pledge Paper",
+      "pageSubtitle": "Complete the 2-page A4 admission form, submit online, or print directly.",
+      "printBtn": "Print 2 Pages (A4)",
+      "resetBtn": "Reset Form",
+      "submitBtn": "Submit Admission Application",
+      "submittingBtn": "Submitting...",
+      "submittedTitle": "Your admission application has been submitted successfully!",
+      "submittedSubtitle": "You can now print the 2-page A4 Admission Form & Pledge Paper for your records.",
+      "submitAnother": "Submit Another Application",
+      "validation": {
+        "nameRequired": "Please enter the student's full name.",
+        "fatherRequired": "Please enter the father's name.",
+        "phoneRequired": "Please enter the father's or guardian's mobile number.",
+        "deptRequired": "Please select at least one department/course.",
+        "pledgeRequired": "Please agree to the Pledge Paper terms on Page 2.",
+        "submitSuccess": "Admission application submitted successfully!",
+        "submitError": "Failed to submit application. Please try again."
+      },
+      "p1": {
+        "supervisedBy": "Operated under the Supervision of Darul Arqam Institute",
+        "maktabTitle": "After School Maktab",
+        "formBadge": "Admission Form",
+        "academicYear": "Academic Year:",
+        "statusNew": "New",
+        "statusOld": "Existing",
+        "photoBox": "Student Photo",
+        "uploadPhoto": "Upload Photo",
+        "formNo": "Form No:",
+        "admissionNo": "Admission No:",
+        "admissionDate": "Admission Date:",
+        "sec1Title": "1. Name & Address",
+        "fullName": "Student's Full Name:",
+        "fullNamePh": "Enter student's full name",
+        "dob": "Date of Birth:",
+        "age": "Age:",
+        "agePh": "e.g., 8 years",
+        "genderBoy": "Boy",
+        "genderGirl": "Girl",
+        "yearLevel": "Year Level:",
+        "presentAddr": "Present Address:",
+        "house": "House No/Name",
+        "road": "Road No/Name",
+        "area": "Area",
+        "permanentAddr": "Permanent Address:",
+        "village": "Village/Locality",
+        "upazila": "Upazila",
+        "district": "District",
+        "sec2Title": "2. Current Schooling",
+        "schoolName": "Current Educational Institution (School/Kindergarten):",
+        "schoolNamePh": "Name of school or kindergarten",
+        "currentClass": "Current Class:",
+        "currentClassPh": "e.g., Class 3",
+        "classPosition": "Class Position:",
+        "classPositionPh": "Roll / Position",
+        "sec3Title": "3. Department & Course of Interest",
+        "sec4Title": "4. Preferred Batch / Shift",
+        "sec5Title": "5. Guardian Information",
+        "fatherName": "Father's Name:",
+        "occupation": "Occupation:",
+        "mobile": "Mobile:",
+        "guardianName": "Current Guardian's Name:",
+        "relation": "Relation:",
+        "studentSignature": "Student's Signature"
+      },
+      "p2": {
+        "title": "Pledge Paper",
+        "subtitle": "After School Maktab — Ishwarganj Branch",
+        "termsIntro": "Mandatory Policies & Terms of Admission:",
+        "terms": [
+          "Admission must be renewed at the start of each academic year by submitting the renewal form and annual renewal fee.",
+          "At the time of admission, the admission fee along with 3 (three) months of advance tuition fee must be paid together.",
+          "Monthly tuition fees must be paid regularly throughout the full year; fees are not waived for absent months.",
+          "Monthly tuition fee must be paid within the 5th day of each English calendar month.",
+          "Prior written approval from the administration at least one week in advance is required for any batch change.",
+          "Sincere cooperation from students and guardians is expected to complete the 5-year After School Maktab syllabus properly.",
+          "Students must arrive at the campus at least 10 minutes before the scheduled class start time.",
+          "The institution bears no responsibility if a student remains absent without permission or leaves during class hours.",
+          "For urgent leave, a signed written application from the guardian or prior notice to the office is mandatory.",
+          "Wearing the prescribed uniform (Panjabi-Pajama & Cap / modest Abaya & Hijab) is mandatory for attending classes.",
+          "Guardians are strongly encouraged to attend parent-teacher conferences organized by the institution.",
+          "Guardians are solely responsible for the safe commute of their children to and from the campus.",
+          "A minimum of 80% class attendance is mandatory to participate in term and annual examinations."
+        ],
+        "declarationTitle": "Guardian's Declaration",
+        "declarationText": "As a guardian, having read and understood all policies of Darul Arqam Institute (After School Maktab), I am enrolling my child/ward and pledge to abide by all the terms and conditions stated above.",
+        "agreeCheckbox": "I have read and fully agree to all terms and conditions of the Pledge Paper.",
+        "guardianSig": "Guardian's Signature & Date",
+        "officeTitle": "For Office Use Only",
+        "admissionFee": "Admission Fee:",
+        "monthlyFee": "Monthly Fee:",
+        "academicCondition": "Student's Arabic / Ta'leemi Level at Admission:",
+        "branchInChargeSig": "Branch In-Charge Signature & Date",
+        "directorSig": "Director's Signature & Date"
+      },
+      "courses": {
+        "আফটার স্কুল মাকতাব": "After School Maktab",
+        "আফটার স্কুল হিফজ": "After School Hifz",
+        "ফরজে আইন বিভাগ": "Farze Ain Department",
+        "মাস্তুরাত বিভাগ": "Masturat (Women's) Department",
+        "এস.এস.সি পরীক্ষা পরবর্তী কোর্স": "Post-SSC Special Course",
+        "এইচ.এস.সি পরীক্ষা পরবর্তী কোর্স": "Post-HSC Special Course",
+        "রমযান মাসের বিশেষ কোর্স": "Ramadan Special Course",
+        "ভ্যাকেশন কোর্স": "Vacation Course"
+      },
+      "batches": {
+        "সকাল": "Morning",
+        "দুপুর": "Noon",
+        "বিকাল": "Afternoon",
+        "সন্ধ্যা": "Evening",
+        "মর্নিং শিফট: ৩ ঘণ্টা": "Morning Shift: 3 Hours",
+        "ডে শিফট: ৩ ঘণ্টা": "Day Shift: 3 Hours",
+        "বাদ ফজর": "After Fajr",
+        "বাদ মাগরিব": "After Maghrib",
+        "বাদ ইশা": "After Isha"
+      },
+      "yearLevels": {
+        "১ম বর্ষ": "1st Year",
+        "২য় বর্ষ": "2nd Year",
+        "৩য় বর্ষ": "3rd Year",
+        "৪র্থ বর্ষ": "4th Year",
+        "৫ম বর্ষ": "5th Year"
+      }
+    },
+    "notices": {
+      "title": "Maktab Notice Board",
+      "subtitle": "Latest announcements regarding admissions, exams, holidays, and events",
+      "searchPlaceholder": "Search notices...",
+      "categories": {
+        "all": "All Notices",
+        "exam": "Examinations",
+        "holiday": "Holidays",
+        "admission": "Admissions",
+        "general": "General",
+        "urgent": "Urgent"
+      },
+      "noDate": "Undated",
+      "docFile": "Document Attachment",
+      "textNotice": "Text Notice",
+      "download": "Download",
+      "view": "View",
+      "emptyTitle": "No Notices Found",
+      "emptyDesc": "New announcements published from the dashboard will appear here automatically."
+    },
+    "teachers": {
+      "breadcrumb": "Teachers",
+      "badge": "{{name.initials}} Faculty Directory",
+      "title": "Our Esteemed Teachers",
+      "subtitle": "Dedicated and experienced educators nurturing an enlightened generation with Quranic and moral excellence",
+      "searchPlaceholder": "Search by name, designation, or subject...",
+      "allDepts": "All Departments / Subjects",
+      "showing": "Total Teachers:",
+      "reset": "Reset",
+      "noMatch": "No teachers matched your search criteria.",
+      "teacherRole": "Teacher",
+      "detailsBtn": "Details",
+      "modal": {
+        "designation": "Designation",
+        "department": "Department / Subject",
+        "education": "Academic Qualification",
+        "experience": "Experience",
+        "joiningDate": "Joining Date",
+        "phone": "Mobile",
+        "email": "Email",
+        "bloodGroup": "Blood Group",
+        "address": "Address",
+        "bio": "Biography",
+        "staffId": "Staff ID",
+        "close": "Close"
+      }
+    },
+    "staffs": {
+      "breadcrumb": "Officers & Staff",
+      "badge": "{{name.initials}} Staff Directory",
+      "title": "Our Officers & Staff",
+      "subtitle": "Dedicated administrative and support team ensuring smooth institutional operations",
+      "searchPlaceholder": "Search by name, role, or ID...",
+      "allRoles": "All Designations",
+      "showing": "Total Staff:",
+      "reset": "Reset",
+      "noMatch": "No staff members matched your search criteria.",
+      "staffRole": "Staff"
+    },
+    "gallery": {
+      "title": "Maktab Media Gallery",
+      "subtitle": "A living collection of our Islamic events, competitions, campus life, and featured videos",
+      "tabs": {
+        "all": "All Media",
+        "photos": "Photo Gallery",
+        "videos": "Video Gallery"
+      },
+      "allTags": "All Categories",
+      "photosHeading": "Photo Gallery",
+      "videosHeading": "Video Gallery",
+      "viewPhoto": "View Photo",
+      "watchVideo": "Watch Video",
+      "emptyTitle": "No Media Items Found",
+      "emptySubtitle": "Photos and videos uploaded from the admin dashboard will appear here automatically.",
+      "errorText": "Failed to load gallery from the server. Please try again later.",
+      "close": "Close",
+      "openExternal": "Watch in New Tab",
+      "unsupportedEmbed": "This video link cannot be embedded directly.",
+      "photoUnit": "Photos",
+      "videoUnit": "Videos"
+    },
+    "contactPage": {
+      "badge": "Contact & Support",
+      "title": "Contact & Official Information",
+      "subtitle": "Reach out to us directly for admission details, class schedules, syllabus, or any inquiry.",
+      "officialTitle": "Address & Official Contact",
+      "socialTitle": "Social Channels",
+      "donationBadge": "Zakat & Sadaqah Fund",
+      "donationTitle": "Zakat & Sadaqah Fund",
+      "donationAppeal": "Support orphan and underprivileged students through your Zakat or Sadaqah contributions.",
+      "bankTitle": "Bank Account Details",
+      "accountName": "Account Name",
+      "accountNo": "Account Number",
+      "bankName": "Bank Name",
+      "branch": "Branch",
+      "mobileBanking": "Mobile Banking",
+      "formTitle": "Send an Inquiry or Suggestion",
+      "formSubtitle": "Fill out the form below to send a direct message to our office.",
+      "nameLabel": "Your Name",
+      "namePlaceholder": "Enter your full name",
+      "mobileLabel": "Mobile Number",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Enter message subject",
+      "msgLabel": "Detailed Message",
+      "msgPlaceholder": "Write your question or feedback in detail...",
+      "sendBtn": "Send Message",
+      "sentSuccess": "Your message has been sent successfully. Thank you!",
+      "mapTitle": "Campus Location (Map)"
+    },
+    "aboutPage": {
+      "profileBadge": "Institution Profile",
+      "ethos": "A non-partisan, authentic Islamic educational institution dedicated to nurturing righteous character.",
+      "verseLabel": "Foundational Quranic Verse",
+      "verseText": "“Read in the name of your Lord who created.”",
+      "verseRef": "Surah Al-Alaq, Verse 1.",
+      "hadithLabel": "Prophetic Hadith",
+      "hadithText": "“When a person dies, all their deeds end except three: ongoing charity, beneficial knowledge, or a righteous child who prays for them.”",
+      "hadithRef": "Sahih Muslim 4077.",
+      "visionBadge": "Vision & Mission",
+      "visionTitle": "Message to Guardians & Our Objectives",
+      "guardianBadge": "Respected Guardians",
+      "greeting": "Assalamu Alaikum.",
+      "aimTitle": "Aim & Objective",
+      "aimText": "To nurture students with noble character and authentic Islamic knowledge alongside modern education to seek the pleasure of Allah.",
+      "locationTitle": "Campus Environment & Location",
+      "locationText": "Located in a peaceful, safe, and welcoming environment in Ishwarganj, Mymensingh—ideal for focused learning.",
+      "featuresBadge": "Key Facilities",
+      "featuresTitle": "Teaching Methodology & Campus Facilities",
+      "academicGroupTitle": "Academic & Teaching Methodology",
+      "campusGroupTitle": "Campus, Security & Student Care",
+      "committeeBadge": "Governing Body",
+      "committeeTitle": "Advisory & Governing Board",
+      "committeeSubtitle": "Respected leaders guiding policy and disciplined institutional management",
+      "facultyBadge": "Faculty Members",
+      "facultyTitle": "Our Esteemed Teachers",
+      "facultySubtitle": "Experienced, trained, and compassionate educators",
+      "viewAllTeachers": "View All Teachers",
+      "staffBadge": "Officers & Staff",
+      "staffTitle": "Administrative & Support Team",
+      "staffSubtitle": "Committed staff managing campus and office operations",
+      "viewAllStaffs": "View All Staff"
+    },
+    "academicsPage": {
+      "levelsBadge": "Departments & Courses",
+      "levelsTitle": "Our Departments & Courses",
+      "levelsSubtitle": "Structured Quran and Islamic studies programs for learners of all ages",
+      "coCurricularBadge": "Teaching & Co-Curricular",
+      "coCurricularTitle": "Teaching Methodology & Co-Curricular Activities",
+      "syllabusBadge": "Curriculum",
+      "syllabusTitle": "Course & Year-Wise Syllabus",
+      "syllabusEmpty": "No syllabus files have been uploaded yet.",
+      "downloadSyllabus": "Download Syllabus",
+      "teachersBadge": "Faculty",
+      "teachersTitle": "Our Experienced Teachers",
+      "routineBadge": "Routines & Results",
+      "routineTitle": "Exam Routines & Online Results",
+      "routineSubtitle": "Check course-wise examination schedules and student results online.",
+      "examRoutineBtn": "View Exam Routine",
+      "resultsPortalBtn": "Check Online Results",
+      "examRoutinePageTitle": "Examination Routine",
+      "examRoutinePageSubtitle": "View and print upcoming examination schedules",
+      "selectExam": "Select Examination",
+      "selectDivision": "Course / Department",
+      "allDivisions": "All Courses",
+      "printRoutine": "Print Routine",
+      "noRoutine": "No exam routine found for the selected criteria."
+    },
+    "hostelPage": {
+      "badge": "Campus & Residential Care",
+      "title": "Residential Overview & Environment",
+      "subtitle": "A safe, hygienic, and disciplined environment for students",
+      "visitingHours": "Visiting Hours: Asr to Maghrib only",
+      "rulesBadge": "Residential Rules",
+      "rulesTitle": "Guidelines for Students & Guardians",
+      "rulesSubtitle": "Essential rules for maintaining discipline and harmony"
+    },
+    "fatwaPage": {
+      "badge": "Islamic Jurisprudence Reference & Fatwa Service",
+      "title": "Fatwa & Mas'alah Inquiry",
+      "subtitle": "Search everyday Islamic rulings supported by authentic Fiqh and Hadith references.",
+      "disclaimerTitle": "Important Disclaimer",
+      "disclaimerText": "This Fatwa assistant is intended for educational and introductory reference. For complex or personal Shar'i matters, please always consult a qualified Mufti directly.",
+      "sourcesTitle": "Trusted Reference Sources",
+      "searchPlaceholder": "Enter your Islamic question (e.g., When is Sajdah Sahw required in prayer?)",
+      "askBtn": "Ask Question",
+      "searching": "Searching authentic references...",
+      "examplesTitle": "Popular Questions",
+      "answerTitle": "Shar'i Answer & Evidence",
+      "referencesTitle": "References",
+      "copyAnswer": "Copy Answer",
+      "newQuestion": "Ask Another Question",
+      "errorMsg": "Unable to fetch an answer right now. Please try again."
+    },
+    "parentFeedback": {
+      "badge": "Guardian Feedback & Suggestions",
+      "title": "Guardian Feedback & Suggestion Box",
+      "subtitle": "Your valuable feedback, suggestions, or concerns help us continually improve our educational quality.",
+      "guardianName": "Guardian's Name",
+      "phone": "Mobile Number",
+      "studentName": "Student's Name",
+      "studentId": "Admission No / ID (Optional)",
+      "category": "Feedback Category",
+      "subject": "Subject",
+      "message": "Detailed Message",
+      "submitBtn": "Submit Feedback",
+      "submitting": "Submitting...",
+      "successTitle": "Your feedback has been submitted successfully!",
+      "successMsg": "Our administration will review your message with priority. Thank you.",
+      "resetBtn": "Submit Another Feedback"
+    },
+    "privacyPolicy": {
+      "badge": "Official Privacy Policy",
+      "title": "Privacy Policy — {{name.en}}",
+      "lastUpdated": "Effective / Last Updated: December 2026",
+      "websiteLabel": "Website:",
+      "sections": [
+        {
+          "title": "1. Introduction",
+          "body": "{{name.fullEn}} operates the website {{contacts.domain}} and its official mobile portal. We are committed to protecting the privacy and security of students, guardians, teachers, and staff. This Privacy Policy explains what data we collect, how we use it, and how you can manage or delete your account data."
+        },
+        {
+          "title": "2. Information We Collect",
+          "body": "We collect account login credentials (name, email/portal ID, encrypted password, session cookies), academic and admission records (attendance, exam results, fee records), inquiry submissions, and one-time foreground GPS coordinates strictly when authorized teachers or staff mark campus attendance."
+        },
+        {
+          "title": "3. GPS Location Data Usage",
+          "body": "Foreground location access is requested solely for verifying physical campus attendance by authenticated teachers and staff. We never collect background location data or share location data with third parties or advertisers. Students and guardians are not required to share GPS location."
+        },
+        {
+          "title": "4. How We Use Your Data",
+          "body": "Data is used strictly for role-based authentication, publishing official notices, exam results, attendance tracking, processing admissions, and maintaining portal security. We never display third-party ads or sell personal data."
+        },
+        {
+          "title": "5. Data Security & Retention",
+          "body": "All traffic is encrypted via HTTPS/TLS, passwords use one-way cryptographic hashing, and dashboard access is protected by server-side session and role-permission checks."
+        },
+        {
+          "title": "6. Your Rights & Account Deletion",
+          "body": "You may request access to, correction of, or deletion of your portal account and associated personal data at any time."
+        },
+        {
+          "title": "7. Contact Us",
+          "body": "If you have questions regarding this Privacy Policy, please contact our Ishwarganj Branch office."
+        }
+      ],
+      "deleteCta": "Request Account / Data Deletion",
+      "institutionLabel": "Institution",
+      "contactsLabel": "Official Contacts"
+    },
+    "deleteAccount": {
+      "badge": "Account & Data Deletion",
+      "title": "Delete Your Portal Account",
+      "subtitle": "Use this page to request deletion of your {{name.fullEn}} web portal or app account and associated personal data.",
+      "deletedTitle": "Data That Will Be Deleted",
+      "deletedItems": [
+        "Portal login credentials (email/ID and password hash)",
+        "Active authentication sessions and tokens",
+        "Uploaded profile photo and account preferences",
+        "Optional portal contact preferences no longer needed"
+      ],
+      "retainedTitle": "Retained Institutional Records",
+      "retainedBody": "As an educational institution, official academic transcripts, examination registers, and audited fee vouchers may be retained in institutional archives as required by educational and financial regulations.",
+      "processingTime": "Processing time: 7–14 working days after identity verification.",
+      "formTitle": "Submit a Deletion Request",
+      "formDesc": "Fill out the form below to send a pre-formatted deletion request directly to our office via Email or WhatsApp.",
+      "directTitle": "Direct Office Contact",
+      "directDesc": "You may also contact our office directly from your registered email or phone number:",
+      "privacyLink": "Read Privacy Policy",
+      "form": {
+        "fullName": "Full Name",
+        "fullNamePh": "Enter your full name",
+        "accountRole": "Account Role",
+        "roles": {
+          "student": "Student",
+          "parent": "Parent / Guardian",
+          "teacher": "Teacher",
+          "staff": "Officer / Staff"
+        },
+        "identifier": "Email or Portal ID",
+        "identifierPh": "e.g., name@email.com or Admission No",
+        "phone": "Registered Mobile Number",
+        "phonePh": "01XXX-XXXXXX",
+        "reason": "Reason (Optional)",
+        "reasonPh": "Briefly state the reason for deletion...",
+        "confirmText": "I confirm that I want to permanently request deletion of this portal account.",
+        "sendEmailBtn": "Send via Email",
+        "sendWhatsappBtn": "Send via WhatsApp",
+        "copyBtn": "Copy Request",
+        "errorRequired": "Please fill in your name, email/ID, mobile number, and check confirmation."
+      }
     }
   }
 }

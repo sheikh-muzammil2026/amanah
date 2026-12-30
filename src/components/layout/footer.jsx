@@ -30,43 +30,38 @@ function EightPointStarIcon({ className = "w-4 h-4" }) {
 }
 
 export default function Footer() {
-  const { language } = useLanguage();
+  const { language, dir, t } = useLanguage();
   const maktabFooter = siteConfig.maktab.footer;
 
-  const labels = {
-    bn: {
-      colSitemap: "সাইটম্যাপ",
-      colImportant: "গুরুত্বপূর্ণ লিংক",
-      colContact: "যোগাযোগ করুন",
-      address: siteConfig.address.bn,
-      officeHours: siteConfig.officeHours.bn,
-      privacyLabel: "গোপনীয়তা নীতিমালা",
-      deleteAccountLabel: "অ্যাকাউন্ট ডিলিট",
-    },
-    en: {
-      colSitemap: "Sitemap",
-      colImportant: "Important Links",
-      colContact: "Contact Info",
-      address: siteConfig.address.en,
-      officeHours: siteConfig.officeHours.en,
-      privacyLabel: "Privacy Policy",
-      deleteAccountLabel: "Delete Account",
-    },
-    ar: {
-      colSitemap: "خريطة الموقع",
-      colImportant: "روابط هامة",
-      colContact: "تواصل معنا",
-      address: siteConfig.address.ar,
-      officeHours: siteConfig.officeHours.ar,
-      privacyLabel: "سياسة الخصوصية",
-      deleteAccountLabel: "حذف الحساب",
-    },
-  };
+  const sitemapLinks = [
+    { name: t("footer.sitemap.home"), href: "/" },
+    { name: t("footer.sitemap.our_story"), href: "/our-story" },
+    { name: t("footer.sitemap.teachers"), href: "/meet-our-teachers" },
+    { name: t("footer.sitemap.board"), href: "/board-of-directors" },
+    { name: t("footer.sitemap.gallery"), href: "/gallery" },
+    { name: t("footer.sitemap.contact"), href: "/contact-us" },
+  ];
 
-  const active = labels[language] || labels.bn;
+  const importantLinks = [
+    { name: t("footer.important.admission"), href: "/admission" },
+    { name: t("footer.important.class_routine"), href: "/our-classes" },
+    { name: t("footer.important.notice"), href: "/notice" },
+    { name: t("footer.important.online_quran"), href: "/online-quran-lessons" },
+    { name: t("footer.important.offline_quran"), href: "/offline-quran-lessons" },
+    {
+      name: t("footer.important.application_form"),
+      href: "/admission/form",
+      highlight: true,
+    },
+  ];
+
+  const footerBadge = t("footer.badge");
 
   return (
-    <footer className="as-foot as-light print:hidden text-white/80 pb-20 md:pb-0">
+    <footer
+      dir={dir}
+      className="as-foot as-light print:hidden text-white/80 pb-20 md:pb-0"
+    >
       {/* Top Antique Gold Hairline */}
       <div className="h-[2px] w-full bg-gradient-to-r from-transparent via-[#C79A3E] to-transparent" />
 
@@ -80,7 +75,7 @@ export default function Footer() {
                 <div className="relative w-full h-full rounded-full overflow-hidden">
                   <Image
                     src={siteConfig.assets.logo}
-                    alt={`${siteConfig.name.en} Logo`}
+                    alt={`${t("common.brandName")} Logo`}
                     fill
                     sizes="52px"
                     className="object-cover scale-[1.08] rounded-full"
@@ -89,23 +84,23 @@ export default function Footer() {
               </div>
               <div className="flex flex-col">
                 <span className="as-disp font-bold text-xl text-white tracking-wide leading-tight">
-                  {siteConfig.name.bn}
+                  {t("common.brandName")}
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#E6C97F] mt-1">
-                  {siteConfig.name.en} · {siteConfig.name.branchBn}
+                <span className="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#E6C97F] mt-1">
+                  {t("common.branchName")}
                 </span>
               </div>
             </Link>
 
-            {maktabFooter.badge && (
+            {footerBadge && (
               <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.06] border border-[#E6C97F]/35 text-xs sm:text-[13px] font-semibold text-[#F6E3AE]">
                 <EightPointStarIcon className="w-4 h-4 text-[#E6C97F] shrink-0" />
-                <span>{maktabFooter.badge}</span>
+                <span>{footerBadge}</span>
               </div>
             )}
 
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
-              {maktabFooter.description}
+              {t("footer.description")}
             </p>
 
             {/* Social Media Icons */}
@@ -133,7 +128,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-10 h-10 rounded-xl bg-white/[0.06] border border-[#E6C97F]/25 text-[#E6C97F] hover:bg-[#C79A3E] hover:text-[#081B33] hover:border-[#C79A3E] flex items-center justify-center transition-all duration-300 hover:-translate-y-0.5 text-lg cursor-pointer"
-                title="Website"
+                title={t("common.website")}
               >
                 <RiGlobalFill />
               </a>
@@ -143,10 +138,10 @@ export default function Footer() {
           {/* 2. Sitemap Links (2 Cols) */}
           <div className="lg:col-span-2">
             <h3 className="as-disp text-base font-bold text-white border-b border-[#E6C97F]/25 pb-3 mb-5">
-              {active.colSitemap}
+              {t("footer.colSitemap")}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {maktabFooter.sitemapLinks.map((item) => (
+              {sitemapLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -163,10 +158,10 @@ export default function Footer() {
           {/* 3. Important Links (3 Cols) */}
           <div className="lg:col-span-3">
             <h3 className="as-disp text-base font-bold text-white border-b border-[#E6C97F]/25 pb-3 mb-5">
-              {active.colImportant}
+              {t("footer.colImportant")}
             </h3>
             <ul className="space-y-2.5 text-sm">
-              {maktabFooter.importantLinks.map((item) => (
+              {importantLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
@@ -191,20 +186,20 @@ export default function Footer() {
           {/* 4. Contact & Office Hours (3 Cols) */}
           <div className="lg:col-span-3">
             <h3 className="as-disp text-base font-bold text-white border-b border-[#E6C97F]/25 pb-3 mb-5">
-              {active.colContact}
+              {t("footer.colContact")}
             </h3>
             <ul className="space-y-3.5 text-sm text-white/80">
               <li className="flex items-start gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#E6C97F]/12 border border-[#E6C97F]/25 flex items-center justify-center text-[#E6C97F] flex-shrink-0 mt-0.5">
                   <MapPin className="w-4 h-4" />
                 </div>
-                <span className="leading-relaxed">{active.address}</span>
+                <span className="leading-relaxed">{t("common.address")}</span>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#E6C97F]/12 border border-[#E6C97F]/25 flex items-center justify-center text-[#E6C97F] flex-shrink-0">
                   <Phone className="w-4 h-4" />
                 </div>
-                <span>{siteConfig.contacts.primaryPhoneBn}</span>
+                <span dir="ltr">{t("common.phoneDisplay")}</span>
               </li>
               <li className="flex items-center gap-3">
                 <div className="w-9 h-9 rounded-xl bg-[#E6C97F]/12 border border-[#E6C97F]/25 flex items-center justify-center text-[#E6C97F] flex-shrink-0">
@@ -224,7 +219,7 @@ export default function Footer() {
                 <div className="w-9 h-9 rounded-xl bg-[#E6C97F]/12 border border-[#E6C97F]/25 flex items-center justify-center text-[#E6C97F] flex-shrink-0 mt-0.5">
                   <Clock className="w-4 h-4" />
                 </div>
-                <span className="leading-relaxed">{active.officeHours}</span>
+                <span className="leading-relaxed">{t("common.officeHours")}</span>
               </li>
             </ul>
           </div>
@@ -241,22 +236,22 @@ export default function Footer() {
               {maktabFooter.bannerBismillah}
             </p>
             <p className="text-xs sm:text-sm text-white/80 mt-1">
-              {siteConfig.name.fullBn}
-              {maktabFooter.badge ? ` — ${maktabFooter.badge}` : ""}
+              {t("common.brandFull")}
+              {footerBadge ? ` — ${footerBadge}` : ""}
             </p>
           </div>
           <Link href={maktabFooter.bannerHref} className="as-btn-gold shrink-0">
-            <span>{maktabFooter.bannerCta}</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{t("footer.bannerCta")}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </Link>
         </div>
       </div>
 
       {/* Bottom Copyright & MTM Tech BD Credit Bar */}
       <div className="relative z-10 bg-[#051224]/90 border-t border-[#E6C97F]/15 text-xs py-5 px-4">
-        <div className="as-container flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
+        <div className="as-container flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-start">
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2.5 text-white/75 font-medium">
-            <span>{maktabFooter.copyright}</span>
+            <span>{t("footer.copyright")}</span>
             <span className="hidden sm:inline text-[#E6C97F]/45">•</span>
             <span>
               {siteConfig.developer.creditText[language] ||
@@ -276,14 +271,14 @@ export default function Footer() {
               href="/privacy-policy"
               className="text-white/75 hover:text-[#E6C97F] hover:underline transition-colors"
             >
-              {active.privacyLabel}
+              {t("footer.privacyLabel")}
             </Link>
             <span className="text-[#E6C97F]/40">|</span>
             <Link
               href="/delete-account"
               className="text-white/75 hover:text-[#E6C97F] hover:underline transition-colors"
             >
-              {active.deleteAccountLabel}
+              {t("footer.deleteAccountLabel")}
             </Link>
           </span>
         </div>

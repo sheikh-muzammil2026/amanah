@@ -274,7 +274,7 @@ export default function BottomNavbar() {
                       {getRoleDisplayName(userRole)}
                     </p>
                     <p className="text-sm font-semibold truncate max-w-[150px]">
-                      {userName || "Account"}
+                      {userName || t("common.account")}
                     </p>
                   </div>
                 </div>

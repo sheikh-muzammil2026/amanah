@@ -97,9 +97,9 @@
   --as-line: rgba(19, 35, 59, 0.10);
   --as-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --as-shadow: 0 30px 70px -30px rgba(8, 27, 51, 0.45);
-  --as-disp: var(--font-noto-serif-bn), "Noto Serif Bengali", var(--font-hind-siliguri), "Hind Siliguri", serif;
-  --as-body: var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
-  --as-ar: var(--font-amiri), "Amiri", serif;
+  --as-disp: var(--font-family-bn), var(--font-noto-serif-bn), "Noto Serif Bengali", serif;
+  --as-body: var(--font-family-bn), var(--font-hind-siliguri), "Hind Siliguri", sans-serif;
+  --as-ar: var(--font-amiri), "Amiri", "Noto Sans Arabic", serif;
   --as-pat: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23E6C97F' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Cpath d='M0 0l19 19M80 0L61 19M0 80l19-19M80 80L61 61M40 0v15M40 65v15M0 40h15M65 40h15'/%3E%3Crect x='-6' y='-6' width='12' height='12' transform='rotate(45 0 0)'/%3E%3Crect x='74' y='-6' width='12' height='12' transform='rotate(45 80 0)'/%3E%3Crect x='-6' y='74' width='12' height='12' transform='rotate(45 0 80)'/%3E%3Crect x='74' y='74' width='12' height='12' transform='rotate(45 80 80)'/%3E%3C/g%3E%3C/svg%3E");
   --as-patd: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%239C7426' stroke-width='1'%3E%3Crect x='25' y='25' width='30' height='30'/%3E%3Crect x='25' y='25' width='30' height='30' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='8'/%3E%3Cpath d='M0 0l19 19M80 0L61 19M0 80l19-19M80 80L61 61M40 0v15M40 65v15M0 40h15M65 40h15'/%3E%3C/g%3E%3C/svg%3E");
 }
@@ -1009,7 +1009,7 @@ html[lang="bn"] .maktab-public textarea,
 html[lang="bn"] .maktab-public select,
 html[lang="bn"] .maktab-public small,
 html[lang="bn"] .maktab-public blockquote {
-  font-family: var(--as-body);
+  font-family: var(--font-family-bn);
 }
 
 html[lang="bn"] .maktab-public h1,
@@ -1021,7 +1021,47 @@ html[lang="bn"] .maktab-public .as-disp,
 .maktab-public h2,
 .maktab-public h3,
 .maktab-public .as-disp {
-  font-family: var(--as-disp);
+  font-family: var(--font-family-bn);
+}
+
+html[lang="en"] .maktab-public,
+html[lang="en"] .maktab-public h1,
+html[lang="en"] .maktab-public h2,
+html[lang="en"] .maktab-public h3,
+html[lang="en"] .maktab-public h4,
+html[lang="en"] .maktab-public .as-disp,
+html[lang="en"] .maktab-public p,
+html[lang="en"] .maktab-public span,
+html[lang="en"] .maktab-public a,
+html[lang="en"] .maktab-public button,
+html[lang="en"] .maktab-public li,
+html[lang="en"] .maktab-public label,
+html[lang="en"] .maktab-public input,
+html[lang="en"] .maktab-public textarea,
+html[lang="en"] .maktab-public select,
+html[lang="en"] .maktab-public small,
+html[lang="en"] .maktab-public blockquote {
+  font-family: var(--font-family-en);
+}
+
+html[lang="ar"] .maktab-public,
+html[lang="ar"] .maktab-public h1,
+html[lang="ar"] .maktab-public h2,
+html[lang="ar"] .maktab-public h3,
+html[lang="ar"] .maktab-public h4,
+html[lang="ar"] .maktab-public .as-disp,
+html[lang="ar"] .maktab-public p,
+html[lang="ar"] .maktab-public span,
+html[lang="ar"] .maktab-public a,
+html[lang="ar"] .maktab-public button,
+html[lang="ar"] .maktab-public li,
+html[lang="ar"] .maktab-public label,
+html[lang="ar"] .maktab-public input,
+html[lang="ar"] .maktab-public textarea,
+html[lang="ar"] .maktab-public select,
+html[lang="ar"] .maktab-public small,
+html[lang="ar"] .maktab-public blockquote {
+  font-family: var(--font-family-ar);
 }
 
 html[lang="bn"] .maktab-public .as-arabic,
@@ -1593,7 +1633,7 @@ html[lang="bn"] .maktab-public .as-arabic,
 /* Checklist Circle Check */
 .as-check-item {
   position: relative;
-  padding-left: 32px;
+  padding-inline-start: 32px;
   color: var(--as-ink);
   font-weight: 500;
 }
@@ -1601,7 +1641,7 @@ html[lang="bn"] .maktab-public .as-arabic,
 .as-check-item::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 3px;
   width: 21px;
   height: 21px;

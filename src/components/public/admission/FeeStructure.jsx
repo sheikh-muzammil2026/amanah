@@ -1,114 +1,121 @@
-import { AlertCircle, Banknote, Receipt, Table2 } from "lucide-react";
-import siteConfig from "@/config/siteConfig";
+"use client";
+
+import { AlertCircle, Banknote, BookOpen, Clock, Table2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  MAKTAB_DEPARTMENTS,
+  MAKTAB_BATCH_COLUMNS,
+  MAKTAB_YEAR_LEVELS,
+} from "@/components/dashboard/shared/admission/maktabAdmissionSchema";
 
 export default function FeeStructure() {
-  const { feeStructure } = siteConfig.prospectus;
+  const { t, dir } = useLanguage();
+  const coursesMap = t("pages.admissionForm.courses");
+  const batchesMap = t("pages.admissionForm.batches");
+  const yearLevelsMap = t("pages.admissionForm.yearLevels");
+  const rawTerms = t("pages.admissionForm.p2.terms");
+  const terms = Array.isArray(rawTerms) ? rawTerms : [];
+
+  const trCourse = (label) =>
+    coursesMap && typeof coursesMap === "object" && coursesMap[label]
+      ? coursesMap[label]
+      : label;
+  const trBatch = (slot) =>
+    batchesMap && typeof batchesMap === "object" && batchesMap[slot]
+      ? batchesMap[slot]
+      : slot;
+  const trYear = (yr) =>
+    yearLevelsMap && typeof yearLevelsMap === "object" && yearLevelsMap[yr]
+      ? yearLevelsMap[yr]
+      : yr;
 
   return (
-    <div className="site-container">
-      {/* Section Heading */}
+    <div dir={dir} className="site-container space-y-8">
       <div className="text-center mb-10 sm:mb-12">
         <span className="badge-accent mb-3">
           <Table2 className="w-3.5 h-3.5" />
-          <span>{feeStructure.subtitleEn}</span>
+          <span>{t("pages.admissionOverview.feesBadge")}</span>
         </span>
         <h2 className="heading-primary dark:text-accent-soft">
-          {feeStructure.titleBn}
+          {t("pages.admissionOverview.feesTitle")}
         </h2>
-        <div className="w-24 h-1 bg-accent mx-auto mt-4 rounded-full relative">
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
-        </div>
+        <p className="text-sm text-text-muted mt-2 max-w-2xl mx-auto">
+          {t("pages.admissionOverview.feesSubtitle")}
+        </p>
       </div>
 
-      {/* Responsive Horizontally Scrollable Fee Table */}
-      <div className="bg-surface-card border border-border-soft rounded-2xl shadow-sm overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[740px] border-collapse text-sm">
-            <thead>
-              <tr className="bg-primary text-white">
-                {feeStructure.headers.map((header, idx) => (
-                  <th
-                    key={header}
-                    className={`px-4 py-3.5 font-bold whitespace-nowrap border-b border-primary-dark/40 ${
-                      idx <= 1 ? "text-left" : "text-center"
-                    }`}
-                  >
-                    {header}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-border-soft/40">
-              {feeStructure.rows.map((row) => (
-                <tr
-                  key={row.className}
-                  className="odd:bg-surface-card even:bg-surface-subtle hover:bg-surface-tint/60 transition-colors"
-                >
-                  <td className="px-4 py-3 font-extrabold text-primary dark:text-accent-soft whitespace-nowrap">
-                    {row.className}
-                  </td>
-                  <td className="px-4 py-3 text-text-body font-medium whitespace-nowrap">
-                    {row.age}
-                  </td>
-                  <td className="px-4 py-3 text-center text-text-body font-semibold whitespace-nowrap">
-                    {row.sessionNew}
-                  </td>
-                  <td className="px-4 py-3 text-center text-text-muted font-medium whitespace-nowrap">
-                    {row.sessionOld}
-                  </td>
-                  <td className="px-4 py-3 text-center text-text-body font-semibold whitespace-nowrap">
-                    {row.monthlyNew}
-                  </td>
-                  <td className="px-4 py-3 text-center font-extrabold text-primary dark:text-accent-soft bg-surface-tint/40 whitespace-nowrap">
-                    {row.totalNew}
-                  </td>
-                  <td className="px-4 py-3 text-center font-bold text-text-body whitespace-nowrap">
-                    {row.totalOld}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      {/* Courses & Year Levels Overview */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {MAKTAB_DEPARTMENTS.map((dept) => {
+          const batchCol = MAKTAB_BATCH_COLUMNS.find((c) => c.label === dept.label);
+          return (
+            <div
+              key={dept.id}
+              className="bg-surface-card border border-border-soft rounded-2xl p-5 shadow-2xs space-y-3"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="w-9 h-9 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary shrink-0">
+                  <BookOpen className="w-4 h-4" />
+                </span>
+                <h3 className="text-sm sm:text-base font-extrabold text-primary dark:text-accent-soft leading-snug">
+                  {trCourse(dept.label)}
+                </h3>
+              </div>
 
-      {/* Additional Fees Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
-        {feeStructure.additionalFees.map((fee) => (
-          <div
-            key={fee.label}
-            className="bg-surface-card border border-border-soft rounded-xl p-4 shadow-2xs flex items-center justify-between gap-3"
-          >
-            <div className="flex items-center gap-2.5 min-w-0">
-              <span className="w-9 h-9 rounded-lg bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft shrink-0">
-                <Receipt className="w-4 h-4" />
-              </span>
-              <span className="text-xs sm:text-sm font-bold text-text-body leading-snug">
-                {fee.label}
-              </span>
+              {batchCol && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {batchCol.slots.map((slot) => (
+                    <span
+                      key={slot}
+                      className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-subtle border border-border-soft text-[11px] font-semibold text-text-body"
+                    >
+                      <Clock className="w-3 h-3 text-accent" />
+                      <span>{trBatch(slot)}</span>
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
-            <span className="text-base sm:text-lg font-black text-primary dark:text-accent-soft whitespace-nowrap">
-              {fee.amount}
-            </span>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      {/* Late Fee Policy Notice */}
-      <div className="mt-5 rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-700/70 p-4 sm:p-5 flex items-start gap-3.5">
-        <span className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
-          <AlertCircle className="w-5 h-5" />
+      {/* 5-Year Progression Pills */}
+      <div className="bg-surface-card border border-border-soft rounded-2xl p-5 flex flex-wrap items-center justify-between gap-3">
+        <span className="text-sm font-extrabold text-primary dark:text-accent-soft">
+          {t("pages.admissionForm.p1.yearLevel")}
         </span>
-        <div>
-          <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
-            <Banknote className="w-3.5 h-3.5" />
-            <span>বেতন ও আবাসিক ফি পরিশোধের নিয়মাবলী</span>
-          </p>
-          <p className="text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-100 leading-relaxed">
-            {feeStructure.lateFeeNote}
-          </p>
+        <div className="flex flex-wrap gap-2">
+          {MAKTAB_YEAR_LEVELS.map((yr) => (
+            <span
+              key={yr}
+              className="px-3.5 py-1 rounded-full bg-surface-tint border border-border-soft text-xs font-bold text-primary dark:text-accent-soft"
+            >
+              {trYear(yr)}
+            </span>
+          ))}
         </div>
       </div>
+
+      {/* Fee Payment Policy Highlight (from Pledge terms 2-4) */}
+      {terms.length >= 4 && (
+        <div className="rounded-2xl bg-amber-50/90 dark:bg-amber-950/35 border border-amber-300 dark:border-amber-700/70 p-5 flex items-start gap-3.5">
+          <span className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-amber-900/60 text-amber-700 dark:text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+            <AlertCircle className="w-5 h-5" />
+          </span>
+          <div className="space-y-1.5">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+              <Banknote className="w-3.5 h-3.5" />
+              <span>{t("pages.admissionOverview.additionalTitle")}</span>
+            </p>
+            <ul className="space-y-1 text-xs sm:text-sm font-semibold text-amber-950 dark:text-amber-100 list-disc ps-5">
+              <li>{terms[1]}</li>
+              <li>{terms[2]}</li>
+              <li>{terms[3]}</li>
+            </ul>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

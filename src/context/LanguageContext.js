@@ -9,14 +9,21 @@ import React, {
   useState,
 } from "react";
 import bn from "../locales/bn.json";
+import en from "../locales/en.json";
+import ar from "../locales/ar.json";
 import { interpolateSiteTokens } from "@/config/siteConfig";
 
-const localeStore = { bn };
-const localeLoaders = {
-  en: () => import("../locales/en.json").then((m) => m.default || m),
-  ar: () => import("../locales/ar.json").then((m) => m.default || m),
-};
+const localeStore = { bn, en, ar };
 const resolvedValueCache = new Map();
+
+const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+const AR_DIGITS = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+const DIGIT_NORMALIZE_MAP = {
+  "০": "0", "১": "1", "২": "2", "৩": "3", "৪": "4",
+  "৫": "5", "৬": "6", "৭": "7", "৮": "8", "৯": "9",
+  "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4",
+  "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9",
+};
 
 const LanguageContext = createContext();
 
@@ -49,54 +56,54 @@ function lookupRawTranslation(dict, keys) {
   return val;
 }
 
-async function loadLocaleDict(lang) {
-  if (localeStore[lang] || !localeLoaders[lang]) return localeStore[lang];
-  try {
-    const mod = await localeLoaders[lang]();
-    localeStore[lang] = mod;
-    return mod;
-  } catch (err) {
-    console.error(`Failed to load locale "${lang}":`, err);
-    return null;
+export function formatDigitsForLanguage(value, lang = "bn") {
+  if (value === null || value === undefined) return "";
+  const western = String(value).replace(
+    /[০-৯٠-٩]/g,
+    (ch) => DIGIT_NORMALIZE_MAP[ch] || ch,
+  );
+  if (lang === "bn") {
+    return western.replace(/\d/g, (d) => BN_DIGITS[Number(d)] || d);
   }
+  if (lang === "ar") {
+    return western.replace(/\d/g, (d) => AR_DIGITS[Number(d)] || d);
+  }
+  return western;
 }
 
 export const LanguageProvider = ({ children }) => {
   const [language, setLanguageState] = useState("bn");
-  const [loadedLocalesVersion, setLoadedLocalesVersion] = useState(0);
 
-  // Load saved language preference on mount (default Bengali)
+  // Load saved language preference after hydration (avoids SSR mismatch)
   useEffect(() => {
-    const storedLang = localStorage.getItem("lang");
+    let storedLang = null;
+    try {
+      storedLang = window.localStorage.getItem("lang");
+    } catch {
+      storedLang = null;
+    }
     if (storedLang && storedLang !== "bn" && ["en", "ar"].includes(storedLang)) {
-      let active = true;
-      loadLocaleDict(storedLang).then(() => {
-        if (active) {
-          setLoadedLocalesVersion((v) => v + 1);
-          setLanguageState(storedLang);
-        }
-      });
-      return () => {
-        active = false;
-      };
+      const timer = setTimeout(() => {
+        setLanguageState(storedLang);
+      }, 0);
+      return () => clearTimeout(timer);
     }
   }, []);
 
   const setLanguage = useCallback((lang) => {
     if (["en", "bn", "ar"].includes(lang)) {
-      localStorage.setItem("lang", lang);
-      if (localeStore[lang]) {
-        setLanguageState(lang);
-      } else {
-        loadLocaleDict(lang).then(() => {
-          setLoadedLocalesVersion((v) => v + 1);
-          setLanguageState(lang);
-        });
+      try {
+        window.localStorage.setItem("lang", lang);
+      } catch {
+        // Ignore storage errors in restricted environments
       }
+      setLanguageState(lang);
     }
   }, []);
 
   const dir = language === "ar" ? "rtl" : "ltr";
+  const dateLocale =
+    language === "en" ? "en-US" : language === "ar" ? "ar-EG" : "bn-BD";
 
   useEffect(() => {
     const root = document.documentElement;
@@ -108,7 +115,7 @@ export const LanguageProvider = ({ children }) => {
     (key, params = null) => {
       if (!key) return "";
       const activeDict = localeStore[language] || localeStore.bn;
-      const cacheKey = `${language}:${loadedLocalesVersion}:${key}`;
+      const cacheKey = `${language}:${key}`;
 
       let resolved = resolvedValueCache.get(cacheKey);
       if (resolved === undefined) {
@@ -128,12 +135,17 @@ export const LanguageProvider = ({ children }) => {
           : `{${p}}`,
       );
     },
-    [language, loadedLocalesVersion],
+    [language],
+  );
+
+  const formatNumber = useCallback(
+    (value) => formatDigitsForLanguage(value, language),
+    [language],
   );
 
   const contextValue = useMemo(
-    () => ({ language, setLanguage, dir, t }),
-    [language, setLanguage, dir, t],
+    () => ({ language, setLanguage, dir, dateLocale, t, formatNumber }),
+    [language, setLanguage, dir, dateLocale, t, formatNumber],
   );
 
   return (

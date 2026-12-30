@@ -1,13 +1,13 @@
+"use client";
+
 import React from "react";
 import siteConfig from "@/config/siteConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function WhatsAppButton() {
+  const { t } = useLanguage();
   const phoneNumber = siteConfig.contacts.whatsappRaw;
-
-  const message = encodeURIComponent(
-    `${siteConfig.idCard.whatsappDefaultMessage} (${siteConfig.name.fullBn})`
-  );
-
+  const message = encodeURIComponent(t("widgets.whatsappMessage"));
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${message}`;
 
   return (
@@ -15,7 +15,7 @@ export default function WhatsAppButton() {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label={`Contact ${siteConfig.name.fullEn} on WhatsApp`}
+      aria-label={t("widgets.whatsappAria")}
       className="fixed bottom-20 md:bottom-6 right-2 z-50 bg-whatsapp p-3.5 rounded-full shadow-lg hover:bg-whatsapp-hover hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center group print:hidden"
     >
       <svg

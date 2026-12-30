@@ -5,7 +5,7 @@ import { Globe, ChevronDown, Check } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function LanguageSwitcher({ variant = "dashboard" }) {
-  const { language, setLanguage } = useLanguage();
+  const { language, setLanguage, t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef(null);
 
@@ -66,7 +66,7 @@ export default function LanguageSwitcher({ variant = "dashboard" }) {
         className={`inline-flex items-center gap-1.5 px-3 py-1.5 sm:py-2 border text-xs font-bold transition-colors duration-200 focus:outline-none cursor-pointer ${buttonClasses}`}
         aria-expanded={isOpen}
         aria-haspopup="true"
-        aria-label="ভাষা পরিবর্তন করুন / Change language"
+        aria-label={t("widgets.languageAria")}
       >
         <Globe className={globeClasses} />
         <span className="leading-none">{activeLang.short}</span>

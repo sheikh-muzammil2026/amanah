@@ -35,6 +35,7 @@ export const siteConfig = {
     fullAr: "مكتب ما بعد المدرسة — فرع إيشوارغنج",
     headerBn: "আফটার স্কুল মাকতাব",
     headerEn: "After School Maktab",
+    headerAr: "مكتب ما بعد المدرسة",
     upperEn: "AFTER SCHOOL MAKTAB – ISHWARGANJ",
   },
 
@@ -206,12 +207,14 @@ export const siteConfig = {
     primaryPhone: "01602-121642, 01744-652513",
     primaryPhoneIntl: "+8801602-121642, +8801744-652513",
     primaryPhoneBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    primaryPhoneAr: "٠١٦٠٢-١٢١٦٤٢، ٠١٧٤٤-٦٥٢٥١٣",
     officePhone: "01602-121642, 01744-652513",
     officePhoneBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    officePhoneAr: "٠١٦٠٢-١٢١٦٤٢، ٠١٧٤٤-٦٥٢٥١٣",
     whatsapp: "01602-121642",
     whatsappRaw: "8801602121642",
     whatsappBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
-    email: "[ইশ্বরগঞ্জ শাখার ইমেইল বসান]",
+    email: "ishwarganj@afterschoolmaktab.com",
     emailHref: "mailto:ishwarganj@afterschoolmaktab.com",
     website: "https://afterschoolmaktab-ishwarganj.com",
     domain: "afterschoolmaktab-ishwarganj.com",
@@ -420,11 +423,19 @@ export const siteConfig = {
       "কার্ডটি হারানো অবস্থায় পাওয়া গেলে অনুগ্রহ করে আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা অফিসে জমা দিন অথবা নিচের নম্বরে যোগাযোগ করুন।",
     whatsappDefaultMessage:
       "আসসালামু আলাইকুম, আমি আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা সম্পর্কে জানতে চাই।",
+    whatsappDefaultMessageEn:
+      "Assalamu Alaikum, I would like to know more about After School Maktab – Ishwarganj Branch.",
+    whatsappDefaultMessageAr:
+      "السلام عليكم، أود معرفة المزيد عن مكتب ما بعد المدرسة — فرع إيشوارغنج.",
   },
 
   assistant: {
     chatbotWelcomeBn:
       "আস-সালামু আলাইকুম! আমি আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখার এআই সহকারী। ভর্তি, ক্লাসের সময়সূচি, সিলেবাস বা নোটিশ সম্পর্কে যেকোনো প্রশ্ন করুন।",
+    chatbotWelcomeEn:
+      "Assalamu Alaikum! I am the AI assistant of After School Maktab – Ishwarganj Branch. Ask me anything about admission, class schedule, syllabus, or notices.",
+    chatbotWelcomeAr:
+      "السلام عليكم! أنا المساعد الذكي لمكتب ما بعد المدرسة — فرع إيشوارغنج. اسألني أي شيء حول القبول أو مواعيد الفصول أو المنهج أو الإعلانات.",
     fatwaHeaderBadgeBn: "শরয়ী ফতোয়া অনুসন্ধান ও রেফারেন্স সেবা",
   },
 

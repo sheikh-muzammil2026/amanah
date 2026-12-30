@@ -1,36 +1,41 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Laptop, MapPin } from "lucide-react";
-import siteConfig from "@/config/siteConfig";
+import { useLanguage } from "@/context/LanguageContext";
 import { OrnamentalDivider } from "@/components/home/OrnamentalDivider";
 
 export default function ProgramsSection() {
-  const { programs } = siteConfig.maktab;
+  const { t, dir } = useLanguage();
+  const rawCards = t("home.programs.cards");
+  const cards = Array.isArray(rawCards) ? rawCards : [];
 
   return (
     <section
       id="programs"
+      dir={dir}
       className="relative py-20 sm:py-24 bg-[#FBF7EE] border-b border-[#13233B]/10 scroll-mt-24"
     >
       <div className="as-container space-y-12">
         <div className="text-center max-w-3xl mx-auto space-y-3.5">
           <div className="flex justify-center">
             <span className="as-eyebrow as-eyebrow-center">
-              {programs.eyebrow}
+              {t("home.programs.eyebrow")}
             </span>
           </div>
           <h2 className="as-heading as-disp text-3xl sm:text-4xl lg:text-[44px] font-bold text-[#13233B] leading-[1.28]">
-            {programs.headingPrefix} <em>{programs.headingAccent}</em>
+            {t("home.programs.headingPrefix")}{" "}
+            <em>{t("home.programs.headingAccent")}</em>
           </h2>
           <OrnamentalDivider center />
           <p className="text-[16px] sm:text-[17px] text-[#52607A] leading-relaxed">
-            {programs.intro}
+            {t("home.programs.intro")}
           </p>
         </div>
 
-        {/* 2 Large Image-Top Program Cards (.as-progs) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {programs.cards.map((card) => {
+          {cards.map((card) => {
             const CardIcon = card.id === "offline" ? MapPin : Laptop;
             return (
               <Link
@@ -47,14 +52,13 @@ export default function ProgramsSection() {
                     className="object-cover transition-transform duration-1000 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#081B33]/65 via-transparent to-transparent" />
-                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#081B33]/85 text-[#E6C97F] text-xs font-semibold border border-[#E6C97F]/30 backdrop-blur-xs">
+                  <span className="absolute top-4 start-4 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#081B33]/85 text-[#E6C97F] text-xs font-semibold border border-[#E6C97F]/30 backdrop-blur-xs">
                     {card.badge}
                   </span>
                 </figure>
 
                 <div className="relative px-7 sm:px-8 pb-8 flex-1 flex flex-col justify-between">
                   <div>
-                    {/* Overlapping Gold Icon Badge */}
                     <span className="relative z-10 -mt-8 w-[62px] h-[62px] rounded-[18px] bg-[#C79A3E] text-[#081B33] grid place-items-center shadow-[0_14px_30px_-12px_rgba(199,154,62,0.85)]">
                       <CardIcon className="w-6 h-6" />
                     </span>
@@ -69,8 +73,8 @@ export default function ProgramsSection() {
                   </div>
 
                   <span className="inline-flex items-center gap-2 text-[15px] font-semibold text-[#1E5A8C] group-hover:text-[#9C7426] transition-colors">
-                    <span>{programs.ctaLabel}</span>
-                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+                    <span>{t("home.programs.ctaLabel")}</span>
+                    <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5 rtl:rotate-180" />
                   </span>
                 </div>
               </Link>

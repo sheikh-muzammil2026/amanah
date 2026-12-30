@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Phone, Mail, Eye } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function StaffCard({
   staff,
@@ -10,6 +11,7 @@ export default function StaffCard({
   onSelect,
   variant = "grid", // "grid" | "marquee"
 }) {
+  const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
   const photo = staff.profileImage || staff.image;
   const isMarquee = variant === "marquee";
@@ -35,7 +37,9 @@ export default function StaffCard({
             />
           ) : (
             <div className="w-full h-full bg-primary flex flex-col items-center justify-center text-white select-none">
-              <span className="text-xs font-bold font-shalda">স্টাফ</span>
+              <span className="text-xs font-bold">
+                {t("pages.staffs.staffRole")}
+              </span>
               <span className="text-[9px] text-border-soft font-mono">
                 0{index + 1}
               </span>
@@ -66,7 +70,7 @@ export default function StaffCard({
           </div>
 
           <p className="text-xs font-semibold text-accent mt-0.5 truncate">
-            {staff.designation || staff.role || "স্টাফ"}
+            {staff.designation || staff.role || t("pages.staffs.staffRole")}
           </p>
 
           {staff.staffId && (
@@ -116,7 +120,7 @@ export default function StaffCard({
           }`}
         >
           <Eye className="w-3.5 h-3.5" />
-          <span>বিস্তারিত দেখুন</span>
+          <span>{t("common.viewDetails")}</span>
         </button>
       </div>
     </div>

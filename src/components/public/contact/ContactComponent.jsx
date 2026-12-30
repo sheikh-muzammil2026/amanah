@@ -18,8 +18,10 @@ import {
   Video,
 } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
+import { useLanguage } from "@/context/LanguageContext";
 
 export default function ContactComponent() {
+  const { t, dir } = useLanguage();
   const { donation, contact } = siteConfig.prospectus.donationAndContact;
   const [copiedKey, setCopiedKey] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -64,27 +66,24 @@ export default function ContactComponent() {
   };
 
   return (
-    <div className="site-container py-10 sm:py-14 space-y-12">
-      {/* Page Header */}
+    <div dir={dir} className="site-container py-10 sm:py-14 space-y-12">
       <div className="text-center max-w-2xl mx-auto space-y-3">
         <span className="badge-accent">
           <Phone className="w-3.5 h-3.5" />
-          <span>{contact.titleEn}</span>
+          <span>{t("pages.contactPage.badge")}</span>
         </span>
         <h1 className="heading-primary dark:text-accent-soft">
-          যোগাযোগ ও যাকাত তহবিল
+          {t("pages.contactPage.title")}
         </h1>
         <p className="text-sm text-text-muted leading-relaxed">
-          ভর্তি, আবাসন, শিক্ষা কার্যক্রম বা যাকাত/সাদাকাহ তহবিল সংক্রান্ত যেকোনো তথ্যের জন্য সরাসরি আমাদের সাথে যোগাযোগ করুন।
+          {t("pages.contactPage.subtitle")}
         </p>
         <div className="w-24 h-1 bg-accent mx-auto mt-3 rounded-full relative">
           <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
         </div>
       </div>
 
-      {/* Section 1: Official Contact Info & Feedback Form */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        {/* Left: Official Contact Information */}
         <div className="lg:col-span-5 bg-surface-card border border-border-soft p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
           <div className="flex items-center gap-3 pb-4 border-b border-border-soft/60">
             <span className="w-11 h-11 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
@@ -92,58 +91,47 @@ export default function ContactComponent() {
             </span>
             <div>
               <h2 className="text-lg sm:text-xl font-black text-primary dark:text-accent-soft">
-                {contact.titleBn}
+                {t("pages.contactPage.officialTitle")}
               </h2>
               <p className="text-xs font-semibold text-text-muted">
-                {siteConfig.name.headerBn}
+                {t("common.brandFull")}
               </p>
             </div>
           </div>
 
           <div className="space-y-3.5">
-            {/* Address */}
             <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
               <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
               <div>
                 <span className="text-xs font-bold text-text-muted block">
-                  ঠিকানা (Address)
+                  {t("common.addressLabel")}
                 </span>
                 <p className="text-sm sm:text-base font-bold text-text-body mt-0.5">
-                  {contact.addressBn}
+                  {t("common.address")}
                 </p>
               </div>
             </div>
 
-            {/* Mobile Numbers */}
             <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
               <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <span className="text-xs font-bold text-text-muted block">
-                  মোবাইল (Mobile)
+                  {t("common.phone")}
                 </span>
-                <div className="flex flex-col gap-1">
-                  {contact.phonesEn.map((phoneEn, idx) => (
-                    <a
-                      key={phoneEn}
-                      href={`tel:${phoneEn.replace(/[^0-9+]/g, "")}`}
-                      className="text-sm font-bold text-primary dark:text-accent-soft hover:underline inline-flex items-center gap-2"
-                    >
-                      <span className="font-mono">{phoneEn}</span>
-                      <span className="text-xs text-text-muted">
-                        ({contact.phonesBn[idx]})
-                      </span>
-                    </a>
-                  ))}
-                </div>
+                <p
+                  dir="ltr"
+                  className="text-sm font-bold text-primary dark:text-accent-soft"
+                >
+                  {t("common.phoneDisplay")}
+                </p>
               </div>
             </div>
 
-            {/* Website & Email */}
             <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
               <Globe className="w-5 h-5 text-accent shrink-0 mt-0.5" />
               <div className="space-y-1.5 min-w-0">
                 <span className="text-xs font-bold text-text-muted block">
-                  ওয়েবসাইট ও ই-মেইল (Website &amp; Email)
+                  {t("common.website")} &amp; {t("common.email")}
                 </span>
                 <a
                   href={contact.websiteUrl}
@@ -164,24 +152,22 @@ export default function ContactComponent() {
               </div>
             </div>
 
-            {/* Office Hours */}
             <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
               <Clock className="w-5 h-5 text-accent shrink-0 mt-0.5" />
               <div>
                 <span className="text-xs font-bold text-text-muted block">
-                  অফিস সময়সূচি
+                  {t("common.officeHoursLabel")}
                 </span>
                 <p className="text-xs sm:text-sm font-semibold text-text-body mt-0.5">
-                  {siteConfig.officeHours.bn}
+                  {t("common.officeHours")}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Social Links */}
           <div className="pt-3 border-t border-border-soft/60">
             <span className="text-xs font-bold text-text-muted block mb-2.5">
-              ফেসবুক ও ইউটিউব (Facebook &amp; YouTube)
+              {t("pages.contactPage.socialTitle")}
             </span>
             <div className="grid grid-cols-2 gap-3">
               <a
@@ -191,7 +177,7 @@ export default function ContactComponent() {
                 className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-surface-tint hover:bg-primary text-primary hover:text-white dark:text-accent-soft border border-border-soft font-bold text-xs sm:text-sm transition-colors"
               >
                 <Globe className="w-4 h-4 shrink-0" />
-                <span>Facebook: {contact.facebookLabel}</span>
+                <span>Facebook</span>
               </a>
               <a
                 href={contact.youtubeUrl}
@@ -200,13 +186,12 @@ export default function ContactComponent() {
                 className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-surface-tint hover:bg-primary text-primary hover:text-white dark:text-accent-soft border border-border-soft font-bold text-xs sm:text-sm transition-colors"
               >
                 <Video className="w-4 h-4 shrink-0" />
-                <span>YouTube: {contact.youtubeLabel}</span>
+                <span>YouTube</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Right: Complaints & Suggestions Form (#feedback) */}
         <div
           id="feedback"
           className="lg:col-span-7 bg-surface-card border border-border-soft p-6 sm:p-8 rounded-3xl shadow-sm scroll-mt-24"
@@ -217,10 +202,10 @@ export default function ContactComponent() {
             </span>
             <div>
               <h2 className="text-lg sm:text-xl font-black text-primary dark:text-accent-soft">
-                অভিযোগ ও পরামর্শ বক্স
+                {t("pages.contactPage.formTitle")}
               </h2>
               <p className="text-xs text-text-muted mt-0.5">
-                প্রতিষ্ঠানের মানোন্নয়নে আপনার যেকোনো গঠনমূলক পরামর্শ বা জিজ্ঞাসা আমাদের অবগত করুন।
+                {t("pages.contactPage.formSubtitle")}
               </p>
             </div>
           </div>
@@ -228,9 +213,7 @@ export default function ContactComponent() {
           {submitted && (
             <div className="mb-5 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-sm font-bold flex items-center gap-2.5">
               <Check className="w-4 h-4 shrink-0" />
-              <span>
-                আপনার মূল্যবান বার্তাটি সফলভাবে গৃহীত হয়েছে। জাজাকাল্লাহু খাইরান!
-              </span>
+              <span>{t("pages.contactPage.sentSuccess")}</span>
             </div>
           )}
 
@@ -238,13 +221,13 @@ export default function ContactComponent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                  আপনার নাম
+                  {t("pages.contactPage.nameLabel")}
                 </label>
                 <input
                   type="text"
                   name="name"
                   required
-                  placeholder="উদা: আবদুল্লাহ"
+                  placeholder={t("pages.contactPage.namePlaceholder")}
                   value={formData.name}
                   onChange={handleChange}
                   className="input-institutional"
@@ -252,13 +235,13 @@ export default function ContactComponent() {
               </div>
               <div>
                 <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                  মোবাইল নাম্বার
+                  {t("pages.contactPage.mobileLabel")}
                 </label>
                 <input
                   type="text"
                   name="mobile"
                   required
-                  placeholder="উদা: ০১৭XXXXXXXX"
+                  placeholder="01XXXXXXXXX"
                   value={formData.mobile}
                   onChange={handleChange}
                   className="input-institutional"
@@ -268,13 +251,13 @@ export default function ContactComponent() {
 
             <div>
               <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                বিষয়
+                {t("pages.contactPage.subjectLabel")}
               </label>
               <input
                 type="text"
                 name="subject"
                 required
-                placeholder="উদা: ভর্তি বা শিক্ষা ব্যবস্থা সংক্রান্ত জিজ্ঞাসা"
+                placeholder={t("pages.contactPage.subjectPlaceholder")}
                 value={formData.subject}
                 onChange={handleChange}
                 className="input-institutional"
@@ -283,13 +266,13 @@ export default function ContactComponent() {
 
             <div>
               <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                বিস্তারিত বিবরণ
+                {t("pages.contactPage.msgLabel")}
               </label>
               <textarea
                 name="message"
                 required
                 rows="4"
-                placeholder="আপনার বার্তাটি এখানে লিখুন..."
+                placeholder={t("pages.contactPage.msgPlaceholder")}
                 value={formData.message}
                 onChange={handleChange}
                 className="input-institutional resize-none"
@@ -297,14 +280,14 @@ export default function ContactComponent() {
             </div>
 
             <button type="submit" className="btn-primary w-full py-3.5">
-              <Send className="w-4 h-4" />
-              <span>বার্তা পাঠান</span>
+              <Send className="w-4 h-4 rtl:rotate-180" />
+              <span>{t("pages.contactPage.sendBtn")}</span>
             </button>
           </form>
         </div>
       </div>
 
-      {/* Section 2: Zakat & Sadaqah Donation Fund (#donation) */}
+      {/* Zakat & Sadaqah Donation Fund */}
       <section
         id="donation"
         className="scroll-mt-24 rounded-3xl bg-brand-gradient-dark text-white p-6 sm:p-10 shadow-xl border border-gold-accent/40 relative overflow-hidden"
@@ -319,38 +302,39 @@ export default function ContactComponent() {
               </span>
               <div>
                 <h2 className="text-xl sm:text-2xl font-black text-white">
-                  {donation.titleBn}
+                  {t("pages.contactPage.donationTitle")}
                 </h2>
                 <p className="text-xs font-semibold text-accent-soft uppercase tracking-wider">
-                  {donation.titleEn}
+                  {t("pages.contactPage.donationBadge")}
                 </p>
               </div>
             </div>
 
             <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
-              {donation.appealBn}
+              {t("pages.contactPage.donationAppeal")}
             </p>
           </div>
 
           <div className="lg:col-span-7 space-y-4">
-            {/* Bank Transfer Box */}
             <div className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5 space-y-3">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200">
                 <Landmark className="w-4 h-4 text-gold-accent" />
-                <span>ব্যাংক অ্যাকাউন্ট তথ্য (Bank Transfer)</span>
+                <span>{t("pages.contactPage.bankTitle")}</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div>
                   <span className="text-xs text-slate-300 block">
-                    Account Name
+                    {t("pages.contactPage.accountName")}
                   </span>
                   <span className="font-bold text-white">
                     {donation.accountName}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-slate-300 block">Bank</span>
+                  <span className="text-xs text-slate-300 block">
+                    {t("pages.contactPage.bankName")}
+                  </span>
                   <span className="font-bold text-white">
                     {donation.bankFull}
                   </span>
@@ -360,7 +344,7 @@ export default function ContactComponent() {
               <div className="pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="text-xs text-slate-300 block">
-                    Account No
+                    {t("pages.contactPage.accountNo")}
                   </span>
                   <span className="font-mono text-base sm:text-lg font-extrabold tracking-wider text-amber-200">
                     {donation.accountNumber}
@@ -374,19 +358,18 @@ export default function ContactComponent() {
                   {copiedKey === "bank" ? (
                     <>
                       <Check className="w-3.5 h-3.5 text-emerald-300" />
-                      <span>কপি হয়েছে</span>
+                      <span>{t("common.copied")}</span>
                     </>
                   ) : (
                     <>
                       <Copy className="w-3.5 h-3.5" />
-                      <span>নম্বর কপি করুন</span>
+                      <span>{t("common.copy")}</span>
                     </>
                   )}
                 </button>
               </div>
             </div>
 
-            {/* bKash / Nagad Box */}
             <div className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-start gap-3">
                 <span className="w-10 h-10 rounded-xl bg-accent/25 border border-accent-soft/40 flex items-center justify-center text-accent-soft shrink-0">
@@ -394,13 +377,10 @@ export default function ContactComponent() {
                 </span>
                 <div>
                   <span className="text-xs font-bold text-amber-200 block">
-                    {donation.mobileBankingLabel}
+                    {t("pages.contactPage.mobileBanking")}
                   </span>
                   <span className="font-mono text-base sm:text-lg font-extrabold text-white">
                     {donation.mobileBankingNumber}
-                  </span>
-                  <span className="text-xs text-slate-300 ml-2">
-                    ({donation.mobileBankingNumberBn})
                   </span>
                 </div>
               </div>
@@ -414,12 +394,12 @@ export default function ContactComponent() {
                 {copiedKey === "mobile" ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-300" />
-                    <span>কপি হয়েছে</span>
+                    <span>{t("common.copied")}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="w-3.5 h-3.5" />
-                    <span>কপি করুন</span>
+                    <span>{t("common.copy")}</span>
                   </>
                 )}
               </button>

@@ -1,85 +1,56 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import {
-  Award,
-  BookOpen,
-  BookOpenCheck,
-  CheckCircle2,
-  GraduationCap,
-  HeartHandshake,
-  Languages,
-  Laptop,
-  Library,
-  Mic,
-  MonitorPlay,
-  PenTool,
-} from "lucide-react";
-import siteConfig from "@/config/siteConfig";
+import { BookOpen, BookOpenCheck, CheckCircle2 } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 
-const METHODOLOGY_ICON_MAP = {
-  GraduationCap,
-  Languages,
-  MonitorPlay,
-  PenTool,
-  Laptop,
-  HeartHandshake,
-  Award,
-  Mic,
-  Library,
-};
-
-/**
- * 1. Teaching Methodology & Co-Curricular Activities (Authentic Prospectus Data)
- */
 export function CoCurricular() {
-  const { academicGroup } = siteConfig.prospectus.features;
+  const { t, dir } = useLanguage();
+  const rawCards = t("home.whyDifferent.cards");
+  const cards = Array.isArray(rawCards) ? rawCards.slice(0, 9) : [];
 
   return (
-    <div className="site-container">
+    <div dir={dir} className="site-container">
       <div className="text-center mb-10 space-y-3">
         <span className="badge-accent">
           <BookOpenCheck className="w-3.5 h-3.5" />
-          <span>{academicGroup.subtitleEn}</span>
+          <span>{t("pages.academicsPage.coCurricularBadge")}</span>
         </span>
         <h2 className="heading-primary dark:text-accent-soft">
-          পাঠদান পদ্ধতি ও সহ-শিক্ষা কার্যক্রম
+          {t("pages.academicsPage.coCurricularTitle")}
         </h2>
-        <p className="text-sm text-text-muted max-w-2xl mx-auto">
-          মানসম্মত শিক্ষাদান, নিয়মিত মূল্যায়ন এবং শিক্ষার্থীদের সুপ্ত প্রতিভা বিকাশে আমাদের বিশেষায়িত কার্যক্রম।
-        </p>
         <div className="w-24 h-1 bg-accent mx-auto mt-3 rounded-full relative">
           <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {academicGroup.items.map((item, idx) => {
-          const IconComponent =
-            METHODOLOGY_ICON_MAP[item.iconName] || BookOpenCheck;
-          return (
-            <div
-              key={idx}
-              className="flex items-start gap-3.5 p-5 rounded-2xl bg-surface-card border border-border-soft hover:border-accent shadow-2xs hover:shadow-md transition-all"
-            >
-              <span className="w-10 h-10 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft shrink-0 mt-0.5">
-                <IconComponent className="w-5 h-5" />
-              </span>
-              <p className="text-sm text-text-body font-medium leading-relaxed">
-                {item.text}
+        {cards.map((item, idx) => (
+          <div
+            key={item.number || idx}
+            className="flex items-start gap-3.5 p-5 rounded-2xl bg-surface-card border border-border-soft hover:border-accent shadow-2xs hover:shadow-md transition-all"
+          >
+            <span className="w-10 h-10 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft shrink-0 mt-0.5 font-extrabold text-xs">
+              {item.number}
+            </span>
+            <div>
+              <h3 className="text-sm font-extrabold text-primary dark:text-accent-soft">
+                {item.title}
+              </h3>
+              <p className="text-xs sm:text-sm text-text-body font-medium mt-1 leading-relaxed">
+                {item.description}
               </p>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </div>
   );
 }
 
-/**
- * 2. Live DB-Backed Class-Wise Syllabus (from GET /api/syllabus)
- */
 export function Syllabus({ initialSyllabus = null }) {
+  const { t, dir } = useLanguage();
+
   const syllabusList = useMemo(() => {
     if (Array.isArray(initialSyllabus?.data) && initialSyllabus.data.length > 0) {
       return initialSyllabus.data;
@@ -99,12 +70,13 @@ export function Syllabus({ initialSyllabus = null }) {
     return [];
   }, [initialSyllabus]);
 
-  const departments = useMemo(() => {
-    const unique = Array.from(
-      new Set(syllabusList.map((item) => item.department).filter(Boolean)),
-    );
-    return unique;
-  }, [syllabusList]);
+  const departments = useMemo(
+    () =>
+      Array.from(
+        new Set(syllabusList.map((item) => item.department).filter(Boolean)),
+      ),
+    [syllabusList],
+  );
 
   const [selectedDept, setSelectedDept] = useState("all");
 
@@ -114,18 +86,15 @@ export function Syllabus({ initialSyllabus = null }) {
   }, [syllabusList, selectedDept]);
 
   return (
-    <div className="site-container">
+    <div dir={dir} className="site-container">
       <div className="text-center mb-8 sm:mb-10 space-y-3">
         <span className="badge-accent">
           <BookOpen className="w-3.5 h-3.5" />
-          <span>Class-Wise Curriculum &amp; Subjects</span>
+          <span>{t("pages.academicsPage.syllabusBadge")}</span>
         </span>
         <h2 className="heading-primary dark:text-accent-soft">
-          শ্রেণিভিত্তিক পাঠ্যক্রম (সিলেবাস)
+          {t("pages.academicsPage.syllabusTitle")}
         </h2>
-        <p className="text-sm text-text-muted max-w-2xl mx-auto">
-          ডাটাবেজ থেকে সরাসরি সংযুক্ত প্রতিটি শ্রেণির নির্ধারিত পাঠ্যবিষয়সমূহ।
-        </p>
         <div className="w-24 h-1 bg-accent mx-auto mt-3 rounded-full relative">
           <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
         </div>
@@ -142,7 +111,7 @@ export function Syllabus({ initialSyllabus = null }) {
                 : "bg-surface-card text-text-body border-border-soft hover:bg-surface-tint"
             }`}
           >
-            সকল বিভাগ
+            {t("pages.academicsPage.allDivisions")}
           </button>
           {departments.map((dept) => (
             <button
@@ -164,7 +133,7 @@ export function Syllabus({ initialSyllabus = null }) {
       {visibleItems.length === 0 ? (
         <div className="max-w-2xl mx-auto text-center py-10 px-6 bg-surface-card rounded-2xl border border-dashed border-border-soft">
           <p className="text-sm text-text-muted font-medium">
-            শ্রেণিভিত্তিক সিলেবাস তথ্য বর্তমানে লোড করা যায়নি। অনুগ্রহ করে কিছুক্ষণ পর পুনরায় চেষ্টা করুন।
+            {t("pages.academicsPage.syllabusEmpty")}
           </p>
         </div>
       ) : (
@@ -176,7 +145,7 @@ export function Syllabus({ initialSyllabus = null }) {
             >
               <div className="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-border-soft/50">
                 <h3 className="text-base sm:text-lg font-extrabold text-primary dark:text-accent-soft">
-                  শ্রেণি: {entry.class}
+                  {entry.class}
                 </h3>
                 {entry.department && (
                   <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-surface-tint text-primary dark:text-accent-soft border border-border-soft">
@@ -199,7 +168,7 @@ export function Syllabus({ initialSyllabus = null }) {
                 </ul>
               ) : (
                 <p className="text-xs text-text-muted">
-                  কোনো বিষয় তালিকাভুক্ত নেই।
+                  {t("common.noResults")}
                 </p>
               )}
             </div>

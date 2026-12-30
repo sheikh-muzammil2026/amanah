@@ -394,7 +394,7 @@ export default function Navbar() {
             <span className="inline-flex items-center gap-2 text-white/80 min-w-0">
               <MapPin className="w-3.5 h-3.5 text-[#E6C97F] shrink-0" />
               <span className="truncate max-w-[340px] xl:max-w-[440px]">
-                {siteConfig.address.bn}
+                {t("common.address")}
               </span>
             </span>
             <a
@@ -412,11 +412,11 @@ export default function Navbar() {
           <div className="flex items-center gap-6 shrink-0">
             <span className="inline-flex items-center gap-2 text-white/80 whitespace-nowrap">
               <Clock className="w-3.5 h-3.5 text-[#E6C97F] shrink-0" />
-              <span>{siteConfig.officeHours.bn}</span>
+              <span>{t("common.officeHours")}</span>
             </span>
             <span className="inline-flex items-center gap-2 text-white/90 font-semibold whitespace-nowrap">
               <Phone className="w-3.5 h-3.5 text-[#E6C97F] shrink-0" />
-              <span>{siteConfig.contacts.primaryPhoneBn}</span>
+              <span dir="ltr">{t("common.phoneDisplay")}</span>
             </span>
           </div>
         </div>
@@ -446,10 +446,10 @@ export default function Navbar() {
             </div>
             <div className="flex flex-col leading-tight">
               <span className="as-disp text-[17px] sm:text-[21px] font-bold text-[#0E2A4A] whitespace-nowrap">
-                {siteConfig.name.bn}
+                {t("common.brandName")}
               </span>
-              <span className="text-[10px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#9C7426] mt-0.5 whitespace-nowrap">
-                {siteConfig.name.branchBn}
+              <span className="text-[10px] sm:text-[10.5px] font-semibold tracking-[0.14em] uppercase text-[#9C7426] mt-0.5 whitespace-nowrap">
+                {t("common.branchName")}
               </span>
             </div>
           </Link>

@@ -1,14 +1,11 @@
 "use client";
 
 import React from "react";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   MAKTAB_PLEDGE_TERMS,
   MAKTAB_GUARDIAN_DECLARATION,
 } from "@/components/dashboard/shared/admission/maktabAdmissionSchema";
-
-const BN_DIGITS = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
-const toBnNum = (num) =>
-  String(num).replace(/\d/g, (d) => BN_DIGITS[Number(d)] || d);
 
 export default function MaktabAdmissionPage2({
   formData,
@@ -17,15 +14,26 @@ export default function MaktabAdmissionPage2({
   officeEditable = false,
   readOnly = false,
 }) {
+  const { t, dir, formatNumber } = useLanguage();
   const officeUse = formData?.officeUse || {};
+  const rawTerms = t("pages.admissionForm.p2.terms");
+  const pledgeTerms =
+    Array.isArray(rawTerms) && rawTerms.length > 0
+      ? rawTerms
+      : MAKTAB_PLEDGE_TERMS;
+  const declarationText =
+    t("pages.admissionForm.p2.declarationText") || MAKTAB_GUARDIAN_DECLARATION;
 
   const lineInputClass =
     "w-full border-b border-slate-500 bg-transparent px-1.5 py-0.5 text-[13px] font-semibold text-slate-900 focus:outline-none focus:border-[#0E2A4A] focus:bg-[#FBF7EE]/60 print:border-slate-800 print:bg-transparent disabled:text-slate-700 disabled:cursor-default";
 
   return (
-    <section className="maktab-a4-page bg-white text-slate-900 font-bornomala p-4 sm:p-7 print:p-[8mm]">
+    <section
+      dir={dir}
+      className="maktab-a4-page bg-white text-slate-900 p-4 sm:p-7 print:p-[8mm]"
+    >
       <div className="border-2 border-[#0E2A4A] rounded-lg p-3.5 sm:p-5 print:p-4 flex flex-col justify-between space-y-5">
-        {/* ================= HEADER: অঙ্গীকার পত্র ================= */}
+        {/* HEADER */}
         <div className="text-center border-b-2 border-[#0E2A4A] pb-3 space-y-1">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-0.5">
             <span
@@ -41,22 +49,22 @@ export default function MaktabAdmissionPage2({
             </span>
           </div>
           <p className="text-xs font-bold text-[#9C7426]">
-            দারুল আরকাম ইনস্টিটিউট এর তত্ত্বাবধানে পরিচালিত — আফটার স্কুল মাকতাব
+            {t("pages.admissionForm.p2.subtitle")}
           </p>
           <div className="pt-1">
             <span className="inline-block px-6 py-1 rounded-full bg-[#0E2A4A] text-white text-sm sm:text-base font-black tracking-wide print:bg-[#0E2A4A] print:text-white">
-              অঙ্গীকার পত্র
+              {t("pages.admissionForm.p2.title")}
             </span>
           </div>
         </div>
 
-        {/* ================= 13 BULLETED TERMS & CONDITIONS ================= */}
+        {/* 13 BULLETED TERMS */}
         <div className="space-y-2">
           <ol className="space-y-1.5 text-[12.5px] sm:text-[13px] leading-[1.65] text-slate-800">
-            {MAKTAB_PLEDGE_TERMS.map((term, idx) => (
+            {pledgeTerms.map((term, idx) => (
               <li key={idx} className="flex items-start gap-2.5">
                 <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#FBF7EE] border border-[#C79A3E]/60 text-[#0E2A4A] font-black text-[11px] shrink-0 mt-0.5">
-                  {toBnNum(idx + 1)}
+                  {formatNumber(idx + 1)}
                 </span>
                 <span className="font-medium text-justify">{term}</span>
               </li>
@@ -64,13 +72,12 @@ export default function MaktabAdmissionPage2({
           </ol>
         </div>
 
-        {/* ================= GUARDIAN DECLARATION ================= */}
+        {/* GUARDIAN DECLARATION */}
         <div className="rounded-md bg-[#FBF7EE] border border-[#C79A3E]/50 p-3.5 sm:p-4 space-y-4 print:bg-slate-50 print:border-slate-400">
           <p className="text-[13px] font-bold text-slate-900 leading-[1.8] text-justify">
-            {MAKTAB_GUARDIAN_DECLARATION}
+            {declarationText}
           </p>
 
-          {/* Interactive online agreement checkbox (hidden on print) */}
           {!readOnly && (
             <label className="print:hidden flex items-start gap-2.5 text-xs sm:text-[13px] font-extrabold text-[#0E2A4A] cursor-pointer select-none bg-white border border-[#C79A3E]/50 rounded-md px-3 py-2">
               <input
@@ -82,16 +89,15 @@ export default function MaktabAdmissionPage2({
                 className="w-4 h-4 mt-0.5 accent-[#0E2A4A] rounded shrink-0 cursor-pointer"
               />
               <span>
-                আমি উপরের ১৩টি শর্ত ও অঙ্গীকারনামা মনোযোগ দিয়ে পড়েছি এবং সম্পূর্ণরূপে সম্মত আছি।{" "}
+                {t("pages.admissionForm.p2.agreeCheckbox")}{" "}
                 <span className="text-rose-600">*</span>
               </span>
             </label>
           )}
 
-          {/* Guardian Signature & Date */}
           <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 pt-4">
             <label className="flex items-center gap-2 text-xs font-bold text-slate-800 w-full sm:w-56">
-              <span className="shrink-0">তারিখ:</span>
+              <span className="shrink-0">{t("examResults.common.date")}:</span>
               <input
                 type="date"
                 value={formData.guardianSignatureDate || ""}
@@ -106,22 +112,24 @@ export default function MaktabAdmissionPage2({
             <div className="w-full sm:w-60 text-center pt-5 sm:pt-0">
               <div className="w-full border-b border-dashed border-slate-700 mb-1" />
               <span className="text-xs font-extrabold text-slate-900">
-                অভিভাবকের স্বাক্ষর ও তারিখ
+                {t("pages.admissionForm.p2.guardianSig")}
               </span>
             </div>
           </div>
         </div>
 
-        {/* ================= অফিস কর্তৃক পূরণীয় ================= */}
+        {/* OFFICE USE */}
         <div className="border-2 border-[#0E2A4A] rounded-md overflow-hidden">
           <div className="bg-[#0E2A4A] text-white px-3 py-1.5 text-center text-xs sm:text-sm font-black tracking-wide">
-            অফিস কর্তৃক পূরণীয়
+            {t("pages.admissionForm.p2.officeTitle")}
           </div>
 
           <div className="p-3.5 sm:p-4 space-y-3.5 text-xs">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <label className="flex items-center gap-2 font-bold text-slate-800">
-                <span className="shrink-0">ভর্তি ফি:</span>
+                <span className="shrink-0">
+                  {t("pages.admissionForm.p2.admissionFee")}
+                </span>
                 <input
                   type="text"
                   value={officeUse.admissionFee || ""}
@@ -129,13 +137,14 @@ export default function MaktabAdmissionPage2({
                   onChange={(e) =>
                     onOfficeChange?.("admissionFee", e.target.value)
                   }
-                  placeholder={officeEditable ? "টাকার পরিমাণ" : ""}
                   className={lineInputClass}
                 />
               </label>
 
               <label className="flex items-center gap-2 font-bold text-slate-800">
-                <span className="shrink-0">মাসিক বেতন:</span>
+                <span className="shrink-0">
+                  {t("pages.admissionForm.p2.monthlyFee")}
+                </span>
                 <input
                   type="text"
                   value={officeUse.monthlyFee || ""}
@@ -143,16 +152,13 @@ export default function MaktabAdmissionPage2({
                   onChange={(e) =>
                     onOfficeChange?.("monthlyFee", e.target.value)
                   }
-                  placeholder={officeEditable ? "টাকার পরিমাণ" : ""}
                   className={lineInputClass}
                 />
               </label>
             </div>
 
             <label className="flex flex-col gap-1.5 font-bold text-slate-800">
-              <span>
-                ভর্তিকালীন সময় শিক্ষার্থীর তা&apos;লীমি (আরবী শিক্ষাগত) অবস্থা:
-              </span>
+              <span>{t("pages.admissionForm.p2.academicCondition")}</span>
               <textarea
                 rows={2}
                 value={officeUse.initialArabicStatus || ""}
@@ -160,27 +166,21 @@ export default function MaktabAdmissionPage2({
                 onChange={(e) =>
                   onOfficeChange?.("initialArabicStatus", e.target.value)
                 }
-                placeholder={
-                  officeEditable
-                    ? "যেমন: কায়দা / আমপারা / নাযেরা / হিফজ স্তর..."
-                    : ""
-                }
                 className="w-full border border-slate-400 rounded px-2.5 py-1.5 text-[12.5px] font-semibold text-slate-900 bg-transparent focus:outline-none focus:border-[#0E2A4A] resize-none print:border-slate-700 disabled:bg-slate-50/40"
               />
             </label>
 
-            {/* Office Signatures Row */}
             <div className="grid grid-cols-2 gap-8 pt-10">
               <div className="text-center">
                 <div className="w-full border-b border-dashed border-slate-700 mb-1" />
                 <span className="text-[11.5px] font-extrabold text-slate-900">
-                  শাখা জিম্মাদারের স্বাক্ষর ও তারিখ
+                  {t("pages.admissionForm.p2.branchInChargeSig")}
                 </span>
               </div>
               <div className="text-center">
                 <div className="w-full border-b border-dashed border-slate-700 mb-1" />
                 <span className="text-[11.5px] font-extrabold text-slate-900">
-                  পরিচালকের স্বাক্ষর ও তারিখ
+                  {t("pages.admissionForm.p2.directorSig")}
                 </span>
               </div>
             </div>
