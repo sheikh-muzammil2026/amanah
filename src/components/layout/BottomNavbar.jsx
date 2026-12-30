@@ -4,7 +4,7 @@ import React, { useState, useCallback } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { getRoleDashboardPath } from "@/lib/roleRouting";
+import { getRoleDashboardPath, getRoleDisplayName } from "@/lib/roleRouting";
 import { performHardLogout } from "@/lib/logoutClient";
 import { useLanguage } from "@/context/LanguageContext";
 import LinkPendingHint from "@/components/common/LinkPendingHint";
@@ -45,7 +45,7 @@ export default function BottomNavbar() {
   const userName = session?.user?.name;
 
   const getDashboardPath = () => {
-    if (!userRole) return "/";
+    if (!userRole) return "/dashboard";
     return getRoleDashboardPath(userRole);
   };
 
@@ -270,8 +270,8 @@ export default function BottomNavbar() {
                     {userRole ? userRole[0].toUpperCase() : "U"}
                   </div>
                   <div>
-                    <p className="text-xs text-[#E6C97F] capitalize font-medium">
-                      {userRole || "User"}
+                    <p className="text-xs text-[#E6C97F] font-medium">
+                      {getRoleDisplayName(userRole)}
                     </p>
                     <p className="text-sm font-semibold truncate max-w-[150px]">
                       {userName || "Account"}

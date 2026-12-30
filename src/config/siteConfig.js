@@ -133,7 +133,7 @@ export const siteConfig = {
   // 3. BRANDING, MEDIA & FONT ASSETS
   // ---------------------------------------------------------------------------
   assets: {
-    logo: "/aimlogo1.png",
+    logo: "/logo.jpg",
     favicon: "/favicon.ico",
     favicon16: "/favicon-16x16.png",
     favicon32: "/favicon-32x32.png",

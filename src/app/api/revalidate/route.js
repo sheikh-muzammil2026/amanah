@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/lib/auth";
 import { resolveRevalidationTargets } from "@/lib/cacheRevalidation";
 import { CACHE_TAGS } from "@/lib/serverData";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 
 function safeCompareSecret(provided, expected) {
   if (!provided || !expected) return false;
@@ -26,9 +27,11 @@ async function authorizeRevalidateRequest(request) {
 
   // Fallback: allow authenticated admin/superadmin session
   try {
-    const session = await auth.api.getSession({ headers: request.headers });
-    const role = String(session?.user?.role || "").toLowerCase();
-    if (role === "admin" || role === "superadmin" || role === "super_admin") {
+    const session = await auth.api.getSession({
+      headers: request.headers,
+      query: { disableCookieCache: true },
+    });
+    if (isAdminOrSuperRole(session?.user?.role)) {
       return { authorized: true, source: "admin-session" };
     }
   } catch (_) {}

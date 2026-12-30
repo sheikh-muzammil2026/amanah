@@ -12,6 +12,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 import {
   MessageSquareQuote,
   Copy,
@@ -30,7 +31,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-export default function AdminParentPortalPage() {
+export default function AdminParentPortalPage({ initialUser = null }) {
   const router = useRouter();
   const { data: session, isPending: sessionLoading } = authClient.useSession();
 
@@ -52,22 +53,20 @@ export default function AdminParentPortalPage() {
   // Modal Detail View State
   const [activeFeedback, setActiveFeedback] = useState(null);
 
-  const userRole = (session?.user?.role || "").toLowerCase();
-  const isAdmin =
-    userRole === "admin" ||
-    userRole === "superadmin" ||
-    userRole === "super_admin" ||
-    userRole === "administrator";
+  const effectiveUser = initialUser || session?.user || null;
+  const userRole = effectiveUser?.role || "";
+  const isAdmin = isAdminOrSuperRole(userRole);
+  const authPending = sessionLoading && !initialUser;
 
-  // Redirect non-admins immediately if session resolves to a non-admin role
+  // Redirect non-admins immediately if resolved user is not an admin/super_admin
   useEffect(() => {
-    if (!sessionLoading && session?.user && !isAdmin) {
+    if (!authPending && effectiveUser && !isAdmin) {
       router.replace("/dashboard/unauthorized");
     }
-  }, [sessionLoading, session, isAdmin, router]);
+  }, [authPending, effectiveUser, isAdmin, router]);
 
   const fetchFeedbacks = useCallback(async () => {
-    if (sessionLoading) return;
+    if (authPending) return;
     if (!isAdmin) return;
 
     try {
@@ -106,7 +105,7 @@ export default function AdminParentPortalPage() {
       setLoading(false);
     }
   }, [
-    sessionLoading,
+    authPending,
     isAdmin,
     selectedClass,
     selectedSubject,
@@ -115,7 +114,10 @@ export default function AdminParentPortalPage() {
   ]);
 
   useEffect(() => {
-    fetchFeedbacks();
+    const timer = setTimeout(() => {
+      fetchFeedbacks();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [fetchFeedbacks]);
 
   // Dynamic Subjects Filter Options (from DB syllabus collection, with centralized fallback)

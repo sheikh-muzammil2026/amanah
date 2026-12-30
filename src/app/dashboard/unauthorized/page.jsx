@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { ShieldAlert, Home, LayoutDashboard } from "lucide-react";
-import { getServerAuthUser } from "@/lib/expressApi";
-import { getRoleDashboardPath } from "@/lib/roleRouting";
+import { getLiveUserProfile } from "@/lib/serverData";
+import {
+  getRoleDashboardPath,
+  getRoleDisplayName,
+  normalizeRole,
+} from "@/lib/roleRouting";
 
 export const dynamic = "force-dynamic";
 
@@ -9,31 +13,9 @@ function getDashboardLink(role) {
   return getRoleDashboardPath(role);
 }
 
-function getRoleDisplayName(role) {
-  switch (role) {
-    case "superadmin":
-    case "super_admin":
-      return "সুপার অ্যাডমিন (Super Admin)";
-    case "admin":
-      return "অ্যাডমিন (Admin)";
-    case "teacher":
-      return "শিক্ষক (Teacher)";
-    case "staff":
-      return "স্টাফ (Staff)";
-    case "accountant":
-      return "হিসাবরক্ষক (Accountant)";
-    case "parent":
-      return "অভিভাবক (Parent)";
-    case "student":
-      return "শিক্ষার্থী (Student)";
-    default:
-      return role;
-  }
-}
-
 export default async function UnauthorizedPage() {
-  const user = await getServerAuthUser();
-  const userRole = (user?.role || "user").toLowerCase();
+  const user = await getLiveUserProfile();
+  const userRole = normalizeRole(user?.role || "user");
 
   return (
     <div className="min-h-[80vh] flex items-center justify-center p-4">
@@ -65,7 +47,7 @@ export default async function UnauthorizedPage() {
             <p>
               বর্তমান ভূমিকা (Role):{" "}
               <span className="font-semibold text-accent">
-                {getRoleDisplayName(userRole)}
+                {getRoleDisplayName(userRole, { bilingual: true })}
               </span>
             </p>
           </div>

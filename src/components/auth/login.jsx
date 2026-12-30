@@ -1,11 +1,15 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
-import { getRoleDashboardPath, isAdminOrSuperRole } from "@/lib/roleRouting";
+import {
+  getRoleDashboardPath,
+  isAdminOrSuperRole,
+  normalizeRole,
+} from "@/lib/roleRouting";
 import { toast } from "react-toastify";
 import { Eye, EyeOff, X } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
@@ -13,6 +17,7 @@ import siteConfig from "@/config/siteConfig";
 export default function LoginPage({ onClose }) {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
+  const isRedirectingRef = useRef(false);
 
   const [formData, setFormData] = useState({
     identifier: "",
@@ -25,7 +30,7 @@ export default function LoginPage({ onClose }) {
 
   // If already logged in, verify live server session before redirecting (prevents logout bounce loops)
   useEffect(() => {
-    if (isPending || !session?.user) return;
+    if (isPending || !session?.user || isRedirectingRef.current) return;
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
       if (params.get("loggedOut") === "1") {
@@ -41,10 +46,16 @@ export default function LoginPage({ onClose }) {
           credentials: "include",
           cache: "no-store",
         });
-        if (!active || !res.ok) return;
+        if (!active || !res.ok || isRedirectingRef.current) return;
         const fresh = await res.json().catch(() => null);
-        if (active && fresh?.user) {
-          router.replace(getRoleDashboardPath(fresh.user.role));
+        if (active && fresh?.user && !isRedirectingRef.current) {
+          isRedirectingRef.current = true;
+          const dest = getRoleDashboardPath(fresh.user.role);
+          if (typeof window !== "undefined") {
+            window.location.assign(dest);
+          } else {
+            router.replace(dest);
+          }
         }
       } catch (_) {}
     };
@@ -65,6 +76,7 @@ export default function LoginPage({ onClose }) {
 
     try {
       setIsSubmitting(true);
+      isRedirectingRef.current = true;
 
       const rawIdentifier = String(formData.identifier || "").trim();
       const isEmailLogin = rawIdentifier.includes("@");
@@ -102,7 +114,29 @@ export default function LoginPage({ onClose }) {
       }
 
       if (loggedInUser) {
-        if (loggedInUser.mustChangePassword) {
+        // Resolve authoritative live DB session right after sign-in (bypasses cookie cache)
+        let authoritativeUser = loggedInUser;
+        try {
+          const freshRes = await fetch(
+            "/api/auth/get-session?disableCookieCache=true",
+            {
+              method: "GET",
+              credentials: "include",
+              cache: "no-store",
+            },
+          );
+          if (freshRes.ok) {
+            const freshSession = await freshRes.json().catch(() => null);
+            if (freshSession?.user) {
+              authoritativeUser = {
+                ...loggedInUser,
+                ...freshSession.user,
+              };
+            }
+          }
+        } catch (_) {}
+
+        if (authoritativeUser.mustChangePassword) {
           toast.info(
             "লগইন সফল হয়েছে! নিরাপত্তার জন্য প্রোফাইল পেজ থেকে ডিফল্ট পাসওয়ার্ড পরিবর্তন করে নিন।",
           );
@@ -110,7 +144,7 @@ export default function LoginPage({ onClose }) {
           toast.success("স্বাগতম! লগইন সফল হয়েছে।");
         }
 
-        const userRole = (loggedInUser?.role || "student").toLowerCase();
+        const userRole = normalizeRole(authoritativeUser?.role || "student");
         const isAdminOrSuper = isAdminOrSuperRole(userRole);
 
         // 1. Check for callbackUrl query parameter
@@ -170,24 +204,22 @@ export default function LoginPage({ onClose }) {
           window.dispatchEvent(new Event(authSyncChannel));
         }
 
-        // 3. Ensure session cache is synced before navigating
-        if (typeof authClient.getSession === "function") {
-          try {
-            await authClient.getSession();
-          } catch (_) {}
+        // 3. Perform clean navigation so Server Components and proxy read fresh cookies without stale router cache
+        if (typeof window !== "undefined") {
+          window.location.assign(targetUrl);
+        } else {
+          router.replace(targetUrl);
         }
-
-        // 4. Navigate to target dashboard and refresh router cache
-        router.refresh();
-        router.push(targetUrl);
         return;
       }
 
       if (authErrorMessage) {
+        isRedirectingRef.current = false;
         toast.error(authErrorMessage);
         setIsSubmitting(false);
       }
     } catch (err) {
+      isRedirectingRef.current = false;
       console.error("Authentication lifecycle crash:", err);
       toast.error("লগইন করার সময় একটি অপ্রত্যাশিত সমস্যা হয়েছে।");
       setIsSubmitting(false);

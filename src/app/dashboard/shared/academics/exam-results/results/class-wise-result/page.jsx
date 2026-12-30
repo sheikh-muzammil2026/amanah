@@ -1,17 +1,14 @@
 import ClientPage from "@/components/dashboard/shared/academics/ClassWiseResultClient";
 import { expressGet } from "@/lib/expressApi";
 import { getLiveUserProfile } from "@/lib/serverData";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page({ searchParams }) {
   const resolvedSearchParams = (await searchParams) || {};
   const user = await getLiveUserProfile();
-  const userRole = String(user?.role || "").toLowerCase();
-  const isAdmin =
-    userRole === "admin" ||
-    userRole === "superadmin" ||
-    userRole === "super_admin";
+  const isAdmin = isAdminOrSuperRole(user?.role);
 
   const selectedClass = resolvedSearchParams.class || "";
 

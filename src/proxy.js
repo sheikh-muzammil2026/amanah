@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "./lib/auth";
 import {
+  normalizeRole,
   isSuperAdminRole,
   isAdminOrSuperRole,
   getRoleDashboardPath,
@@ -84,7 +85,7 @@ export async function proxy(request) {
     );
   }
 
-  const userRole = (user.role || "student").toLowerCase();
+  const userRole = normalizeRole(user.role || "student");
   const isSuperAdmin = isSuperAdminRole(userRole);
   const isAdminOrSuper = isAdminOrSuperRole(userRole);
   const permissions = Array.isArray(user.permissions) ? user.permissions : [];
@@ -136,9 +137,9 @@ export async function proxy(request) {
     );
   }
 
-  // Unified Student & Parent Portal: /dashboard/parent/* accessible to BOTH student and parent roles
+  // Unified Student & Parent Portal: accessible to student, parent, and Super Admin
   if (pathname.startsWith("/dashboard/parent")) {
-    if (userRole === "parent" || userRole === "student") {
+    if (userRole === "parent" || userRole === "student" || isSuperAdmin) {
       return NextResponse.next();
     }
     return NextResponse.redirect(
@@ -146,9 +147,9 @@ export async function proxy(request) {
     );
   }
 
-  // Redirect /dashboard/student to the unified /dashboard/parent portal for both student and parent roles
+  // Redirect /dashboard/student to the unified /dashboard/parent portal for student, parent, and Super Admin
   if (pathname.startsWith("/dashboard/student")) {
-    if (userRole === "student" || userRole === "parent") {
+    if (userRole === "student" || userRole === "parent" || isSuperAdmin) {
       return NextResponse.redirect(new URL("/dashboard/parent", request.url));
     }
     return NextResponse.redirect(
@@ -156,9 +157,9 @@ export async function proxy(request) {
     );
   }
 
-  // Check /dashboard/staff routes (strictly accessible only to staff role)
+  // Check /dashboard/staff routes (accessible to staff role and Super Admin)
   if (pathname.startsWith("/dashboard/staff")) {
-    if (userRole === "staff") {
+    if (userRole === "staff" || isSuperAdmin) {
       return NextResponse.next();
     }
     return NextResponse.redirect(
@@ -176,8 +177,11 @@ export async function proxy(request) {
 
   // Check /dashboard/admin routes
   if (pathname.startsWith("/dashboard/admin")) {
-    // Strictly Admin-Only: Parent Portal cannot be accessed by any non-admin role or permission
-    if (pathname.startsWith("/dashboard/admin/parent-portal")) {
+    // Strictly Admin-Only: Parent Management cannot be accessed by any non-admin role or permission
+    if (
+      pathname.startsWith("/dashboard/admin/parent-management") ||
+      pathname.startsWith("/dashboard/admin/parent-portal")
+    ) {
       return NextResponse.redirect(
         new URL("/dashboard/unauthorized", request.url),
       );
@@ -198,7 +202,7 @@ export async function proxy(request) {
     }
     if (
       pathname.startsWith("/dashboard/admin/students-management") &&
-      hasPerm("manage_users")
+      (hasPerm("manage_users") || hasPerm("manage_students"))
     ) {
       return NextResponse.next();
     }
@@ -206,13 +210,16 @@ export async function proxy(request) {
       pathname.startsWith("/dashboard/admin/teachers-management") &&
       (hasPerm("manage_users") ||
         hasPerm("manage_teachers") ||
-        hasPerm("manage_attendance"))
+        hasPerm("manage_attendance") ||
+        hasPerm("teacher_attendance"))
     ) {
       return NextResponse.next();
     }
     if (
       pathname.startsWith("/dashboard/admin/staff-management") &&
-      (hasPerm("manage_users") || hasPerm("manage_staff"))
+      (hasPerm("manage_users") ||
+        hasPerm("manage_staff") ||
+        hasPerm("manage_attendance"))
     ) {
       return NextResponse.next();
     }
@@ -265,12 +272,20 @@ export async function proxy(request) {
     );
   }
 
-  // Check /dashboard/teacher routes (accessible to teachers, admins, and users with teacher/academic permissions)
-  if (pathname.startsWith("/dashboard/teacher")) {
+  // Check teacher/self-attendance routes BEFORE general /dashboard/teacher so accountants & attendance managers are permitted
+  if (
+    pathname.startsWith("/dashboard/teacher/teachers-attendance") ||
+    pathname.startsWith("/dashboard/attendance") ||
+    pathname.startsWith("/dashboard/teachers-attendance")
+  ) {
     if (
       userRole === "teacher" ||
-      hasPerm("manage_teachers") ||
+      userRole === "accountant" ||
+      hasPerm("manage_users") ||
       hasPerm("manage_academics") ||
+      hasPerm("manage_attendance") ||
+      hasPerm("teacher_attendance") ||
+      hasPerm("manage_teachers") ||
       hasPerm("teacher")
     ) {
       return NextResponse.next();
@@ -280,17 +295,13 @@ export async function proxy(request) {
     );
   }
 
-  // Check /dashboard/attendance and /dashboard/teachers-attendance routes
-  if (
-    pathname.startsWith("/dashboard/attendance") ||
-    pathname.startsWith("/dashboard/teachers-attendance")
-  ) {
+  // Check /dashboard/teacher routes (accessible to teachers, admins, and users with teacher/academic/user-management permissions)
+  if (pathname.startsWith("/dashboard/teacher")) {
     if (
       userRole === "teacher" ||
-      userRole === "accountant" ||
-      hasPerm("manage_academics") ||
-      hasPerm("manage_attendance") ||
+      hasPerm("manage_users") ||
       hasPerm("manage_teachers") ||
+      hasPerm("manage_academics") ||
       hasPerm("teacher")
     ) {
       return NextResponse.next();

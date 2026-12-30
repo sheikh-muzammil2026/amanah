@@ -4,6 +4,7 @@ import { serverRequest } from "@/lib/serverActionClient";
 import { useState, useEffect, useCallback, useMemo, useRef, Suspense } from "react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 import { formatAcademicYear } from "@/lib/academicYear";
 import {
   RECENT_SESSION_YEARS,
@@ -34,18 +35,15 @@ const normalizeMarkValue = (val) => {
   return Number.isFinite(num) && num >= 0 ? num : NaN;
 };
 
-function TeacherMarkInputContent({ initialData = null }) {
+function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
   const { t, language, dir } = useLanguage();
   const ld = (v) => toLocalizedDigits(v, language);
   const { currentPage, currentLimit, updatePaginationParams, resetPageToFirst } =
     useUrlPagination();
 
   const { data: session } = authClient.useSession();
-  const user = session?.user;
-  const isAdmin =
-    user?.role?.toLowerCase() === "admin" ||
-    user?.role?.toLowerCase() === "superadmin" ||
-    user?.role?.toLowerCase() === "super_admin";
+  const user = initialUser || session?.user;
+  const isAdmin = isAdminOrSuperRole(user?.role);
 
   const userRef = useRef(user);
   useEffect(() => {
@@ -903,7 +901,10 @@ function TeacherMarkInputContent({ initialData = null }) {
   );
 }
 
-export default function TeacherMarkInput({ initialData = null }) {
+export default function TeacherMarkInput({
+  initialData = null,
+  initialUser = null,
+}) {
   const { t } = useLanguage();
   return (
     <Suspense
@@ -913,7 +914,10 @@ export default function TeacherMarkInput({ initialData = null }) {
         </div>
       }
     >
-      <TeacherMarkInputContent initialData={initialData} />
+      <TeacherMarkInputContent
+        initialData={initialData}
+        initialUser={initialUser}
+      />
     </Suspense>
   );
 }

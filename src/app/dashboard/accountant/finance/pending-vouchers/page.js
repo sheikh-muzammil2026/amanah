@@ -2,18 +2,13 @@ import { redirect } from "next/navigation";
 import ClientPage from "@/components/dashboard/admin/finance/FinancePendingVouchersClient";
 import { expressGet } from "@/lib/expressApi";
 import { getLiveUserProfile } from "@/lib/serverData";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 
 export const dynamic = "force-dynamic";
 
 function hasPendingVouchersAccess(user) {
   if (!user) return false;
-  const role = String(user.role || "").toLowerCase();
-  if (
-    role === "admin" ||
-    role === "superadmin" ||
-    role === "super_admin" ||
-    role === "administrator"
-  ) {
+  if (isAdminOrSuperRole(user.role)) {
     return true;
   }
   const perms = Array.isArray(user.permissions)

@@ -24,7 +24,12 @@ export function getExpressBaseUrl() {
 export const getServerAuthUser = cache(async function getServerAuthUser() {
   try {
     const reqHeaders = await headers();
-    const session = await auth.api.getSession({ headers: reqHeaders });
+    const session = await auth.api.getSession({
+      headers: reqHeaders,
+      query: {
+        disableCookieCache: true,
+      },
+    });
     return session?.user || null;
   } catch (err) {
     console.warn("getServerAuthUser warning:", err?.message || err);

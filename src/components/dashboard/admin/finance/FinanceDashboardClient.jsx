@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import { authClient } from "@/lib/auth-client";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 
 import { BsWhatsapp, BsYoutube } from "react-icons/bs";
 import { FaFacebook } from "react-icons/fa";
@@ -169,11 +170,7 @@ export default function FinanceDashboard({
     session?.user?.role ||
     ""
   ).toLowerCase();
-  const isAdmin =
-    resolvedRole === "admin" ||
-    resolvedRole === "superadmin" ||
-    resolvedRole === "super_admin" ||
-    resolvedRole === "administrator";
+  const isAdmin = isAdminOrSuperRole(resolvedRole);
 
   const getAuthHeaders = useCallback(
     (includeJson = true) => {

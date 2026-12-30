@@ -5,6 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
+import {
+  normalizeRole,
+  isSuperAdminRole,
+  isAdminOrSuperRole,
+  getRoleDashboardPath,
+  getRoleDisplayName,
+} from "@/lib/roleRouting";
 import siteConfig from "@/config/siteConfig";
 import {
   LayoutDashboard,
@@ -118,11 +125,9 @@ export default function Sidebar({ initialUser = null }) {
   }, [refetch]);
 
   const user = liveUser || session?.user;
-  const userRole = (
-    liveUser?.role ||
-    session?.user?.role ||
-    "user"
-  ).toLowerCase();
+  const userRole = normalizeRole(
+    liveUser?.role || session?.user?.role || "user",
+  );
   const userPermissions =
     Array.isArray(liveUser?.permissions) && liveUser.permissions.length > 0
       ? liveUser.permissions
@@ -134,25 +139,7 @@ export default function Sidebar({ initialUser = null }) {
   const userName = user?.name || "অতিথি ব্যবহারকারী";
   const avatarLetter = user?.name ? user.name.charAt(0) : "ই";
 
-  const getDashboardHref = (role) => {
-    switch (role) {
-      case "admin":
-      case "superadmin":
-      case "super_admin":
-        return "/dashboard/admin";
-      case "teacher":
-        return "/dashboard/teacher";
-      case "staff":
-        return "/dashboard/staff";
-      case "accountant":
-        return "/dashboard/accountant/finance";
-      case "parent":
-      case "student":
-        return "/dashboard/parent";
-      default:
-        return "/dashboard/parent";
-    }
-  };
+  const getDashboardHref = (role) => getRoleDashboardPath(role);
 
   const menuConfig = [
     {
@@ -162,6 +149,8 @@ export default function Sidebar({ initialUser = null }) {
       lucideIcon: <LayoutDashboard className="w-5 h-5" />,
       href: getDashboardHref(userRole),
       roles: [
+        "superadmin",
+        "super_admin",
         "admin",
         "teacher",
         "staff",
@@ -451,8 +440,10 @@ export default function Sidebar({ initialUser = null }) {
       id: "notice-board",
       title: "নোটিশ বোর্ড",
       icon: <IoNotificationsCircle />,
+      lucideIcon: <IoNotificationsCircle className="w-5 h-5" />,
       href: "/dashboard/admin/notice",
       roles: ["admin"],
+      permissions: ["manage_notices"],
     },
     {
       id: "parent-management",
@@ -515,38 +506,39 @@ export default function Sidebar({ initialUser = null }) {
   ];
 
   const isItemAllowed = (item) => {
-    const isSuper = userRole === "superadmin" || userRole === "super_admin";
+    const isSuper = isSuperAdminRole(userRole);
+    const isAdmin = isAdminOrSuperRole(userRole);
     // Audit Logs strictly isolated to Super Admin only (regular admins cannot see it)
     if (item.id === "superadmin-audit-logs") {
       return isSuper;
     }
-    // Parent Portal is strictly isolated to Admin role only
-    if (item.id === "parent-portal") {
-      return userRole === "admin" || isSuper;
+    // Parent Management is strictly isolated to Admin/Super Admin roles only
+    if (item.id === "parent-management" || item.id === "parent-portal") {
+      return isAdmin;
     }
-    // Unified Student & Parent Corner is strictly isolated to student and parent roles
+    // Unified Student & Parent Corner is accessible to student, parent, and Super Admin
     if (item.id === "parent-corner") {
-      return userRole === "parent" || userRole === "student";
+      return userRole === "parent" || userRole === "student" || isSuper;
     }
     if (item.id === "staff-corner") {
-      return userRole === "staff";
+      return userRole === "staff" || isSuper;
     }
     // Avoid duplicate /dashboard/teacher link when user's primary role is already "teacher"
     if (item.id === "teacher-cv-profile" && userRole === "teacher") {
       return false;
     }
-    // Admin already has full Notice Board and Teacher ID Card Generator
+    // Admin already has full Notice Board, Teacher ID Card Generator, and Leave Applications management
     if (
       (item.id === "teacher-class-notices" ||
         item.id === "teacher-id-card" ||
         item.id === "teacher-leave-application") &&
-      (userRole === "admin" || isSuper)
+      isAdmin
     ) {
       return false;
     }
 
-    // Admin has full access to all admin and shared menus
-    if (userRole === "admin" || isSuper) return true;
+    // Admin and Super Admin have full access to all remaining admin and shared menus
+    if (isAdmin) return true;
 
     // Direct role match
     if (item.roles && item.roles.includes(userRole)) return true;
@@ -629,10 +621,7 @@ export default function Sidebar({ initialUser = null }) {
     return false;
   };
 
-  const isAdminOrSuper =
-    userRole === "admin" ||
-    userRole === "superadmin" ||
-    userRole === "super_admin";
+  const isAdminOrSuper = isAdminOrSuperRole(userRole);
   const hasBaseFinanceAccess =
     isAdminOrSuper ||
     userRole === "accountant" ||
@@ -866,27 +855,7 @@ export default function Sidebar({ initialUser = null }) {
     }
   };
 
-  const displayRoleName = (role) => {
-    switch (role) {
-      case "superadmin":
-      case "super_admin":
-        return "Super Admin";
-      case "admin":
-        return "Admin";
-      case "teacher":
-        return "Teacher";
-      case "staff":
-        return "Staff";
-      case "accountant":
-        return "Accountant";
-      case "parent":
-        return "Parent";
-      case "student":
-        return "Student";
-      default:
-        return role;
-    }
-  };
+  const displayRoleName = (role) => getRoleDisplayName(role);
 
   return (
     <>
@@ -1185,7 +1154,7 @@ export default function Sidebar({ initialUser = null }) {
             {/* ৩.২ 'অন্যান্য' সম্পূর্ণ মেনু ড্রয়ার (Full Menu Drawer) */}
             {activeMobileDrawer === "full" && (
               <div>
-                {!isPending && session && (
+                {!isPending && user && (
                   <div className="bg-primary-hover/80 border border-border-soft/30 p-3 rounded-2xl mb-4 flex items-center justify-between shadow-inner">
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-full bg-accent text-white font-bold flex items-center justify-center text-sm shadow-xs">

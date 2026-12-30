@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState, useEffect, useCallback, useMemo, useRef, Suspense } from "react";
 import { toast } from "react-toastify";
 import { authClient } from "@/lib/auth-client";
+import { isAdminOrSuperRole } from "@/lib/roleRouting";
 import { formatSubjectName } from "@/lib/subjectFormatter";
 import {
   getOrderedSubjectsForClass,
@@ -57,12 +58,8 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
     useUrlPagination();
 
   const { data: session } = authClient.useSession();
-  const user = session?.user || initialUser;
-  const userRoleLower = String(user?.role || "").toLowerCase();
-  const isAdmin =
-    userRoleLower === "admin" ||
-    userRoleLower === "superadmin" ||
-    userRoleLower === "super_admin";
+  const user = initialUser || session?.user;
+  const isAdmin = isAdminOrSuperRole(user?.role);
 
   const assignedClasses = useMemo(
     () =>

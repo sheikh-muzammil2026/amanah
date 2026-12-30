@@ -4,6 +4,7 @@ import { serverRequest } from "@/lib/serverActionClient";
 import React, { useState, useEffect, useCallback } from "react";
 import Pagination from "@/components/common/Pagination";
 import siteConfig from "@/config/siteConfig";
+import { normalizeRole, getRoleDisplayName } from "@/lib/roleRouting";
 import {
   Users,
   Search,
@@ -299,11 +300,12 @@ export default function AdministrationPage() {
 
   // Helper Badge Color for Roles
   const getRoleBadge = (role) => {
-    switch ((role || "").toLowerCase()) {
+    switch (normalizeRole(role)) {
       case "superadmin":
       case "super_admin":
         return "bg-indigo-50 text-indigo-700 border-indigo-200";
       case "admin":
+      case "administrator":
         return "bg-rose-50 text-rose-700 border-rose-200";
       case "teacher":
         return "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -699,18 +701,26 @@ export default function AdministrationPage() {
                 নতুন রোল নির্বাচন করুন:
               </label>
               <div className="grid grid-cols-2 gap-2">
-                {["admin", "teacher", "accountant", "student"].map((r) => (
+                {[
+                  "super_admin",
+                  "admin",
+                  "teacher",
+                  "staff",
+                  "accountant",
+                  "parent",
+                  "student",
+                ].map((r) => (
                   <button
                     key={r}
                     type="button"
                     onClick={() => setSelectedRole(r)}
-                    className={`py-2 px-3 text-xs font-medium rounded-xl border capitalize transition-all ${
-                      selectedRole === r
+                    className={`py-2 px-3 text-xs font-medium rounded-xl border transition-all ${
+                      normalizeRole(selectedRole) === r
                         ? "bg-emerald-600 text-white border-emerald-600 shadow-xs"
                         : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
                     }`}
                   >
-                    {r}
+                    {getRoleDisplayName(r)}
                   </button>
                 ))}
               </div>

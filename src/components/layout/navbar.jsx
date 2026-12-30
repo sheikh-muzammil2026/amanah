@@ -43,10 +43,45 @@ export default function Navbar() {
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const { data: session } = authClient.useSession();
+  const { data: session, refetch } = authClient.useSession();
   const isLoggedIn = mounted && !!session?.user;
   const userRole = session?.user?.role;
   const isArabic = language === "ar";
+
+  useEffect(() => {
+    const authSyncChannel = siteConfig.storageKeys.authSyncChannel;
+    const authSyncTimestampKey = siteConfig.storageKeys.authSyncTimestampKey;
+    let channel;
+    try {
+      channel = new BroadcastChannel(authSyncChannel);
+      channel.onmessage = (event) => {
+        if (
+          event.data?.type === "ROLE_UPDATED" ||
+          event.data?.type === "PERMISSIONS_UPDATED"
+        ) {
+          if (typeof refetch === "function") refetch();
+        }
+      };
+    } catch (_) {}
+    const handleSync = () => {
+      if (typeof refetch === "function") refetch();
+    };
+    const handleStorage = (event) => {
+      if (
+        (event.key === authSyncChannel || event.key === authSyncTimestampKey) &&
+        typeof refetch === "function"
+      ) {
+        refetch();
+      }
+    };
+    window.addEventListener(authSyncChannel, handleSync);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      if (channel) channel.close();
+      window.removeEventListener(authSyncChannel, handleSync);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, [refetch]);
 
   useEffect(() => {
     const isDark =
@@ -128,7 +163,7 @@ export default function Navbar() {
   };
 
   const getDashboardPath = () => {
-    if (!userRole) return "/";
+    if (!userRole) return "/dashboard";
     return getRoleDashboardPath(userRole);
   };
 
@@ -280,9 +315,8 @@ export default function Navbar() {
                   href={item.href}
                   prefetch={true}
                   onClick={(e) => handleSubmenuClick(e, item.href)}
-                  className={`as-nav-link inline-flex items-center gap-1 text-[14.5px] xl:text-[15.5px] py-2 whitespace-nowrap cursor-pointer ${
-                    active ? "is-active" : ""
-                  }`}
+                  className={`as-nav-link inline-flex items-center gap-1 text-[14.5px] xl:text-[15.5px] py-2 whitespace-nowrap cursor-pointer ${active ? "is-active" : ""
+                    }`}
                 >
                   <span>{item.name}</span>
                   <LinkPendingHint />
@@ -297,22 +331,20 @@ export default function Navbar() {
                   className="p-1 text-[#52607A] hover:text-[#1E5A8C] focus:outline-none cursor-pointer"
                 >
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                      isOpen
-                        ? "rotate-180 text-[#9C7426]"
-                        : "group-hover:rotate-180 group-hover:text-[#1E5A8C]"
-                    }`}
+                    className={`w-3.5 h-3.5 transition-transform duration-200 ${isOpen
+                      ? "rotate-180 text-[#9C7426]"
+                      : "group-hover:rotate-180 group-hover:text-[#1E5A8C]"
+                      }`}
                   />
                 </button>
               </div>
 
               {/* Ivory & Gold Dropdown Popover */}
               <div
-                className={`absolute ltr:left-0 rtl:right-0 top-full pt-3 w-[270px] z-[90] transition-all duration-200 ${
-                  isOpen
-                    ? "opacity-100 visible translate-y-0 pointer-events-auto"
-                    : "opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
-                }`}
+                className={`absolute ltr:left-0 rtl:right-0 top-full pt-3 w-[270px] z-[90] transition-all duration-200 ${isOpen
+                  ? "opacity-100 visible translate-y-0 pointer-events-auto"
+                  : "opacity-0 invisible translate-y-1.5 pointer-events-none group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto"
+                  }`}
               >
                 <div className="bg-[#FBF7EE] text-[#13233B] rounded-b-2xl rounded-t-xl shadow-[0_24px_50px_-20px_rgba(8,27,51,0.35)] border border-[#C79A3E]/30 p-2 space-y-1 backdrop-blur-xl">
                   {item.dropdown.map((sub, i) => (
@@ -338,9 +370,8 @@ export default function Navbar() {
               href={item.href}
               prefetch={true}
               onClick={(e) => handleSubmenuClick(e, item.href)}
-              className={`as-nav-link inline-flex items-center gap-1.5 text-[14.5px] xl:text-[15.5px] py-2 whitespace-nowrap ${
-                active ? "is-active" : ""
-              }`}
+              className={`as-nav-link inline-flex items-center gap-1.5 text-[14.5px] xl:text-[15.5px] py-2 whitespace-nowrap ${active ? "is-active" : ""
+                }`}
             >
               <span>{item.name}</span>
               <LinkPendingHint />
@@ -394,9 +425,8 @@ export default function Navbar() {
       {/* 2. Sticky Translucent Ivory Header */}
       <div className={`as-header w-full ${isScrolled ? "is-scrolled" : ""}`}>
         <div
-          className={`as-container flex items-center justify-between gap-3 lg:gap-5 transition-all duration-300 ${
-            isScrolled ? "h-[70px]" : "h-[78px]"
-          }`}
+          className={`as-container flex items-center justify-between gap-3 lg:gap-5 transition-all duration-300 ${isScrolled ? "h-[70px]" : "h-[78px]"
+            }`}
         >
           {/* Left: Brand Logo + Stacked Titles */}
           <Link
@@ -419,7 +449,7 @@ export default function Navbar() {
                 {siteConfig.name.bn}
               </span>
               <span className="text-[10px] sm:text-[10.5px] font-semibold tracking-[0.2em] uppercase text-[#9C7426] mt-0.5 whitespace-nowrap">
-                {siteConfig.name.en} · {siteConfig.name.branchBn}
+                {siteConfig.name.branchBn}
               </span>
             </div>
           </Link>
@@ -434,13 +464,7 @@ export default function Navbar() {
 
           {/* Right Actions: Admission Pen-Nib Pill CTA + Language + Auth */}
           <div className="flex items-center gap-2 flex-shrink-0">
-            <Link
-              href="/admission"
-              className="hidden sm:inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-[#0E2A4A] text-white hover:bg-[#C79A3E] hover:text-[#081B33] font-bold text-xs sm:text-sm shadow-[0_12px_26px_-12px_rgba(14,42,74,0.6)] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
-            >
-              <PenTool className="w-3.5 h-3.5 text-[#E6C97F] group-hover:text-[#081B33]" />
-              <span>{t("menu.admission")}</span>
-            </Link>
+
 
             <div className="rounded-xl bg-[#0E2A4A] p-0.5 shadow-xs">
               <LanguageSwitcher />
