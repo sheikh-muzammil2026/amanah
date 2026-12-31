@@ -14,9 +14,5 @@ export default async function GalleryPage() {
     videos: Array.isArray(galleryRes?.videos) ? galleryRes.videos : [],
   };
 
-  return (
-    <div className="page-wrapper">
-      <GalleryTab initialGallery={initialGallery} />
-    </div>
-  );
+  return <GalleryTab initialGallery={initialGallery} />;
 }

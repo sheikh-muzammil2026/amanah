@@ -1,10 +1,8 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
+import Link from "next/link";
 import {
-  Images,
-  Video,
-  Sparkles,
   Play,
   X,
   ChevronLeft,
@@ -13,16 +11,25 @@ import {
   ExternalLink,
   Clock,
   Camera,
+  Video,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { getVideoPlaybackInfo } from "@/components/public/gallery/galleryMediaUtils";
 
-export default function GalleryTab({ initialGallery = { photos: [], videos: [] } }) {
+export default function GalleryTab({
+  initialGallery = { photos: [], videos: [] },
+}) {
   const { t, dir, formatNumber } = useLanguage();
   const [activeTab, setActiveTab] = useState("all"); // all | photos | videos
   const [selectedTag, setSelectedTag] = useState("all");
-  const photos = Array.isArray(initialGallery?.photos) ? initialGallery.photos : [];
-  const videos = Array.isArray(initialGallery?.videos) ? initialGallery.videos : [];
+  const photos = useMemo(
+    () => (Array.isArray(initialGallery?.photos) ? initialGallery.photos : []),
+    [initialGallery],
+  );
+  const videos = useMemo(
+    () => (Array.isArray(initialGallery?.videos) ? initialGallery.videos : []),
+    [initialGallery],
+  );
   const loading = false;
   const error = false;
 
@@ -30,6 +37,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
   const [activeVideo, setActiveVideo] = useState(null);
 
   const g = {
+    home: t("menu.home"),
     title: t("pages.gallery.title"),
     subtitle: t("pages.gallery.subtitle"),
     tabs: {
@@ -118,330 +126,384 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
     ? getVideoPlaybackInfo(activeVideo.url, activeVideo.platform)
     : null;
 
+  const isAllActive = activeTab === "all" && selectedTag === "all";
+  const isPhotosActive = activeTab === "photos" && selectedTag === "all";
+  const isVideosActive = activeTab === "videos";
+
   return (
-    <div dir={dir} className="site-container py-12">
-      {/* হেডার সেকশন */}
-      <div className="text-center mb-10 space-y-3">
-        <h1 className="heading-primary flex items-center justify-center gap-2">
-          <span className="text-accent">❖</span> {g.title}{" "}
-          <span className="text-accent">❖</span>
-        </h1>
-        <p className="text-sm text-text-body max-w-xl mx-auto leading-relaxed">
-          {g.subtitle}
-        </p>
-      </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      {/* 1. Hero Section (as-pagehero style) */}
+      <section className="as-pagehero as-light text-white py-14 sm:py-20 lg:py-24">
+        <div className="as-container relative z-10 flex flex-col items-center text-center">
+          {/* Breadcrumb */}
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-4 flex items-center gap-2 text-xs sm:text-sm text-white/75"
+          >
+            <Link href="/" className="hover:text-[#E6C97F] transition-colors">
+              {g.home}
+            </Link>
+            <span className="text-[#E6C97F]/60">/</span>
+            <span className="font-semibold text-white">{g.title}</span>
+          </nav>
 
-      {/* ফটো ও ভিডিও সুইচিং ট্যাব বাটন */}
-      <div className="flex flex-col items-center gap-4 mb-10">
-        <div className="bg-white p-1.5 rounded-2xl flex flex-wrap justify-center gap-1 border border-border-soft shadow-xs">
-          <button
-            type="button"
-            onClick={() => setActiveTab("all")}
-            className={`flex items-center gap-2 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer ${
-              activeTab === "all"
-                ? "bg-primary text-white shadow-sm"
-                : "text-text-body hover:text-primary hover:bg-surface-tint"
-            }`}
+          {/* Eyebrow */}
+          <p className="as-eyebrow as-eyebrow-center text-[11px] sm:text-xs font-semibold uppercase tracking-[0.22em] text-[#E6C97F] mb-2.5">
+            Gallery
+          </p>
+
+          {/* Main Display Heading */}
+          <h1 className="as-disp as-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-tight">
+            {g.title}
+          </h1>
+
+          {/* Islamic 8-Point Star Ornament Divider (exact as-orn SVG) */}
+          <div
+            className="as-orn as-orn-light my-5 text-[#E6C97F]"
+            aria-hidden="true"
           >
-            <Sparkles className="w-4 h-4" />
-            <span>
-              {g.tabs.all} ({formatNumber(photos.length + videos.length)})
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("photos")}
-            className={`flex items-center gap-2 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer ${
-              activeTab === "photos"
-                ? "bg-accent text-white shadow-sm"
-                : "text-text-body hover:text-primary hover:bg-surface-tint"
-            }`}
-          >
-            <Images className="w-4 h-4" />
-            <span>
-              {g.tabs.photos} ({formatNumber(photos.length)})
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab("videos")}
-            className={`flex items-center gap-2 text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl transition-all cursor-pointer ${
-              activeTab === "videos"
-                ? "bg-accent text-white shadow-sm"
-                : "text-text-body hover:text-primary hover:bg-surface-tint"
-            }`}
-          >
-            <Video className="w-4 h-4" />
-            <span>
-              {g.tabs.videos} ({formatNumber(videos.length)})
-            </span>
-          </button>
+            <svg
+              viewBox="0 0 220 24"
+              className="w-48 sm:w-56 h-6 mx-auto"
+              fill="none"
+            >
+              <path
+                d="M0 12h82M138 12h82"
+                stroke="currentColor"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M90 12l5-5 5 5-5 5z M120 12l5-5 5 5-5 5z"
+                fill="currentColor"
+              />
+              <polygon
+                points="110.00,2.00 112.93,4.93 117.07,4.93 117.07,9.07 120.00,12.00 117.07,14.93 117.07,19.07 112.93,19.07 110.00,22.00 107.07,19.07 102.93,19.07 102.93,14.93 100.00,12.00 102.93,9.07 102.93,4.93 107.07,4.93"
+                stroke="currentColor"
+                strokeWidth="1.4"
+              />
+              <circle cx="110" cy="12" r="2.4" fill="currentColor" />
+            </svg>
+          </div>
+
+          {/* Subtitle */}
+          <p className="text-sm sm:text-base text-white/80 max-w-2xl leading-relaxed">
+            {g.subtitle}
+          </p>
         </div>
+      </section>
 
-        {/* ফটো ট্যাগ ফিল্টার পিলস */}
-        {activeTab === "photos" && photoTags.length > 0 && (
-          <div className="flex flex-wrap justify-center gap-2">
+      {/* 2. Gallery Filter & Content Section */}
+      <section className="as-container py-10 sm:py-14 lg:py-16">
+        {/* Minimalist Horizontal Underline Filter Navigation */}
+        <div className="mb-8 sm:mb-10 flex justify-center">
+          <div
+            className="as-gal-tabs w-full max-w-4xl"
+            role="tablist"
+            aria-label="Gallery filter"
+          >
             <button
               type="button"
-              onClick={() => setSelectedTag("all")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                selectedTag === "all"
-                  ? "bg-primary text-white border-primary"
-                  : "bg-white text-primary border-border-soft hover:bg-surface-tint"
+              role="tab"
+              aria-selected={isAllActive}
+              onClick={() => {
+                setActiveTab("all");
+                setSelectedTag("all");
+              }}
+              className={`as-gal-tab text-sm sm:text-[15px] ${
+                isAllActive ? "is-active" : ""
               }`}
             >
-              {g.allTags}
+              {g.tabs.all}{" "}
+              <span className="text-xs opacity-65">
+                ({formatNumber(photos.length + videos.length)})
+              </span>
             </button>
-            {photoTags.map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => setSelectedTag(tag)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer ${
-                  selectedTag === tag
-                    ? "bg-accent text-white border-accent"
-                    : "bg-white text-primary border-border-soft hover:bg-surface-tint"
-                }`}
-              >
-                {tag}
-              </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isPhotosActive}
+              onClick={() => {
+                setActiveTab("photos");
+                setSelectedTag("all");
+              }}
+              className={`as-gal-tab text-sm sm:text-[15px] ${
+                isPhotosActive ? "is-active" : ""
+              }`}
+            >
+              {g.tabs.photos}{" "}
+              <span className="text-xs opacity-65">
+                ({formatNumber(photos.length)})
+              </span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isVideosActive}
+              onClick={() => {
+                setActiveTab("videos");
+                setSelectedTag("all");
+              }}
+              className={`as-gal-tab text-sm sm:text-[15px] ${
+                isVideosActive ? "is-active" : ""
+              }`}
+            >
+              {g.tabs.videos}{" "}
+              <span className="text-xs opacity-65">
+                ({formatNumber(videos.length)})
+              </span>
+            </button>
+
+            {photoTags.map((tag) => {
+              const isTagActive = activeTab === "photos" && selectedTag === tag;
+              return (
+                <button
+                  key={tag}
+                  type="button"
+                  role="tab"
+                  aria-selected={isTagActive}
+                  onClick={() => {
+                    setActiveTab("photos");
+                    setSelectedTag(tag);
+                  }}
+                  className={`as-gal-tab text-sm sm:text-[15px] ${
+                    isTagActive ? "is-active" : ""
+                  }`}
+                >
+                  {tag}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Clean Edge-to-Edge Media Grid (as-gal style: 10px mobile/tablet, 12px desktop) */}
+        {loading ? (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 lg:gap-3">
+            {Array.from({ length: 8 }).map((_, idx) => (
+              <div
+                key={idx}
+                className="aspect-[4/3] w-full rounded-lg bg-[#F4ECDB] animate-pulse"
+              />
             ))}
           </div>
-        )}
-      </div>
-
-      {/* কন্টেন্ট ডিসপ্লে */}
-      {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {Array.from({ length: 6 }).map((_, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-2xl p-3 border border-border-soft/50 shadow-xs animate-pulse"
-            >
-              <div className="w-full h-56 rounded-xl bg-surface-tint" />
-              <div className="h-4 bg-surface-tint rounded w-3/4 mt-4" />
-            </div>
-          ))}
-        </div>
-      ) : error ? (
-        <div className="text-center py-14 px-6 bg-white rounded-2xl border border-border-soft shadow-xs max-w-xl mx-auto">
-          <p className="text-sm font-bold text-primary">{g.errorText}</p>
-        </div>
-      ) : activeTab === "photos" ? (
-        filteredPhotos.length === 0 ? (
-          <div className="text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-border-soft max-w-xl mx-auto space-y-2">
-            <Camera className="w-10 h-10 text-accent mx-auto opacity-80" />
-            <h3 className="text-base font-black text-primary">
-              {g.emptyTitle}
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600">
-              {g.emptySubtitle}
-            </p>
+        ) : error ? (
+          <div className="text-center py-14 px-6 bg-white/85 rounded-xl border border-[#C79A3E]/30 max-w-xl mx-auto">
+            <p className="text-sm font-bold text-[#0E2A4A]">{g.errorText}</p>
           </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPhotos.map((photo, idx) => (
-              <button
-                key={photo._id}
-                type="button"
-                onClick={() => setLightboxIndex(idx)}
-                className="text-left bg-white rounded-2xl p-3 border border-border-soft shadow-sm group hover:shadow-lg hover:border-accent transition-all cursor-pointer"
-              >
-                <div className="w-full h-56 bg-surface-tint rounded-xl relative overflow-hidden border border-border-soft/40">
+        ) : activeTab === "photos" ? (
+          filteredPhotos.length === 0 ? (
+            <div className="text-center py-16 px-6 bg-white/80 rounded-xl border border-dashed border-[#C79A3E]/40 max-w-xl mx-auto space-y-2">
+              <Camera className="w-10 h-10 text-[#C79A3E] mx-auto opacity-85" />
+              <h3 className="as-disp text-base font-bold text-[#13233B]">
+                {g.emptyTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#52607A]">
+                {g.emptySubtitle}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 lg:gap-3">
+              {filteredPhotos.map((photo, idx) => (
+                <button
+                  key={photo._id}
+                  type="button"
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#081B33] text-start cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C79A3E]"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={photo.url}
                     alt={photo.title || "Gallery photo"}
                     loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
-                      <ZoomIn className="w-4 h-4" />
+                  {/* Fade-in Dark Gradient Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-3 sm:p-4">
+                    {photo.tag && (
+                      <span className="mb-1.5 inline-block w-fit rounded bg-[#E6C97F] px-2 py-0.5 text-[10px] font-bold text-[#081B33]">
+                        {photo.tag}
+                      </span>
+                    )}
+                    <h2 className="as-disp text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">
+                      {photo.title}
+                    </h2>
+                    <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#E6C97F]">
+                      <ZoomIn className="w-3.5 h-3.5" />
                       {g.viewPhoto}
                     </span>
                   </div>
-                  {photo.tag && (
-                    <span className="absolute top-3 left-3 bg-accent text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                      {photo.tag}
-                    </span>
-                  )}
-                </div>
-                <div className="pt-3 px-1">
-                  <h2 className="text-xs sm:text-sm font-bold text-primary line-clamp-2 leading-snug group-hover:text-accent transition-colors">
-                    {photo.title}
-                  </h2>
-                </div>
-              </button>
-            ))}
-          </div>
-        )
-      ) : activeTab === "videos" ? (
-        videos.length === 0 ? (
-          <div className="text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-border-soft max-w-xl mx-auto space-y-2">
-            <Video className="w-10 h-10 text-accent mx-auto opacity-80" />
-            <h3 className="text-base font-black text-primary">
-              {g.emptyTitle}
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600">
-              {g.emptySubtitle}
-            </p>
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
-            {videos.map((video) => {
-              const info = getVideoPlaybackInfo(video.url, video.platform);
-              return (
-                <button
-                  key={video._id}
-                  type="button"
-                  onClick={() => setActiveVideo(video)}
-                  className="text-left bg-white rounded-2xl p-4 border border-border-soft shadow-sm group hover:shadow-lg hover:border-accent transition-all flex flex-col justify-between cursor-pointer"
-                >
-                  <div className="w-full h-56 sm:h-64 bg-primary rounded-xl flex flex-col items-center justify-center text-white relative overflow-hidden border border-border-soft/40">
+                </button>
+              ))}
+            </div>
+          )
+        ) : activeTab === "videos" ? (
+          videos.length === 0 ? (
+            <div className="text-center py-16 px-6 bg-white/80 rounded-xl border border-dashed border-[#C79A3E]/40 max-w-xl mx-auto space-y-2">
+              <Video className="w-10 h-10 text-[#C79A3E] mx-auto opacity-85" />
+              <h3 className="as-disp text-base font-bold text-[#13233B]">
+                {g.emptyTitle}
+              </h3>
+              <p className="text-xs sm:text-sm text-[#52607A]">
+                {g.emptySubtitle}
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 lg:gap-3">
+              {videos.map((video) => {
+                const info = getVideoPlaybackInfo(video.url, video.platform);
+                return (
+                  <button
+                    key={video._id}
+                    type="button"
+                    onClick={() => setActiveVideo(video)}
+                    className="group relative aspect-video w-full overflow-hidden rounded-lg bg-[#081B33] text-start cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C79A3E]"
+                  >
                     {info.thumbnailUrl && (
+                      /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={info.thumbnailUrl}
                         alt={video.title || "Video thumbnail"}
                         loading="lazy"
-                        className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
+                        className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-110"
                       />
                     )}
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-black/30 to-transparent" />
-                    <div className="relative z-10 w-14 h-14 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ring-4 ring-white/25">
-                      <Play className="w-6 h-6 text-white fill-white ml-0.5" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/90 text-[#081B33] shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-[#E6C97F]">
+                        <Play className="h-5 w-5 fill-current ml-0.5" />
+                      </div>
                     </div>
-                    <span className="absolute top-3 left-3 z-10 bg-black/65 text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full">
+                    <span className="absolute top-2.5 left-2.5 rounded bg-[#081B33]/80 border border-[#E6C97F]/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E6C97F]">
                       {info.platformLabel}
                     </span>
                     {video.length && (
-                      <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 bg-black/80 text-white text-[10px] font-mono px-2 py-0.5 rounded">
+                      <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-mono text-white">
                         <Clock className="w-3 h-3" />
                         {video.length}
                       </span>
                     )}
-                    <span className="absolute bottom-3 left-3 z-10 text-xs font-bold text-white/95">
-                      {g.watchVideo}
-                    </span>
-                  </div>
+                    <div className="absolute bottom-2.5 left-3 right-16">
+                      <h2 className="as-disp text-xs sm:text-sm font-semibold text-white line-clamp-1">
+                        {video.title}
+                      </h2>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          )
+        ) : combinedItems.length === 0 ? (
+          <div className="text-center py-16 px-6 bg-white/80 rounded-xl border border-dashed border-[#C79A3E]/40 max-w-xl mx-auto space-y-2">
+            <Camera className="w-10 h-10 text-[#C79A3E] mx-auto opacity-85" />
+            <h3 className="as-disp text-base font-bold text-[#13233B]">
+              {g.emptyTitle}
+            </h3>
+            <p className="text-xs sm:text-sm text-[#52607A]">
+              {g.emptySubtitle}
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 lg:gap-3">
+            {combinedItems.map((item) => {
+              if (item.mediaKind === "photo") {
+                return (
+                  <button
+                    key={item._id}
+                    type="button"
+                    onClick={() => setLightboxIndex(item.photoIndex)}
+                    className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#081B33] text-start cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C79A3E]"
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={item.url}
+                      alt={item.title || "Gallery photo"}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-3 sm:p-4">
+                      {item.tag && (
+                        <span className="mb-1.5 inline-block w-fit rounded bg-[#E6C97F] px-2 py-0.5 text-[10px] font-bold text-[#081B33]">
+                          {item.tag}
+                        </span>
+                      )}
+                      <h2 className="as-disp text-xs sm:text-sm font-semibold text-white line-clamp-2 leading-snug">
+                        {item.title}
+                      </h2>
+                      <span className="mt-1 inline-flex items-center gap-1 text-[11px] text-[#E6C97F]">
+                        <ZoomIn className="w-3.5 h-3.5" />
+                        {g.viewPhoto}
+                      </span>
+                    </div>
+                  </button>
+                );
+              }
 
-                  <div className="pt-4">
-                    <h2 className="text-xs sm:text-sm font-bold text-primary line-clamp-2 leading-snug group-hover:text-accent transition-colors">
-                      {video.title}
+              const info = getVideoPlaybackInfo(item.url, item.platform);
+              return (
+                <button
+                  key={item._id}
+                  type="button"
+                  onClick={() => setActiveVideo(item)}
+                  className="group relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#081B33] text-start cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#C79A3E]"
+                >
+                  {info.thumbnailUrl && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={info.thumbnailUrl}
+                      alt={item.title || "Video thumbnail"}
+                      loading="lazy"
+                      className="absolute inset-0 h-full w-full object-cover opacity-85 transition-transform duration-500 ease-out group-hover:scale-110"
+                    />
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-[#081B33] shadow-lg transition-all duration-300 group-hover:scale-110 group-hover:bg-[#E6C97F]">
+                      <Play className="h-5 w-5 fill-current ml-0.5" />
+                    </div>
+                  </div>
+                  <span className="absolute top-2.5 left-2.5 rounded bg-[#081B33]/80 border border-[#E6C97F]/30 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#E6C97F]">
+                    {info.platformLabel}
+                  </span>
+                  {item.length && (
+                    <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded bg-black/75 px-1.5 py-0.5 text-[10px] font-mono text-white">
+                      <Clock className="w-3 h-3" />
+                      {item.length}
+                    </span>
+                  )}
+                  <div className="absolute bottom-2.5 left-3 right-14">
+                    <h2 className="as-disp text-xs font-semibold text-white line-clamp-1">
+                      {item.title}
                     </h2>
                   </div>
                 </button>
               );
             })}
           </div>
-        )
-      ) : combinedItems.length === 0 ? (
-        <div className="text-center py-16 px-6 bg-white rounded-2xl border border-dashed border-border-soft max-w-xl mx-auto space-y-2">
-          <Camera className="w-10 h-10 text-accent mx-auto opacity-80" />
-          <h3 className="text-base font-black text-primary">{g.emptyTitle}</h3>
-          <p className="text-xs sm:text-sm text-slate-600">{g.emptySubtitle}</p>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {combinedItems.map((item) => {
-            if (item.mediaKind === "photo") {
-              return (
-                <button
-                  key={item._id}
-                  type="button"
-                  onClick={() => setLightboxIndex(item.photoIndex)}
-                  className="text-left bg-white rounded-2xl p-3 border border-border-soft shadow-sm group hover:shadow-lg hover:border-accent transition-all cursor-pointer"
-                >
-                  <div className="w-full h-56 bg-surface-tint rounded-xl relative overflow-hidden border border-border-soft/40">
-                    <img
-                      src={item.url}
-                      alt={item.title || "Gallery photo"}
-                      loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-bold text-white">
-                        <ZoomIn className="w-4 h-4" />
-                        {g.viewPhoto}
-                      </span>
-                    </div>
-                    {item.tag && (
-                      <span className="absolute top-3 left-3 bg-accent text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-                        {item.tag}
-                      </span>
-                    )}
-                  </div>
-                  <div className="pt-3 px-1">
-                    <h2 className="text-xs sm:text-sm font-bold text-primary line-clamp-2 leading-snug group-hover:text-accent transition-colors">
-                      {item.title}
-                    </h2>
-                  </div>
-                </button>
-              );
-            }
+        )}
+      </section>
 
-            const info = getVideoPlaybackInfo(item.url, item.platform);
-            return (
-              <button
-                key={item._id}
-                type="button"
-                onClick={() => setActiveVideo(item)}
-                className="text-left bg-white rounded-2xl p-3 border border-border-soft shadow-sm group hover:shadow-lg hover:border-accent transition-all cursor-pointer"
-              >
-                <div className="w-full h-56 bg-primary rounded-xl flex flex-col items-center justify-center text-white relative overflow-hidden border border-border-soft/40">
-                  {info.thumbnailUrl && (
-                    <img
-                      src={info.thumbnailUrl}
-                      alt={item.title || "Video thumbnail"}
-                      loading="lazy"
-                      className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-500"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-black/30 to-transparent" />
-                  <div className="relative z-10 w-14 h-14 bg-red-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform ring-4 ring-white/25">
-                    <Play className="w-6 h-6 text-white fill-white ml-0.5" />
-                  </div>
-                  <span className="absolute top-3 left-3 z-10 bg-black/65 text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-0.5 rounded-full">
-                    {info.platformLabel}
-                  </span>
-                  {item.length && (
-                    <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 bg-black/80 text-white text-[10px] font-mono px-2 py-0.5 rounded">
-                      <Clock className="w-3 h-3" />
-                      {item.length}
-                    </span>
-                  )}
-                  <span className="absolute bottom-3 left-3 z-10 text-xs font-bold text-white/95">
-                    {g.watchVideo}
-                  </span>
-                </div>
-                <div className="pt-3 px-1">
-                  <h2 className="text-xs sm:text-sm font-bold text-primary line-clamp-2 leading-snug group-hover:text-accent transition-colors">
-                    {item.title}
-                  </h2>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      {/* ফটো লাইটবক্স মোডাল */}
+      {/* Photo Lightbox Modal */}
       {activePhoto && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-[#081B33]/92 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setLightboxIndex(null)}
         >
           <div
-            className="relative w-full max-w-4xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-border-soft/40"
+            className="relative w-full max-w-5xl bg-[#050E1B] rounded-xl overflow-hidden shadow-2xl border border-[#E6C97F]/25"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-primary text-white">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-[#0B2340] border-b border-[#E6C97F]/20 text-white">
               <div className="flex items-center gap-2 min-w-0">
                 {activePhoto.tag && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-accent text-[10px] font-bold shrink-0">
+                  <span className="px-2.5 py-0.5 rounded bg-[#E6C97F] text-[#081B33] text-[10px] font-bold shrink-0">
                     {activePhoto.tag}
                   </span>
                 )}
-                <h3 className="text-xs sm:text-sm font-bold truncate">
+                <h3 className="as-disp text-xs sm:text-sm font-bold truncate">
                   {activePhoto.title}
                 </h3>
               </div>
@@ -449,17 +511,18 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                 type="button"
                 onClick={() => setLightboxIndex(null)}
                 aria-label={g.close}
-                className="p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg text-white/80 hover:text-[#E6C97F] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="relative bg-slate-950 flex items-center justify-center min-h-[280px] sm:min-h-[420px]">
+            <div className="relative bg-black flex items-center justify-center min-h-[280px] sm:min-h-[460px]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={activePhoto.url}
                 alt={activePhoto.title || "Gallery photo preview"}
-                className="max-w-full max-h-[75vh] object-contain"
+                className="max-w-full max-h-[78vh] object-contain"
               />
 
               {filteredPhotos.length > 1 && (
@@ -467,7 +530,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                   <button
                     type="button"
                     onClick={handlePrevPhoto}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-accent text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#081B33]/80 border border-[#E6C97F]/35 hover:bg-[#E6C97F] hover:text-[#081B33] text-[#E6C97F] flex items-center justify-center transition-colors cursor-pointer"
                     aria-label="Previous photo"
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -475,7 +538,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                   <button
                     type="button"
                     onClick={handleNextPhoto}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 hover:bg-accent text-white flex items-center justify-center transition-colors cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#081B33]/80 border border-[#E6C97F]/35 hover:bg-[#E6C97F] hover:text-[#081B33] text-[#E6C97F] flex items-center justify-center transition-colors cursor-pointer"
                     aria-label="Next photo"
                   >
                     <ChevronRight className="w-5 h-5" />
@@ -484,32 +547,37 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
               )}
             </div>
 
-            <div className="px-5 py-3 bg-white flex items-center justify-between text-xs text-slate-500 font-semibold">
-              <span className="truncate pr-4">{activePhoto.title}</span>
-              <span className="shrink-0 text-primary font-bold">
-                {lightboxIndex + 1} / {filteredPhotos.length}
+            <div className="px-5 py-3 bg-[#0B2340] border-t border-[#E6C97F]/20 text-white flex items-center justify-between text-xs">
+              <span className="truncate pr-4 text-white/85">
+                {activePhoto.title}
+              </span>
+              <span className="shrink-0 font-bold text-[#E6C97F]">
+                {formatNumber(lightboxIndex + 1)} /{" "}
+                {formatNumber(filteredPhotos.length)}
               </span>
             </div>
           </div>
         </div>
       )}
 
-      {/* ভিডিও প্লেয়ার মোডাল */}
+      {/* Video Player Modal */}
       {activeVideo && activeVideoInfo && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          className="fixed inset-0 z-50 bg-[#081B33]/92 backdrop-blur-sm flex items-center justify-center p-4"
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-4xl bg-slate-950 rounded-2xl overflow-hidden shadow-2xl border border-white/15"
+            className="relative w-full max-w-4xl bg-[#050E1B] rounded-xl overflow-hidden shadow-2xl border border-[#E6C97F]/25"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-primary text-white">
+            <div className="flex items-center justify-between px-4 sm:px-5 py-3 bg-[#0B2340] border-b border-[#E6C97F]/20 text-white">
               <div className="flex items-center gap-2 min-w-0">
-                <span className="px-2.5 py-0.5 rounded-full bg-accent text-[10px] font-bold uppercase shrink-0">
+                <span className="px-2.5 py-0.5 rounded bg-[#E6C97F] text-[#081B33] text-[10px] font-bold uppercase shrink-0">
                   {activeVideoInfo.platformLabel}
                 </span>
-                <h3 className="text-xs sm:text-sm font-bold truncate">
+                <h3 className="as-disp text-xs sm:text-sm font-bold truncate">
                   {activeVideo.title}
                 </h3>
               </div>
@@ -517,7 +585,7 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                 type="button"
                 onClick={() => setActiveVideo(null)}
                 aria-label={g.close}
-                className="p-1.5 rounded-lg hover:bg-white/15 transition-colors cursor-pointer shrink-0"
+                className="p-1.5 rounded-lg text-white/80 hover:text-[#E6C97F] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -544,14 +612,14 @@ export default function GalleryTab({ initialGallery = { photos: [], videos: [] }
                 />
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-white p-6 text-center space-y-3">
-                  <p className="text-sm font-semibold text-slate-300">
+                  <p className="text-sm font-semibold text-white/75">
                     {g.unsupportedEmbed}
                   </p>
                   <a
                     href={activeVideoInfo.originalUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-accent hover:bg-accent-hover text-white text-xs font-bold transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#E6C97F] text-[#081B33] text-xs font-bold transition-colors hover:brightness-105"
                   >
                     <ExternalLink className="w-4 h-4" />
                     <span>{g.openExternal}</span>

@@ -1230,6 +1230,101 @@
       "photoUnit": "Photos",
       "videoUnit": "Videos"
     },
+    "admissionPage": {
+      "eyebrow": "Admission",
+      "title": "Admission Information",
+      "subtitle": "Admissions are open. Fill out the form below or download the admission application form.",
+      "outcomesEyebrow": "Learning Outcomes",
+      "outcomesPrefix": "What Students Will",
+      "outcomesAccent": "Achieve",
+      "outcomesList": [
+        "Complete Quran Khatam with proper Tajweed",
+        "Practical method of five daily prayers (Salah)",
+        "30 selected Surahs memorized",
+        "6 Kalimahs with meaning",
+        "Essential daily Masnoon Duas",
+        "Sunnah practices for everyday routines",
+        "10 Quranic supplications (Munajat)",
+        "40 Hadiths with meaning",
+        "99 Beautiful Names of Allah (Asmaul Husna)",
+        "Foundational Islamic Aqeedah",
+        "Everyday Fiqh of Wudu, Ghusl, and purity",
+        "Islamic etiquette toward parents, teachers, and elders",
+        "Inspiring Seerah & stories of the Prophets and Sahabah"
+      ],
+      "enrollCta": "Enroll Now",
+      "downloadFormCta": "Download Application Form",
+      "processEyebrow": "Admission Process",
+      "processPrefix": "Enroll in Four",
+      "processAccent": "Simple Steps",
+      "processSubtitle": "Complete four straightforward steps to enroll your child at After School Maktab.",
+      "steps": [
+        {
+          "number": "1",
+          "title": "Submit Form",
+          "description": "Complete the online application form below or submit a printed copy directly at our office."
+        },
+        {
+          "number": "2",
+          "title": "Document Verification",
+          "description": "Our admission desk verifies the required documents and basic student information."
+        },
+        {
+          "number": "3",
+          "title": "Child Assessment",
+          "description": "A brief, friendly assessment helps place your child in the most suitable batch and level."
+        },
+        {
+          "number": "4",
+          "title": "Final Enrollment",
+          "description": "Confirm admission with fee submission and receive the student ID and class shift schedule."
+        }
+      ],
+      "docsTitle": "Required Documents",
+      "docsItems": [
+        "Birth Certificate",
+        "Previous Class Report Card",
+        "Photocopy of Parents' National ID (NID)",
+        "Attested Passport-Size Photograph of Student"
+      ],
+      "enrollEyebrow": "Admission Form",
+      "enrollPrefix": "Apply",
+      "enrollAccent": "Online",
+      "enrollIntro": "Submit the quick application form below to start enrollment. Our admission office will reach out promptly.",
+      "pdfCardTitle": "Admission Form & Pledge",
+      "pdfCardSubtitle": "View, print, or download the complete admission form",
+      "contactPhoneLabel": "Phone",
+      "contactEmailLabel": "Email",
+      "contactAddressLabel": "Address",
+      "contactHoursLabel": "Office Hours",
+      "formTitle": "Application Form",
+      "formSubtitle": "Please fill in accurate details below",
+      "fullFormLink": "Need to fill out the full detailed admission form?",
+      "fields": {
+        "studentName": "Student Name",
+        "studentNamePlaceholder": "Enter student's full name",
+        "fatherName": "Father's Name",
+        "fatherNamePlaceholder": "Enter father's full name",
+        "studentAge": "Student Age",
+        "studentAgePlaceholder": "e.g., 8 years",
+        "mobile": "Mobile Number",
+        "mobilePlaceholder": "01XXXXXXXXX",
+        "address": "Address",
+        "addressPlaceholder": "House/Village, Road, Area"
+      },
+      "submitBtn": "Submit Application",
+      "submittingBtn": "Submitting...",
+      "validation": {
+        "studentName": "Please enter the student's name.",
+        "fatherName": "Please enter the father's name.",
+        "mobile": "Please enter a valid mobile number.",
+        "address": "Please enter the address."
+      },
+      "successTitle": "Application Submitted Successfully!",
+      "successMessage": "JazakAllahu Khairan! Your child's admission application has been received. Our office will contact you shortly.",
+      "submitAnother": "Submit Another Application",
+      "errorFallback": "Failed to submit the application. Please try again."
+    },
     "contactPage": {
       "badge": "Contact & Support",
       "title": "Contact & Official Information",
