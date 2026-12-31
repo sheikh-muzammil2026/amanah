@@ -2,9 +2,32 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Laptop, MapPin } from "lucide-react";
+import {
+  ArrowRight,
+  BookMarked,
+  BookOpen,
+  Calendar,
+  Clock,
+  GraduationCap,
+  Languages,
+  Megaphone,
+  Sparkles,
+  Users,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { OrnamentalDivider } from "@/components/home/OrnamentalDivider";
+
+const PROGRAM_ICONS = [
+  BookOpen,
+  GraduationCap,
+  Users,
+  Sparkles,
+  Languages,
+  Clock,
+  BookMarked,
+  Calendar,
+  Megaphone,
+];
 
 export default function ProgramsSection() {
   const { t, dir } = useLanguage();
@@ -35,8 +58,8 @@ export default function ProgramsSection() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {cards.map((card) => {
-            const CardIcon = card.id === "offline" ? MapPin : Laptop;
+          {cards.map((card, idx) => {
+            const CardIcon = PROGRAM_ICONS[idx % PROGRAM_ICONS.length];
             return (
               <Link
                 key={card.id}

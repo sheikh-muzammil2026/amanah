@@ -32,8 +32,11 @@ import PageHero from "@/components/public/shared/PageHero";
 import { OrnamentalDivider } from "@/components/home/OrnamentalDivider";
 
 export function BoardOfDirectorsView() {
-  const { t, dir } = useLanguage();
+  const { t, dir, language } = useLanguage();
   const leadership = siteConfig.maktab?.leadership || {};
+  const configuredDirectors = Array.isArray(siteConfig.directors)
+    ? siteConfig.directors.filter((m) => m && m.nameBn)
+    : [];
   const explicitMembers = Array.isArray(leadership.boardMembers)
     ? leadership.boardMembers.filter((m) => m && m.nameBn)
     : [];
@@ -41,7 +44,12 @@ export function BoardOfDirectorsView() {
     leadership.chiefAdvisor,
     leadership.chiefCoordinator,
   ].filter((m) => m && m.nameBn);
-  const members = explicitMembers.length > 0 ? explicitMembers : legacyMembers;
+  const members =
+    configuredDirectors.length > 0
+      ? configuredDirectors
+      : explicitMembers.length > 0
+        ? explicitMembers
+        : legacyMembers;
   const hasCoordinatorMessage = Boolean(leadership.chiefCoordinator?.messageBn);
 
   return (
@@ -76,11 +84,19 @@ export function BoardOfDirectorsView() {
                       </span>
                     )}
                     <h2 className="as-disp text-xl sm:text-2xl font-bold text-[#13233B]">
-                      {member.nameBn}
+                      {language === "en"
+                        ? member.nameEn || member.nameBn
+                        : language === "ar"
+                          ? member.nameAr || member.nameBn
+                          : member.nameBn}
                     </h2>
-                    {member.credentialBn && (
+                    {(member.credentialBn || member.credentialEn) && (
                       <p className="text-xs sm:text-sm text-[#52607A] leading-relaxed">
-                        {member.credentialBn}
+                        {language === "en"
+                          ? member.credentialEn || member.credentialBn
+                          : language === "ar"
+                            ? member.credentialAr || member.credentialBn
+                            : member.credentialBn}
                       </p>
                     )}
                   </div>
@@ -558,7 +574,7 @@ export function DeleteAccountView() {
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-sm">
               <a
                 href={`mailto:${siteConfig.contacts.email}?subject=${encodeURIComponent(
-                  "After School Maktab Account Deletion Request",
+                  `${siteConfig.name.en} Account Deletion Request`,
                 )}`}
                 className="inline-flex items-center gap-2 font-bold text-[#13233B] hover:text-[#9C7426] transition-colors"
               >

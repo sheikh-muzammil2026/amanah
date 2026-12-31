@@ -1599,7 +1599,7 @@ function ClassWiseResultContent({ initialData = null, initialUser = null }) {
                     </optgroup>
                   ))
                 ) : (
-                  <optgroup label="-- আফটার স্কুল মাকতাব কোর্সসমূহ --">
+                  <optgroup label={`-- ${siteConfig.name.bn} কোর্সসমূহ --`}>
                     {MAKTAB_DEPARTMENT_LIST.map((dept) => (
                       <option key={dept} value={dept}>
                         {dept}

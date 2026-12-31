@@ -172,7 +172,7 @@ export default function HeroSection() {
                           }`}
                       >
                         <small className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E6C97F] text-[#081B33] text-xs font-bold shadow-xs">
-                          <Sparkles className="w-3 h-3 shrink-0" />
+
                           <span>{slideTitle}</span>
                         </small>
                         <b className="as-disp block mt-2 text-lg sm:text-2xl font-bold text-white leading-snug drop-shadow pe-14">

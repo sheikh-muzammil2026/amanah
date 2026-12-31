@@ -462,7 +462,7 @@ export default function AdminDashboardOverview({ initialData = {} }) {
               <div className="min-w-0">
                 <h3 className="font-black text-slate-900 text-sm sm:text-base flex items-start sm:items-center gap-2 leading-snug">
                   <span className="text-accent shrink-0">🏫</span>
-                  <span>বিভাগ ও কোর্সভিত্তিক শিক্ষার্থী বণ্টন (আফটার স্কুল মাকতাব)</span>
+                  <span>বিভাগ ও কোর্সভিত্তিক শিক্ষার্থী বণ্টন ({siteConfig.name.bn})</span>
                 </h3>
                 <p className="text-[11px] sm:text-xs text-slate-500 mt-0.5">
                   সক্রিয় শিক্ষার্থীদের বিভাগ ও কোর্সভিত্তিক বিন্যাস

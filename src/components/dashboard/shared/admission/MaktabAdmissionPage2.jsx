@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import siteConfig from "@/config/siteConfig";
 import {
   MAKTAB_PLEDGE_TERMS,
   MAKTAB_GUARDIAN_DECLARATION,
@@ -41,11 +42,11 @@ export default function MaktabAdmissionPage2({
               lang="ar"
               className="as-arabic text-lg sm:text-xl font-bold !text-[#0E2A4A] leading-tight"
             >
-              معهد دار الأرقم
+              {siteConfig.name.ar}
             </span>
             <span className="hidden sm:inline text-[#9C7426] font-bold">|</span>
             <span className="font-ubuntu text-xs sm:text-sm font-extrabold tracking-wide text-[#0E2A4A] uppercase">
-              Darul Arqam Institute
+              {siteConfig.name.en}
             </span>
           </div>
           <p className="text-xs font-bold text-[#9C7426]">

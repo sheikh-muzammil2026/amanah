@@ -26,19 +26,19 @@ export default function GallerySection({
   const galleryItems =
     dbPhotos.length >= 4
       ? dbPhotos.slice(0, 7).map((photo, idx) => ({
-          id: photo._id || photo.id || `db-${idx}`,
-          image: photo.imageUrl || photo.url || photo.src || "/nice_campas.jpg",
-          caption:
-            photo.title ||
-            photo.caption ||
-            highlightCaptions[idx % highlightCaptions.length] ||
-            t("home.gallery.fallbackCaption"),
-        }))
+        id: photo._id || photo.id || `db-${idx}`,
+        image: photo.imageUrl || photo.url || photo.src || "/nice_campas.jpg",
+        caption:
+          photo.title ||
+          photo.caption ||
+          highlightCaptions[idx % highlightCaptions.length] ||
+          t("home.gallery.fallbackCaption"),
+      }))
       : galleryConfig.highlights.map((item, idx) => ({
-          id: `highlight-${idx}`,
-          image: item.image,
-          caption: highlightCaptions[idx] || item.caption,
-        }));
+        id: `highlight-${idx}`,
+        image: item.image,
+        caption: highlightCaptions[idx] || item.caption,
+      }));
 
   const [selectedItem, setSelectedItem] = useState(null);
 
@@ -75,9 +75,8 @@ export default function GallerySection({
               key={item.id}
               type="button"
               onClick={() => setSelectedItem(item)}
-              className={`as-tile-${idx} group relative overflow-hidden rounded-[22px] bg-[#081B33] text-start cursor-pointer shadow-sm hover:shadow-[0_24px_50px_-20px_rgba(8,27,51,0.5)] transition-shadow duration-500 ${
-                idx === 0 ? "col-span-2 lg:col-span-1" : ""
-              }`}
+              className={`as-tile-${idx} group relative overflow-hidden rounded-[22px] bg-[#081B33] text-start cursor-pointer shadow-sm hover:shadow-[0_24px_50px_-20px_rgba(8,27,51,0.5)] transition-shadow duration-500 ${idx === 0 ? "col-span-2 lg:col-span-1" : ""
+                }`}
             >
               <Image
                 src={item.image}

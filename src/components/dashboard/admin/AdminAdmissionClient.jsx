@@ -6,6 +6,7 @@ import { toast } from "react-toastify";
 import Link from "next/link";
 import { KeyRound, X, CheckCircle2, Loader2 } from "lucide-react";
 import { YEAR_LEVELS } from "@/lib/studentUtils";
+import siteConfig from "@/config/siteConfig";
 
 function extractAdmissionList(payload) {
   if (Array.isArray(payload)) return payload;
@@ -228,7 +229,7 @@ export default function AdminAdmissionDashboard({ initialData = {} }) {
       <div className="border-b border-gray-200 pb-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-xl sm:text-2xl font-black text-emerald-900">
-            ভর্তি আবেদনপত্র ব্যবস্থাপনা (আফটার স্কুল মাকতাব)
+            ভর্তি আবেদনপত্র ব্যবস্থাপনা ({siteConfig.name.bn})
           </h1>
           <p className="text-xs text-gray-500 mt-1">
             জমা হওয়া অনলাইন ভর্তি আবেদনসমূহ যাচাই, অফিস কর্তৃক পূরণীয় তথ্য সংযোজন ও অনুমোদন করুন।

@@ -15,60 +15,60 @@
  */
 
 export const siteConfig = {
-  dbName: process.env.MONGODB_DB_NAME || "afterschoolmaktab_ishwarganj",
+  dbName: process.env.MONGODB_DB_NAME || "amanah",
 
   // ---------------------------------------------------------------------------
-  // 1. INSTITUTION IDENTITY (After School Maktab – Ishwarganj Branch)
+  // 1. INSTITUTION IDENTITY (Amanah Academy – Single Source of Truth)
   // ---------------------------------------------------------------------------
   name: {
-    bn: "আফটার স্কুল মাকতাব",
-    en: "After School Maktab",
-    ar: "مكتب ما بعد المدرسة",
-    branchBn: "ইশ্বরগঞ্জ শাখা",
-    branchEn: "Ishwarganj Branch",
-    branchAr: "فرع إيشوارغنج",
-    short: "ASM",
-    shortBn: "(ইশ্বরগঞ্জ শাখা)",
-    initials: "ASM",
-    fullBn: "আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা",
-    fullEn: "After School Maktab – Ishwarganj Branch",
-    fullAr: "مكتب ما بعد المدرسة — فرع إيشوارغنج",
-    headerBn: "আফটার স্কুল মাকতাব",
-    headerEn: "After School Maktab",
-    headerAr: "مكتب ما بعد المدرسة",
-    upperEn: "AFTER SCHOOL MAKTAB – ISHWARGANJ",
+    bn: "আমানাহ অ্যাকাডেমি",
+    en: "Amanah Academy",
+    ar: "أكاديمية أمانة",
+    branchBn: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    branchEn: "Ishwarganj, Mymensingh",
+    branchAr: "إيشوارغنج، ميمنسينغ",
+    short: "AA",
+    shortBn: "(ঈশ্বরগঞ্জ, ময়মনসিংহ)",
+    initials: "AA",
+    fullBn: "আমানাহ অ্যাকাডেমি",
+    fullEn: "Amanah Academy",
+    fullAr: "أكاديمية أمانة",
+    headerBn: "আমানাহ অ্যাকাডেমি",
+    headerEn: "Amanah Academy",
+    headerAr: "أكاديمية أمانة",
+    upperEn: "AMANAH ACADEMY – ISHWARGANJ",
   },
 
   slogan: {
     bn: "প্রজন্মের আলোকিত পাঠশালা",
-    en: "Enlightened School of the Generation",
+    en: "Enlightened School for the Generation",
     ar: "مدرسة الجيل المشرق",
     taglineBn: "“প্রজন্মের আলোকিত পাঠশালা”",
-    taglineEn: "Enlightened School of the Generation",
+    taglineEn: "Enlightened School for the Generation",
     taglineAr: "مدرسة الجيل المشرق",
   },
 
   description: {
-    bn: "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
-    en: "An exceptional batch-based Quran and Islamic education initiative for kindergarten, school, college, and university students, men and women, and learners of all ages at After School Maktab – Ishwarganj Branch.",
-    ar: "مبادرة متميزة لتعليم القرآن والعلوم الإسلامية بنظام الدفعات لطلاب رياض الأطفال والمدارس والكليات والجامعات والرجال والنساء وجميع الأعمار.",
+    bn: "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার অনন্য আয়োজন।",
+    en: "A unique batch-based Quran and Islamic education initiative for kindergarten, school, college, and university students as well as learners of all ages at Amanah Academy.",
+    ar: "مبادرة متميزة لتعليم القرآن والعلوم الإسلامية بنظام الدفعات لطلاب رياض الأطفال والمدارس والكليات والجامعات وجميع الأعمار في أكاديمية أمانة.",
     shortBn:
-      "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
+      "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার অনন্য আয়োজন।",
     shortEn:
-      "An exceptional batch-based Quran and Islamic education initiative for students and learners of all ages in Ishwarganj.",
+      "A unique batch-based Quran and Islamic education initiative for students and learners of all ages at Amanah Academy, Ishwarganj, Mymensingh.",
   },
 
   establishedYear: {
     bn: "২০২৬",
     en: "2026",
-    displayBn: "০২ মে ২০২৬",
-    displayEn: "Est. May 2026",
+    displayBn: "২০২৬",
+    displayEn: "Est. 2026",
   },
 
   eiin: "",
   registrationNo: {
-    bn: "ইশ্বরগঞ্জ শাখা",
-    en: "Ishwarganj Branch",
+    bn: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    en: "Ishwarganj, Mymensingh",
   },
 
   academicSession: {
@@ -81,9 +81,194 @@ export const siteConfig = {
   },
 
   idPrefixes: {
-    staff: "ID NO-ASM ST-",
-    teacher: "ASM-T-",
-    certificateRefExample: "ASM/2026/COM-001",
+    staff: "ID NO-AA ST-",
+    teacher: "AA-T-",
+    certificateRefExample: "AA/2026/COM-001",
+  },
+
+  // ---------------------------------------------------------------------------
+  // 1B. DIRECTORS / MANAGEMENT, BATCH TIMINGS & PROSPECTUS PROGRAMS
+  // ---------------------------------------------------------------------------
+  directors: [
+    {
+      id: "maruf-al-mahmud",
+      nameBn: "মারুফ আল মাহমুদ",
+      nameEn: "Maruf Al Mahmud",
+      nameAr: "معروف المحمود",
+      roleBn: "পরিচালক",
+      roleEn: "Director",
+      roleAr: "المدير",
+      credentialBn: "পরিচালনায় — আমানাহ অ্যাকাডেমি",
+      credentialEn: "Management — Amanah Academy",
+      credentialAr: "الإدارة — أكاديمية أمانة",
+    },
+    {
+      id: "mujaddid-sanim",
+      nameBn: "মুজাদ্দিদ সানীম",
+      nameEn: "Mujaddid Sanim",
+      nameAr: "مجدد سنيم",
+      roleBn: "পরিচালক",
+      roleEn: "Director",
+      roleAr: "المدير",
+      credentialBn: "পরিচালনায় — আমানাহ অ্যাকাডেমি",
+      credentialEn: "Management — Amanah Academy",
+      credentialAr: "الإدارة — أكاديمية أمانة",
+    },
+  ],
+
+  batchTimings: {
+    dailyDurationBn: "প্রতিদিন মাত্র ১ ঘণ্টা",
+    dailyDurationEn: "Daily only 1 hour",
+    dailyDurationAr: "ساعة واحدة فقط يومياً",
+    shiftsSummaryBn: "সকাল-বিকাল, সন্ধ্যা — একাধিক ব্যাচের ব্যবস্থা",
+    shiftsSummaryEn: "Morning, Afternoon & Evening — Multiple Batches",
+    shiftsSummaryAr: "صباحاً وعصراً ومساءً — دفعات متعددة",
+    admissionStatusBn: "ভর্তি চলছে",
+    admissionStatusEn: "Admission Going On",
+    admissionStatusAr: "باب القبول مفتوح",
+    audienceBn:
+      "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার অনন্য আয়োজন",
+    audienceEn:
+      "A unique batch-based Quran and Islamic education initiative for kindergarten, school, college, and university students and learners of all ages",
+  },
+
+  guardianMessage: {
+    titleBn: "প্রিয় অভিভাবকগণ",
+    titleEn: "Dear Guardians",
+    paragraphsBn: [
+      "আমাদের সন্তানরা কেবল ভবিষ্যৎ এর উত্তরসূরি নয়। আমাদের সন্তানরা এক একটি পবিত্র আমানত—যাদের অন্তরে ঈমানের আলো জ্বালানো, চরিত্রে পবিত্রতা আনা এবং জীবনকে দ্বীনের ছায়ায় গড়ে তোলা, আমাদের সবার দায়িত্ব—আর সেই দায়িত্ব পালন করা মানেই একটি বড়ো ইবাদাতে শরিক হওয়া। আজকের সমাজে কেবল ভালো রেজাল্ট নয়, বরং প্রয়োজন এমন এক প্রজন্ম যারা সর্বদা আল্লাহভীরু, মা-বাবার অনুগত, নৈতিকভাবে দৃঢ়, এবং জীবনের প্রতিটি পদক্ষেপে দ্বীনের অনুসরণকারী হয়ে উঠবে।",
+      "এই বিশ্বাস ও দায়বদ্ধতা থেকেই আমানাহ অ্যাকাডেমির পথচলা। যেখানে শিশু-কিশোররা পাবে বিশুদ্ধ কুরআন শিক্ষা, ইসলামি ফিকহ, ইসলামি আকিদা, আদব-আখলাকের চর্চা এবং সুন্নাহভিত্তিক একটি দ্বীনি পরিবেশ। আমরা শুধু পড়ানোর মধ্যে সীমাবদ্ধ নই। আমরা গড়ে তুলতে চাই এমন এক আলোকিত প্রজন্ম, যারা হবে দুনিয়ার সৌন্দর্য ও আখিরাতের সফলতা।",
+    ],
+  },
+
+  visionExtended: {
+    titleBn: "আমাদের লক্ষ্য শুধু শিশুদের দ্বীন শিক্ষা নয়",
+    titleEn: "Our Mission Goes Beyond Children's Islamic Education",
+    paragraphsBn: [
+      "আমরা বিশ্বাস করি: সমাজের প্রতিটি মানুষ দ্বীন জানার অধিকার রাখে এবং দ্বীন শেখার প্রয়োজনও তাদের সবার। তাই আমানাহ অ্যাকাডেমিতে আমরা চালু করেছি সব বয়স ও শ্রেণি-পেশার মানুষের জন্য বিশেষ দ্বীনি শিক্ষার আয়োজন। বিভিন্ন কোর্সে চব্বিশ ঘণ্টা হতে মাত্র এক ঘণ্টা হতে পারে আপনার এবং আপনার সন্তানের দুনিয়া ও আখিরাতের পুঁজি।",
+      "আমরা শিক্ষক—আপনারা অভিভাবক ও দ্বীন প্রিয় মুসলমান। এই মহৎ যাত্রা আমাদের সম্মিলিত দায়িত্ব। একটি সিদ্ধান্ত—আপনার সন্তানের ভবিষ্যৎ যেমন বদলে দিতে পারে, তেমনি আপনার নিজের জীবনকেও আলোকিত করতে পারে।",
+      "আমানাহ অ্যাকাডেমির দরজা খোলা আপনার জন্য, আপনার সন্তানের জন্য এবং এই সমাজের প্রতিটি মানুষের হৃদয়ে দ্বীনের আলো পৌঁছে দেওয়ার জন্য। আজই যুক্ত হোন এই আলোর কাফেলায়। আপনার সন্তানকে দিন দ্বীনের ছায়ায় বেড়ে ওঠার সুযোগ, এবং নিজেকেও দিন; দ্বীনকে জানার ও ভালোবাসার সুযোগ।",
+    ],
+  },
+
+  programs: [
+    {
+      id: "after-school-maktab",
+      numberBn: "০১",
+      badgeBn: "শিশু ও কিশোর-কিশোরী · দৈনিক ১ ঘণ্টা",
+      badgeEn: "Children & Teens · Daily 1 Hour",
+      titleBn: "আফটার স্কুল মাকতাব",
+      titleEn: "After School Maktab",
+      descriptionBn:
+        "এই কোর্সটি কচিকাঁচা শিশু এবং কিশোর-কিশোরীদের জন্য বয়স আনুপাতিক উপযোগী সিলেবাসে প্রস্তুত করা হয়েছে। এখানে দৈনিক ১ ঘণ্টা করে কুরআনের অক্ষরজ্ঞান থেকে শুরু করে সম্পূর্ণ নাযেরায়ে কুরআন শেখানো হবে। পাশাপাশি কুরআনের মৌলিক ও ফজিলতপূর্ণ সূরা মুখস্থ, প্রয়োজনীয় দোয়া ও নির্বাচিত হাদিস মুখস্থ, মৌলিক আকিদা, প্রয়োজনীয় মাসআলা-মাসায়েলসহ প্রাথমিক ফিকহ ও আদব-আখলাক (ইসলামী শিষ্টাচার) শেখানো হবে।",
+      href: "/admission/form",
+      image: "/nice_campas.jpg",
+    },
+    {
+      id: "after-school-hifz",
+      numberBn: "০২",
+      badgeBn: "সাধারণ শিক্ষার পাশাপাশি হিফজ",
+      badgeEn: "Hifz Alongside Regular Schooling",
+      titleBn: "আফটার স্কুল হিফজ প্রোগ্রাম",
+      titleEn: "After School Hifz Program",
+      descriptionBn:
+        "অনেক অভিভাবকের স্বপ্ন—তাদের সন্তান যেন প্রাতিষ্ঠানিক পড়াশোনার ক্ষতি না করেই সাধারণ শিক্ষার পাশাপাশি একজন হাফেজে কুরআন হিসেবে গড়ে ওঠে। এই মহৎ চাওয়াকে সম্মান জানিয়ে আমরা চালু করেছি একটি বিশেষ হিফজ প্রোগ্রাম। এই প্রোগ্রামে অভিজ্ঞ ও যত্নশীল হাফেজ শিক্ষকদের তত্ত্বাবধানে শিক্ষার্থীরা প্রতিদিন নির্ধারিত সময় হিফজের পাঠ গ্রহণ করবে। বিশুদ্ধ উচ্চারণ, তাজবিদের সঠিক প্রয়োগ, এবং ইসলামি আদব-আখলাকের বাস্তবচর্চার মাধ্যমে শিক্ষার্থীদের জন্য ভারসাম্যপূর্ণ, অনুপ্রেরণামূলক ও সুন্নাহসম্মত পরিবেশে হিফজ করানো হবে, ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/assembly1.jpg",
+    },
+    {
+      id: "adult-education",
+      numberBn: "০৩",
+      badgeBn: "নারী ও পুরুষ · পৃথক ব্যাচ",
+      badgeEn: "Men & Women · Separate Batches",
+      titleBn: "বয়স্ক শিক্ষা কোর্স (নারী-পুরুষ)",
+      titleEn: "Adult Education Course (Men & Women)",
+      descriptionBn:
+        "যেসব প্রাপ্তবয়স্ক নারী ও পুরুষ শৈশবে মৌলিক দ্বীনি শিক্ষা অর্জনের সুযোগ থেকে বঞ্চিত হয়েছেন, তাদের জন্য এই কোর্সটি অত্যন্ত সহায়ক। দৈনিক মাত্র এক ঘণ্টার পরিকল্পিত পাঠদানের মাধ্যমে শিক্ষার্থীরা কুরআনের অক্ষরজ্ঞান থেকে বিশুদ্ধভাবে নাযেরা পড়তে পারা, গুরুত্বপূর্ণ দোয়া, আমল, ঈমান, আকিদা ও নামাজসহ অন্যান্য ইবাদাত সংশ্লিষ্ট মাসায়েল, এবং ইসলামি জীবনব্যবস্থার মৌলিক আদব-আখলাক শিখতে সক্ষম হবে। নারী ও পুরুষদের জন্য পৃথক যুগোপযোগী সিলেবাসের মাধ্যমে সম্মানজনক ও সহজবোধ্য পরিবেশে শিক্ষা প্রদান নিশ্চিত করা হবে, ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/teachers_training.jpg",
+    },
+    {
+      id: "tajweed-course",
+      numberBn: "০৪",
+      badgeBn: "মেয়াদ: ৩ মাস",
+      badgeEn: "Duration: 3 Months",
+      titleBn: "তাজবিদ কোর্স",
+      titleEn: "Tajweed Course",
+      descriptionBn:
+        "কুরআন তিলাওয়াতের সৌন্দর্য ও বিশুদ্ধতা অর্জনে তাজবিদের বিকল্প নেই। সব বয়সী শিক্ষার্থীদের জন্য উপযোগী এ কোর্সে তাজবিদের গুরুত্বপূর্ণ নিয়মাবলি সহজ ও বাস্তবসম্মতভাবে শেখানো হবে। তিন মাস মেয়াদি এ কোর্সটি শুধুমাত্র প্রাথমিক শিক্ষার্থীদের জন্য নয়, বরং যারা ইতিমধ্যে কুরআন তিলাওয়াত করতে পারেন তাদের জন্যও। এই কোর্সটি তিলাওয়াতকে আরও বিশুদ্ধ ও হৃদয়গ্রাহী করে তুলবে, ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/assembly3.jpg",
+    },
+    {
+      id: "arabic-quran-understanding",
+      numberBn: "০৫",
+      badgeBn: "মেয়াদ: ৬ মাস",
+      badgeEn: "Duration: 6 Months",
+      titleBn: "প্রাথমিক আরবি ভাষা শিক্ষা ও কুরআন অনুধাবন কোর্স",
+      titleEn: "Elementary Arabic Language & Quran Understanding Course",
+      descriptionBn:
+        "পবিত্র কুরআন শুধু তিলাওয়াতের গ্রন্থ নয়, বরং জীবন পরিচালনার সর্বোত্তম দিক-নির্দেশনা। সেই নির্দেশনা বুঝে গ্রহণ করতে হলে প্রয়োজন আরবি ভাষাগত দক্ষতা। ছয় মাস মেয়াদি এই কোর্সে আরবি ভাষার বুনিয়াদি ও প্রাসঙ্গিক ব্যাকরণ, শব্দার্থ ও বাক্যগঠন ইত্যাদির মাধ্যমে শিক্ষার্থীদের কুরআন বোঝার প্রাথমিক সক্ষমতা গড়ে তোলা হবে। এ কোর্স কুরআন পাঠে গভীরতা ও হৃদয়ঙ্গম উপলব্ধি এনে দেবে, ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/price.jpg",
+    },
+    {
+      id: "post-ssc-hsc-farze-ain",
+      numberBn: "০৬",
+      badgeBn: "মেয়াদ: ৪০ দিন",
+      badgeEn: "Duration: 40 Days",
+      titleBn: "এসএসসি ও এইচএসসি পরীক্ষা পরবর্তী ফরজে আইন কোর্স",
+      titleEn: "Post-SSC & HSC Farze Ain Course",
+      descriptionBn:
+        "এসএসসি ও এইচএসসি পরীক্ষার পর শিক্ষার্থীরা একটি দীর্ঘ ছুটি পেয়ে থাকে, যা অনেকেই অবহেলায় নষ্ট করে ফেলে। অথচ এই সময়টি হতে পারে আত্মগঠনের জন্য এক অনন্য সুযোগ। সে প্রেক্ষিতে আমাদের থাকছে ৪০ দিনের \"কোরআন শিক্ষা ও ফরজে আইন কোর্স\"। এ কোর্সে শিক্ষার্থীরা বিশুদ্ধভাবে কুরআন তিলাওয়াত শেখার পাশাপাশি ঈমান, নামাজ, রোজা, হালাল-হারাম, পর্দা, আখলাকসহ ইসলামের মৌলিক বিষয়গুলো সম্পর্কে পরিষ্কার ধারণা লাভ করবে। অ্যাকাডেমিক জীবনের গুরুত্বপূর্ণ এক সন্ধিক্ষণে এসে কোর্সটি শিক্ষার্থীদের দ্বীনি ভিত্তি গড়তে সহায়ক হবে, ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/Assembly2.jpg",
+    },
+    {
+      id: "fiqh-course",
+      numberBn: "০৭",
+      badgeBn: "সব বয়সী মানুষের জন্য",
+      badgeEn: "For All Ages",
+      titleBn: "ফিকহ শিক্ষা কোর্স",
+      titleEn: "Fiqh Education Course",
+      descriptionBn:
+        "ইসলামি জীবনযাপনে শরীয়তের সঠিক জ্ঞান অপরিহার্য। তাই আমাদের ফিকহ কোর্সে অন্তর্ভুক্ত করা হয়েছে নামাজ, রোজা, যাকাত, হজ্জসহ ইসলামী জীবনের মূল ভিত্তি ও আহকামের বিস্তারিত আলোচনা। এছাড়াও দৈনন্দিন জীবনে প্রযোজ্য হালাল-হারামের বিধানসমূহ সহজভাবে উপস্থাপন করা হবে। সব বয়সী মানুষের জন্য এটি হবে এক উপকারী ও প্রয়োজনীয় কোর্স, ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/prise.jpg",
+    },
+    {
+      id: "vacation-course",
+      numberBn: "০৮",
+      badgeBn: "স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী",
+      badgeEn: "School, College & University Students",
+      titleBn: "ভ্যাকেশন কোর্স",
+      titleEn: "Vacation Course",
+      descriptionBn:
+        "স্কুল, কলেজ ও বিশ্ববিদ্যালয়ে অধ্যয়নরত শিক্ষার্থীদের বিভিন্ন অ্যাকাডেমিক ছুটিকে কাজে লাগিয়ে প্রয়োজনীয় দ্বীন শেখানোর লক্ষ্যেই এই কোর্সটি তৈরি করা হয়েছে। এখানে শিক্ষার্থীরা বিশুদ্ধভাবে কুরআন তিলাওয়াত শিখার পাশাপাশি, ঈমান-ইবাদাত, লেনদেন, সামাজিকতা ও ইসলামি শিষ্টাচার বিষয়ে মৌলিক জ্ঞান অর্জন করবে এবং প্রয়োজনীয় দু'আ ও মাসআলা-মাসায়েল জানতে পারবে। যা তাদের দৈনন্দিন জীবনে দ্বীনের উপর দৃঢ়ভাবে চলতে সহায়ক হবে। তাই ছুটির সময়টুকু হয়ে উঠবে এক অর্থবহ ও বরকতময় আত্মগঠনের অনন্য সফর।",
+      href: "/admission/form",
+      image: "/nice_campas.jpg",
+    },
+    {
+      id: "dawah-course",
+      numberBn: "০৯",
+      badgeBn: "মেয়াদ: ৬ মাস",
+      badgeEn: "Duration: 6 Months",
+      titleBn: "দাওয়াহ কোর্স",
+      titleEn: "Dawah Course",
+      descriptionBn:
+        "দিকে দিকে ইসলামের বাণী পৌঁছে দিতে প্রয়োজন অসংখ্য দাঈ। সেই লক্ষ্যেই আমানাহ অ্যাকাডেমির উদ্যোগে চালু হয়েছে ৬ মাসের \"দাওয়াহ কোর্স\"। এ কোর্সে ধাপে ধাপে অন্তর্ভুক্ত রয়েছে দাওয়াহর মৌলিক শিক্ষা, কুরআন-হাদীস অধ্যয়ন, কার্যকর যোগাযোগ ও বক্তৃতা কৌশল, এবং তুলনামূলক ধর্মতত্ত্ব। অভিজ্ঞ দাঈ, আলেম ও প্রশিক্ষকদের তত্ত্বাবধানে গড়ে উঠবে এমন এক প্রজন্ম, যারা সঠিক জ্ঞান, উত্তম চরিত্র ও দক্ষতার সাথে ঘরে ঘরে ইসলামের সুমহান বার্তা পৌঁছে দিতে সক্ষম হবে ইন শা আল্লাহ।",
+      href: "/admission/form",
+      image: "/teachers_training.jpg",
+    },
+  ],
+
+  libraryAndActivities: {
+    libraryTitleBn: "পাঠাগার ও পাঠচক্র কার্যক্রম",
+    libraryDescriptionBn:
+      "বর্তমান ডিভাইস নির্ভর যুগে বই পড়ার অভ্যাস দ্রুত হারিয়ে যাচ্ছে; ফলে অল্প বয়সেই শিশুরা মোবাইলে আসক্ত হয়ে পড়ছে। একটি বইপ্রেমী প্রজন্ম গড়ে তুলতে আমানাহ অ্যাকাডেমি চালু করেছে শিশু-কিশোর বিশেষায়িত নিজস্ব পাঠাগার। এখানে শিক্ষার্থীরা বয়স উপযোগী ইসলামি গল্প, ইতিহাস, সিরাত, ইসলামি জ্ঞান, বিজ্ঞান ও সাহিত্যসহ নানা বিষয়ভিত্তিক বইয়ের সঙ্গে পরিচিত হবে। নিয়মিত পাঠাভ্যাস গড়ে তুলবে দৃঢ় কল্পনাশক্তি, সৃজনশীলতা ও পরিশীলিত মানসিকতা। সে লক্ষ্যেই থাকবে ধারাবাহিক পাঠচক্র, বিষয়ভিত্তিক আলোচনা সভা ও পাঠ প্রতিযোগিতা—যা পাঠাভ্যাসকে করবে আনন্দময় ও প্রাণবন্ত।",
+    otherTitleBn: "অন্যান্য কার্যক্রম",
+    otherDescriptionBn:
+      "এছাড়াও আমাদের এখানে থাকছে নফসের আত্মশুদ্ধির উদ্দেশ্যে নিয়মিত মাসিক ইসলাহি মজলিস, নারীদের জন্য বিশেষ তালীমের ব্যবস্থা, সময়ে সময়ে বিষয়ভিত্তিক সভা-সেমিনার, বিভিন্ন প্রতিযোগিতা এবং শিক্ষার্থীদের মানসিক ও চারিত্রিক উন্নয়নের জন্য কাউন্সেলিং কার্যক্রম, দক্ষতা বিকাশমূলক ওয়ার্কশপ ও বিভিন্ন সৃজনশীল অনুষ্ঠান।",
   },
 
   // ---------------------------------------------------------------------------
@@ -93,7 +278,7 @@ export const siteConfig = {
     trustedOrigins: [
       "http://localhost:3000",
       "http://127.0.0.1:3000",
-      process.env.NEXT_PUBLIC_SITE_URL || "https://afterschoolmaktab-ishwarganj.com",
+      process.env.NEXT_PUBLIC_SITE_URL || "https://amanahacademy.edu.bd",
     ],
   },
 
@@ -108,24 +293,24 @@ export const siteConfig = {
 
   seo: {
     siteUrl:
-      process.env.NEXT_PUBLIC_SITE_URL ||
-      "https://afterschoolmaktab-ishwarganj.com",
-    defaultTitle: "After School Maktab",
-    titleTemplate: "%s | After School Maktab (ইশ্বরগঞ্জ শাখা)",
+      process.env.NEXT_PUBLIC_SITE_URL || "https://amanahacademy.edu.bd",
+    defaultTitle: "Amanah Academy",
+    titleTemplate: "%s | আমানাহ অ্যাকাডেমি (Amanah Academy)",
     ogImage: "/og-image.png",
     ogImageWidth: 1200,
     ogImageHeight: 630,
-    ogImageAlt: "After School Maktab – Ishwarganj Branch",
+    ogImageAlt: "Amanah Academy – Enlightened School for the Generation",
     locale: "bn_BD",
     keywords: [
-      "After School Maktab",
-      "আফটার স্কুল মাকতাব",
-      "আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা",
+      "Amanah Academy",
+      "আমানাহ অ্যাকাডেমি",
+      "প্রজন্মের আলোকিত পাঠশালা",
+      "Amanah Academy Ishwarganj",
+      "ঈশ্বরগঞ্জ কুরআন শিক্ষা",
       "After School Maktab Ishwarganj",
-      "ইশ্বরগঞ্জ কুরআন শিক্ষা",
-      "Maktab Ishwarganj",
-      "Offline Quran Lessons Ishwarganj",
-      "Online Quran Lessons Bangladesh",
+      "After School Hifz Program",
+      "Tajweed Course",
+      "Dawah Course",
     ],
   },
 
@@ -162,75 +347,75 @@ export const siteConfig = {
   heroSlides: [
     {
       image: "/assembly1.jpg",
-      badgeBn: "শুভ উদ্বোধন · ০২ মে ২০২৬",
-      badgeEn: "Grand Opening · 02 May 2026",
-      badgeAr: "الافتتاح المبارك · ٠٢ مايو ٢٠٢٦",
-      titleBn: "শুভ উদ্বোধন · ০২ মে ২০২৬",
-      titleEn: "Grand Opening · 02 May 2026",
-      titleAr: "الافتتاح المبارك · ٠٢ مايو ٢٠٢٦",
-      subtitleBn: "আফটার স্কুল মাকতাবের শুভ উদ্বোধন",
-      subtitleEn: "Grand Inauguration of After School Maktab",
-      subtitleAr: "الافتتاح الرسمي لمكتب ما بعد المدرسة",
+      badgeBn: "ভর্তি চলছে · প্রতিদিন মাত্র ১ ঘণ্টা",
+      badgeEn: "Admission Going On · Daily 1 Hour",
+      badgeAr: "باب القبول مفتوح · ساعة واحدة يومياً",
+      titleBn: "আমানাহ অ্যাকাডেমি",
+      titleEn: "Amanah Academy",
+      titleAr: "أكاديمية أمانة",
+      subtitleBn: "প্রজন্মের আলোকিত পাঠশালা",
+      subtitleEn: "Enlightened School for the Generation",
+      subtitleAr: "مدرسة الجيل المشرق",
     },
     {
       image: "/teachers_training.jpg",
-      badgeBn: "প্রধান উপদেষ্টা",
-      badgeEn: "Chief Advisor",
-      badgeAr: "المستشار الرئيسي",
-      titleBn: "প্রধান উপদেষ্টা",
-      titleEn: "Chief Advisor",
-      titleAr: "المستشار الرئيسي",
-      subtitleBn: "প্রফেসর ডক্টর ফজলে ইলাহী",
-      subtitleEn: "Professor Dr. Fazle Elahi",
-      subtitleAr: "الأستاذ الدكتور فضل إلهي",
+      badgeBn: "ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষা",
+      badgeEn: "Batch-Based Quran & Islamic Education",
+      badgeAr: "تعليم القرآن والعلوم الإسلامية بالدفعات",
+      titleBn: "সকাল-বিকাল, সন্ধ্যা",
+      titleEn: "Morning, Afternoon & Evening",
+      titleAr: "صباحاً وعصراً ومساءً",
+      subtitleBn: "সববয়সী শিক্ষার্থীদের জন্য একাধিক ব্যাচের ব্যবস্থা",
+      subtitleEn: "Multiple batches for learners of all ages",
+      subtitleAr: "دفعات متعددة لجميع الأعمار",
     },
     {
       image: "/nice_campas.jpg",
-      badgeBn: "অভিভাবকদের জন্য সেমিনার",
-      badgeEn: "Guardians Seminar",
-      badgeAr: "ندوة أولياء الأمور",
-      titleBn: "অভিভাবকদের জন্য সেমিনার",
-      titleEn: "Seminar for Guardians",
-      titleAr: "ندوة لأولياء الأمور",
-      subtitleBn: "ইসলামের আলোকে গুড প্যারেন্টিং",
-      subtitleEn: "Good Parenting in the Light of Islam",
-      subtitleAr: "التربية الصالحة في ضوء الإسلام",
+      badgeBn: "পাঠাগার ও পাঠচক্র কার্যক্রম",
+      badgeEn: "Library & Reading Circle",
+      badgeAr: "المكتبة وحلقات القراءة",
+      titleBn: "শিশু-কিশোর বিশেষায়িত পাঠাগার",
+      titleEn: "Dedicated Youth Library",
+      titleAr: "مكتبة مخصصة للأطفال والناشئة",
+      subtitleBn: "বইপ্রেমী ও আলোকিত প্রজন্ম গড়ে তোলার প্রয়াস",
+      subtitleEn: "Nurturing a book-loving and enlightened generation",
+      subtitleAr: "بناء جيل محب للقراءة ومستنير",
     },
   ],
 
   // ---------------------------------------------------------------------------
-  // 4. CONTACT & LOCATION INFO (UPDATE ISHWARGANJ BRANCH PLACEHOLDERS HERE)
+  // 4. CONTACT & LOCATION INFO
   // ---------------------------------------------------------------------------
   contacts: {
     phone: ["01602-121642", "01744-652513"],
-    phoneBn: ["০১৬০২-১২১৬৪২", "০১৭৪৪-৬৫২৫১৩"],
+    phoneBn: ["০১৬০২-১২১ ৬৪২", "০১৭৪৪-৬৫২৫১৩"],
     primaryPhone: "01602-121642, 01744-652513",
     primaryPhoneIntl: "+8801602-121642, +8801744-652513",
-    primaryPhoneBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    primaryPhoneBn: "০১৬০২-১২১ ৬৪২, ০১৭৪৪-৬৫২৫১৩",
     primaryPhoneAr: "٠١٦٠٢-١٢١٦٤٢، ٠١٧٤٤-٦٥٢٥١٣",
     officePhone: "01602-121642, 01744-652513",
-    officePhoneBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    officePhoneBn: "০১৬০২-১২১ ৬৪২, ০১৭৪৪-৬৫২৫১৩",
     officePhoneAr: "٠١٦٠٢-١٢١٦٤٢، ٠١٧٤٤-٦٥٢٥١٣",
     whatsapp: "01602-121642",
     whatsappRaw: "8801602121642",
-    whatsappBn: "০১৬০২-১২১৬৪২, ০১৭৪৪-৬৫২৫১৩",
-    email: "ishwarganj@afterschoolmaktab.com",
-    emailHref: "mailto:ishwarganj@afterschoolmaktab.com",
-    website: "https://afterschoolmaktab-ishwarganj.com",
-    domain: "afterschoolmaktab-ishwarganj.com",
+    whatsappBn: "০১৬০২-১২১ ৬৪২, ০১৭৪৪-৬৫২৫১৩",
+    email: "info@amanahacademy.edu.bd",
+    emailHref: "mailto:info@amanahacademy.edu.bd",
+    website: "https://amanahacademy.edu.bd",
+    domain: "amanahacademy.edu.bd",
     portalEmailDomain:
-      process.env.NEXT_PUBLIC_PORTAL_EMAIL_DOMAIN || "portal.maktab.local",
+      process.env.NEXT_PUBLIC_PORTAL_EMAIL_DOMAIN || "portal.amanah.local",
   },
 
   address: {
-    bn: "কালীবাড়ি রোড [মন্দির সংলগ্ন], ঈশ্বরগঞ্জ, ময়মনসিংহ",
-    prospectusBn: "কালীবাড়ি রোড [মন্দির সংলগ্ন], ঈশ্বরগঞ্জ, ময়মনসিংহ",
-    en: "Kalibari Road [Adjacent to Mandir], Ishwarganj, Mymensingh, Bangladesh.",
-    ar: "طريق كاليباري [بجوار المعبد]، إيشوارغنج، ميمنسينغ، بنغلاديش.",
+    bn: "কালীবাড়ি রোড [মন্দির সংলগ্ন] ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    prospectusBn: "কালীবাড়ি রোড [মন্দির সংলগ্ন] ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    en: "Kalibari Road (Adjacent to Mandir), Ishwarganj, Mymensingh",
+    ar: "طريق كاليباري [بجوار المعبد]، إيشوارغنج، ميمنسينغ",
     shortBn: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
     shortEn: "Ishwarganj, Mymensingh",
     shortAr: "إيشوارغنج، ميمنسينغ",
-    campusAddressBn: "কালীবাড়ি রোড [মন্দির সংলগ্ন], ঈশ্বরগঞ্জ, ময়মনসিংহ",
+    campusAddressBn: "কালীবাড়ি রোড [মন্দির সংলগ্ন] ঈশ্বরগঞ্জ, ময়মনসিংহ",
     district: "ময়মনসিংহ",
     districtEn: "Mymensingh",
     division: "ময়মনসিংহ",
@@ -246,15 +431,15 @@ export const siteConfig = {
     displayRadiusMeters: 20,
     maxAllowedAccuracyMeters: 500,
     accuracyToleranceMeters: 50,
-    nameBn: "আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা ক্যাম্পাস",
-    nameEn: "After School Maktab – Ishwarganj Campus",
+    nameBn: "আমানাহ অ্যাকাডেমি ক্যাম্পাস",
+    nameEn: "Amanah Academy Campus",
     timezone: "Asia/Dhaka",
   },
 
   officeHours: {
-    bn: "শনিবার - বৃহস্পতিবার, সকাল ৯টা - রাত ৮টা",
-    en: "Saturday - Thursday, 9:00 AM - 8:00 PM",
-    ar: "السبت - الخميس، ٩:٠٠ صباحاً - ٨:٠٠ مساءً",
+    bn: "শনিবার - বৃহস্পতিবার, সকাল-বিকাল ও সন্ধ্যা",
+    en: "Saturday - Thursday, Morning, Afternoon & Evening",
+    ar: "السبت - الخميس، صباحاً وعصراً ومساءً",
   },
 
   googleMapEmbedUrl:
@@ -265,29 +450,46 @@ export const siteConfig = {
   // ---------------------------------------------------------------------------
   socials: {
     facebook: "https://www.facebook.com/",
-    facebookHandle: "afterschoolmaktab.ishwarganj",
-    facebookLabel: "After School Maktab – Ishwarganj",
+    facebookHandle: "amanahacademy.ishwarganj",
+    facebookLabel: "Amanah Academy – Ishwarganj",
     youtube: "https://www.youtube.com/",
-    youtubeHandle: "@afterschoolmaktab-ishwarganj",
-    youtubeLabel: "After School Maktab – Ishwarganj",
+    youtubeHandle: "@amanahacademy-ishwarganj",
+    youtubeLabel: "Amanah Academy – Ishwarganj",
     whatsapp: "https://wa.me/8801602121642",
   },
 
   // ---------------------------------------------------------------------------
   // 5B. OFFICIAL GOVERNING BODY & ZAKAT / SADAQAH DONATION DETAILS
   // ---------------------------------------------------------------------------
-  governingBody: [],
+  governingBody: [
+    {
+      id: "maruf-al-mahmud",
+      nameBn: "মারুফ আল মাহমুদ",
+      nameEn: "Maruf Al Mahmud",
+      roleBn: "পরিচালক",
+      roleEn: "Director",
+      credentialBn: "পরিচালনায় — আমানাহ অ্যাকাডেমি",
+    },
+    {
+      id: "mujaddid-sanim",
+      nameBn: "মুজাদ্দিদ সানীম",
+      nameEn: "Mujaddid Sanim",
+      roleBn: "পরিচালক",
+      roleEn: "Director",
+      credentialBn: "পরিচালনায় — আমানাহ অ্যাকাডেমি",
+    },
+  ],
 
   donation: {
-    accountName: "As-Salam Ideal Madrasah",
+    accountName: "Amanah Academy",
     accountNumber: "190712100000015",
     bankName: "Shahjalal Islami Bank PLC",
-    branchName: "Habiganj Branch",
-    bankFull: "Shahjalal Islami Bank PLC, Habiganj Branch",
-    mobileBankingLabel: "bKash Merchant / Nagad Personal",
+    branchName: "Ishwarganj Branch",
+    bankFull: "Shahjalal Islami Bank PLC, Ishwarganj",
+    mobileBankingLabel: "bKash / Nagad",
     mobileBankingShortLabel: "bKash / Nagad",
-    mobileBankingNumber: "01748-868161",
-    mobileBankingNumberBn: "০১৭৪৮-৮৬৮১৬১",
+    mobileBankingNumber: "01602-121642",
+    mobileBankingNumberBn: "০১৬০২-১২১ ৬৪২",
   },
 
   // ---------------------------------------------------------------------------
@@ -302,7 +504,7 @@ export const siteConfig = {
       {
         fundKey: "general_fund",
         accountNumber: "19071310000015",
-        name: "As-Salam Ideal Madrasah",
+        name: "Amanah Academy",
         nameBn: "জেনারেল ব্যাংক হিসাব-১৫",
         openingBalance: 25069.02,
         isDefault: true,
@@ -311,7 +513,7 @@ export const siteConfig = {
       {
         fundKey: "future_fund",
         accountNumber: "19071213000673",
-        name: "As-Salam Ideal Madrasah(Future Fund)",
+        name: "Amanah Academy (Future Fund)",
         nameBn: "ফিউচার ফান্ড ব্যাংক হিসাব-৬৭৩",
         openingBalance: 38220.52,
         isDefault: false,
@@ -320,7 +522,7 @@ export const siteConfig = {
       {
         fundKey: "donation_fund",
         accountNumber: "19071210000674",
-        name: "As-Salam Ideal Madrasah(Donation Fund)",
+        name: "Amanah Academy (Donation Fund)",
         nameBn: "ডোনেশন ফান্ড ব্যাংক হিসাব-৬৭৪",
         openingBalance: 202892.51,
         isDefault: false,
@@ -329,7 +531,7 @@ export const siteConfig = {
       {
         fundKey: "zakath_fund",
         accountNumber: "19071210000675",
-        name: "As-Salam Ideal Madrasah(Zakath Fund)",
+        name: "Amanah Academy (Zakath Fund)",
         nameBn: "যাকাত ফান্ড ব্যাংক হিসাব-৬৭৫",
         openingBalance: 9371.1,
         isDefault: false,
@@ -338,7 +540,7 @@ export const siteConfig = {
       {
         fundKey: "yeatim_fund",
         accountNumber: "19071210000804",
-        name: "As-Salam Ideal Madrasah(Yeatim Fund)",
+        name: "Amanah Academy (Yeatim Fund)",
         nameBn: "এয়াতিম ফান্ড ব্যাংক হিসাব-৮০৪",
         openingBalance: 169479.47,
         isDefault: false,
@@ -367,16 +569,16 @@ export const siteConfig = {
     academicYearEn: "2026",
     formRoute: "/admission/form",
     badgeText: {
-      bn: "ভর্তি চলছে • ইশ্বরগঞ্জ শাখা",
-      en: "Admissions Open • Ishwarganj Branch",
-      ar: "باب القبول مفتوح • فرع إيشوارغنج",
+      bn: "ভর্তি চলছে • আমানাহ অ্যাকাডেমি",
+      en: "Admission Going On • Amanah Academy",
+      ar: "باب القبول مفتوح • أكاديمية أمانة",
     },
     urgentNoticeBn:
-      "আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখায় সকাল, বিকাল ও সন্ধ্যা শিফটে ভর্তি চলছে! আসন সংখ্যা সীমিত।",
+      "আমানাহ অ্যাকাডেমিতে সকাল-বিকাল ও সন্ধ্যা একাধিক ব্যাচে ভর্তি চলছে! প্রতিদিন মাত্র ১ ঘণ্টা।",
     urgentNoticeEn:
-      "Admissions are now open for Morning, Afternoon, and Evening shifts at After School Maktab – Ishwarganj Branch!",
+      "Admission is going on at Amanah Academy across morning, afternoon, and evening batches — daily only 1 hour!",
     urgentNoticeAr:
-      "القبول مفتوح الآن في مكتب ما بعد المدرسة — فرع إيشوارغنج للفترات الصباحية والمسائية!",
+      "باب القبول مفتوح الآن في أكاديمية أمانة للفترات الصباحية والعصرية والمسائية — ساعة واحدة فقط يومياً!",
   },
 
   // ---------------------------------------------------------------------------
@@ -416,51 +618,51 @@ export const siteConfig = {
   },
 
   idCard: {
-    orgCode: "ASM",
+    orgCode: "AA",
     lostReturnNoteEn:
-      "If found, please return this card to the After School Maktab Ishwarganj Office or contact the official number listed below.",
+      "If found, please return this card to the Amanah Academy Office (Kalibari Road, Ishwarganj, Mymensingh) or contact the official number listed below.",
     lostReturnNoteBn:
-      "কার্ডটি হারানো অবস্থায় পাওয়া গেলে অনুগ্রহ করে আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা অফিসে জমা দিন অথবা নিচের নম্বরে যোগাযোগ করুন।",
+      "কার্ডটি হারানো অবস্থায় পাওয়া গেলে অনুগ্রহ করে আমানাহ অ্যাকাডেমি অফিসে (কালীবাড়ি রোড [মন্দির সংলগ্ন] ঈশ্বরগঞ্জ, ময়মনসিংহ) জমা দিন অথবা নিচের নম্বরে যোগাযোগ করুন।",
     whatsappDefaultMessage:
-      "আসসালামু আলাইকুম, আমি আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা সম্পর্কে জানতে চাই।",
+      "আসসালামু আলাইকুম, আমি আমানাহ অ্যাকাডেমি সম্পর্কে জানতে চাই।",
     whatsappDefaultMessageEn:
-      "Assalamu Alaikum, I would like to know more about After School Maktab – Ishwarganj Branch.",
+      "Assalamu Alaikum, I would like to know more about Amanah Academy.",
     whatsappDefaultMessageAr:
-      "السلام عليكم، أود معرفة المزيد عن مكتب ما بعد المدرسة — فرع إيشوارغنج.",
+      "السلام عليكم، أود معرفة المزيد عن أكاديمية أمانة.",
   },
 
   assistant: {
     chatbotWelcomeBn:
-      "আস-সালামু আলাইকুম! আমি আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখার এআই সহকারী। ভর্তি, ক্লাসের সময়সূচি, সিলেবাস বা নোটিশ সম্পর্কে যেকোনো প্রশ্ন করুন।",
+      "আস-সালামু আলাইকুম! আমি আমানাহ অ্যাকাডেমির এআই সহকারী। ভর্তি, কোর্স, ক্লাসের সময়সূচি, সিলেবাস বা নোটিশ সম্পর্কে যেকোনো প্রশ্ন করুন।",
     chatbotWelcomeEn:
-      "Assalamu Alaikum! I am the AI assistant of After School Maktab – Ishwarganj Branch. Ask me anything about admission, class schedule, syllabus, or notices.",
+      "Assalamu Alaikum! I am the AI assistant of Amanah Academy. Ask me anything about admission, courses, class schedule, syllabus, or notices.",
     chatbotWelcomeAr:
-      "السلام عليكم! أنا المساعد الذكي لمكتب ما بعد المدرسة — فرع إيشوارغنج. اسألني أي شيء حول القبول أو مواعيد الفصول أو المنهج أو الإعلانات.",
+      "السلام عليكم! أنا المساعد الذكي لأكاديمية أمانة. اسألني أي شيء حول القبول أو الدورات أو مواعيد الفصول أو المنهج أو الإعلانات.",
     fatwaHeaderBadgeBn: "শরয়ী ফতোয়া অনুসন্ধান ও রেফারেন্স সেবা",
   },
 
   // ---------------------------------------------------------------------------
-  // 7A. AFTER SCHOOL MAKTAB (ISHWARGANJ BRANCH) WEBSITE CONTENT
+  // 7A. AMANAH ACADEMY WEBSITE CONTENT (Derived from Prospectus)
   // ---------------------------------------------------------------------------
   maktab: {
     hero: {
       bismillah: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ",
-      badge: "",
-      headlinePrefix: "আফটার স্কুল",
-      headlineAccent: "মাকতাব",
-      branchBadge: "ইশ্বরগঞ্জ শাখা",
+      badge: "ভর্তি চলছে",
+      headlinePrefix: "আমানাহ",
+      headlineAccent: "অ্যাকাডেমি",
+      branchBadge: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
       description:
-        "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
+        "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার অনন্য আয়োজন।",
       primaryCta: { label: "ভর্তি আবেদন", href: "/admission" },
       secondaryCta: { label: "আরও জানুন", href: "/our-story" },
       quickPills: [
-        "দৈনিক ১ ঘণ্টা",
-        "সপ্তাহে ৬ দিন (শনি–বৃহঃ)",
-        "সকাল · বিকেল · সন্ধ্যা",
+        "প্রতিদিন মাত্র ১ ঘণ্টা",
+        "সকাল-বিকাল, সন্ধ্যা — একাধিক ব্যাচের ব্যবস্থা",
+        "ভর্তি চলছে",
       ],
       floatingCards: [
         { title: "তাজবীদসহ", subtitle: "কুরআন শিক্ষা ও খতম" },
-        { title: "৫", subtitle: "মূল বিষয়: কুরআন · সুন্নাহ · আকিদা" },
+        { title: "৯টি", subtitle: "ব্যাচভিত্তিক দ্বীনি কোর্স" },
       ],
     },
 
@@ -481,21 +683,21 @@ export const siteConfig = {
     ],
 
     about: {
-      eyebrow: "আমাদের সম্পর্কে",
+      eyebrow: "প্রিয় অভিভাবকগণ",
       headingPrefix: "জ্ঞান, চরিত্র ও",
-      headingAccent: "বিশ্বাসের",
-      headingSuffix: "ভিত্তি",
+      headingAccent: "ঈমানের",
+      headingSuffix: "আলোকিত পাঠশালা",
       paragraphs: [
-        "সন্তান আল্লাহর পক্ষ থেকে এক মহান নেয়ামত ও আমানত। তাই জাগতিক শিক্ষার পাশাপাশি তার হৃদয়ে ঈমান, কুরআন, আদব-আখলাক ও ইসলামী মূল্যবোধ গড়ে তোলা আমাদের দায়িত্ব।",
-        "বর্তমান সময়ে প্রযুক্তি আসক্তি, নৈতিক অবক্ষয় ও দ্বীন থেকে দূরত্বের কারণে সন্তানদের সঠিক দ্বীনি শিক্ষায় গড়ে তোলা অত্যন্ত জরুরি। এই দায়িত্ববোধ থেকেই ব্রিঃ জেঃ (অবঃ) হাসান মোঃ শামসুদ্দীন-এর তত্ত্বাবধানে শুরু হয়েছে “আফটার স্কুল মাকতাব” —স্কুল শিক্ষার্থীদের জন্য কুরআন ও বেসিক দ্বীন শিক্ষার একটি সুন্দর উদ্যোগ।",
-        "আমাদের লক্ষ্য—প্রতিটি শিশুকে কুরআনের সাথে যুক্ত করা, আল্লাহ ও রাসূল ﷺ-এর ভালোবাসায় গড়ে তোলা এবং আদর্শ মুসলিম, সুনাগরিক ও উত্তম চরিত্রের মানুষ হিসেবে গড়ে উঠতে সহায়তা করা।",
+        "আমাদের সন্তানরা কেবল ভবিষ্যৎ এর উত্তরসূরি নয়। আমাদের সন্তানরা এক একটি পবিত্র আমানত—যাদের অন্তরে ঈমানের আলো জ্বালানো, চরিত্রে পবিত্রতা আনা এবং জীবনকে দ্বীনের ছায়ায় গড়ে তোলা, আমাদের সবার দায়িত্ব—আর সেই দায়িত্ব পালন করা মানেই একটি বড়ো ইবাদাতে শরিক হওয়া। আজকের সমাজে কেবল ভালো রেজাল্ট নয়, বরং প্রয়োজন এমন এক প্রজন্ম যারা সর্বদা আল্লাহভীরু, মা-বাবার অনুগত, নৈতিকভাবে দৃঢ়, এবং জীবনের প্রতিটি পদক্ষেপে দ্বীনের অনুসরণকারী হয়ে উঠবে।",
+        "এই বিশ্বাস ও দায়বদ্ধতা থেকেই আমানাহ অ্যাকাডেমির পথচলা। যেখানে শিশু-কিশোররা পাবে বিশুদ্ধ কুরআন শিক্ষা, ইসলামি ফিকহ, ইসলামি আকিদা, আদব-আখলাকের চর্চা এবং সুন্নাহভিত্তিক একটি দ্বীনি পরিবেশ। আমরা শুধু পড়ানোর মধ্যে সীমাবদ্ধ নই। আমরা গড়ে তুলতে চাই এমন এক আলোকিত প্রজন্ম, যারা হবে দুনিয়ার সৌন্দর্য ও আখিরাতের সফলতা।",
+        "আমরা বিশ্বাস করি: সমাজের প্রতিটি মানুষ দ্বীন জানার অধিকার রাখে এবং দ্বীন শেখার প্রয়োজনও তাদের সবার। তাই আমানাহ অ্যাকাডেমিতে আমরা চালু করেছি সব বয়স ও শ্রেণি-পেশার মানুষের জন্য বিশেষ দ্বীনি শিক্ষার আয়োজন। বিভিন্ন কোর্সে চব্বিশ ঘণ্টা হতে মাত্র এক ঘণ্টা হতে পারে আপনার এবং আপনার সন্তানের দুনিয়া ও আখিরাতের পুঁজি।",
       ],
       routineHighlight: {
-        label: "ক্লাসের সময়",
-        value: "দৈনিক ১ ঘণ্টা | সপ্তাহে ৬ দিন (শনি–বৃহঃ) সকাল-বিকেল-সন্ধ্যা",
+        label: "ক্লাসের সময় ও ব্যাচ",
+        value: "প্রতিদিন মাত্র ১ ঘণ্টা | সকাল-বিকাল, সন্ধ্যা — একাধিক ব্যাচের ব্যবস্থা",
       },
       quote:
-        "আপনার সন্তানের সুন্দর ভবিষ্যৎ গড়ার এই ছোট্ট প্রয়াসে আপনিও আমাদের সাথে যুক্ত হোন। আল্লাহ আমাদের এই প্রচেষ্টা কবুল করুন। আমীন।",
+        "আমানাহ অ্যাকাডেমির দরজা খোলা আপনার জন্য, আপনার সন্তানের জন্য এবং এই সমাজের প্রতিটি মানুষের হৃদয়ে দ্বীনের আলো পৌঁছে দেওয়ার জন্য। আজই যুক্ত হোন এই আলোর কাফেলায়।",
       cta: { label: "আরও জানুন", href: "/our-story" },
     },
 
@@ -683,8 +885,8 @@ export const siteConfig = {
     },
 
     gallery: {
-      eyebrow: "Life at After School Maktab",
-      headingPrefix: "মাকতাবের",
+      eyebrow: "Life at Amanah Academy",
+      headingPrefix: "আমানাহ অ্যাকাডেমির",
       headingAccent: "প্রতিদিনের",
       headingSuffix: "জীবন",
       cta: { label: "View Gallery", href: "/gallery" },
@@ -692,9 +894,9 @@ export const siteConfig = {
         { caption: "ক্লাসরুম", image: "/nice_campas.jpg" },
         { caption: "নামাজ শিক্ষা", image: "/assembly1.jpg" },
         { caption: "সনদ বিতরণী", image: "/prise.jpg" },
-        { caption: "গুড প্যারেন্টিং সেমিনার", image: "/teachers_training.jpg" },
+        { caption: "বিষয়ভিত্তিক সেমিনার", image: "/teachers_training.jpg" },
         { caption: "অভিভাবক সভা", image: "/Assembly2.jpg" },
-        { caption: "দোয়া ও আমল", image: "/assembly3.jpg" },
+        { caption: "পাঠাগার ও পাঠচক্র", image: "/assembly3.jpg" },
         { caption: "পাঠদান", image: "/price.jpg" },
       ],
     },
@@ -706,21 +908,21 @@ export const siteConfig = {
       items: [
         {
           quote:
-            "'আফটার স্কুল মক্তব' আমাদের পরিবারের জন্য সত্যিই এক বড় আশীর্বাদ। আমার সন্তান কেবল ইংরেজি ও আরবি পড়ার ক্ষেত্রেই উন্নতি করেনি, বরং তার মধ্যে চমৎকার ইসলামি আদব-কায়দা এবং কুরআন তিলাওয়াতের প্রতি অকৃত্রিম ভালোবাসাও গড়ে উঠেছে।",
+            "আমানাহ অ্যাকাডেমি আমাদের পরিবারের জন্য সত্যিই এক বড় আশীর্বাদ। আমার সন্তান বিশুদ্ধ কুরআন তিলাওয়াতের পাশাপাশি চমৎকার ইসলামি আদব-কায়দা এবং দ্বীনের প্রতি অকৃত্রিম ভালোবাসা অর্জন করেছে।",
           author: "একজন অভিভাবক",
-          role: "আফটার স্কুল মাকতাব",
+          role: "আমানাহ অ্যাকাডেমি",
         },
         {
           quote:
-            "যত্নশীল ও চাপমুক্ত পরিবেশটি আমার সন্তানকে সাধারণ স্কুল-পাঠ্য বিষয়ের পাশাপাশি ইসলামের মৌলিক মূল্যবোধগুলো শেখার সুযোগ করে দেয়। এখানকার শিক্ষকরা অত্যন্ত ধৈর্যশীল ও নিবেদিতপ্রাণ।",
+            "যত্নশীল ও সুন্নাহভিত্তিক পরিবেশটি আমার সন্তানকে সাধারণ স্কুল-পাঠ্য বিষয়ের পাশাপাশি ইসলামের মৌলিক মূল্যবোধগুলো শেখার সুযোগ করে দেয়। এখানকার শিক্ষকরা অত্যন্ত ধৈর্যশীল ও নিবেদিতপ্রাণ।",
           author: "একজন অভিভাবক",
-          role: "আফটার স্কুল মাকতাব",
+          role: "আমানাহ অ্যাকাডেমি",
         },
         {
           quote:
-            "একাডেমিক অগ্রগতির পাশাপাশি নৈতিক ভিত্তির যে ভারসাম্য এই স্কুলটি বজায় রাখে, তা আমাদের খুব ভালো লাগে। আমার সন্তানকে প্রতিদিন সুন্নাহর চর্চা করতে এবং তিনটি ভাষায় আত্মবিশ্বাসের সাথে কথা বলতে দেখে আমরা অত্যন্ত গর্ববোধ করি।",
+            "দৈনিক মাত্র ১ ঘণ্টার পরিকল্পিত পাঠদান ও পাঠাগার-পাঠচক্র কার্যক্রম আমার সন্তানের মোবাইল আসক্তি কমিয়ে বই ও দ্বীনের প্রতি আগ্রহ তৈরি করেছে।",
           author: "একজন অভিভাবক",
-          role: "আফটার স্কুল মাকতাব",
+          role: "আমানাহ অ্যাকাডেমি",
         },
       ],
     },
@@ -729,7 +931,7 @@ export const siteConfig = {
       eyebrow: "যোগাযোগ",
       heading: "আমাদের সাথে যোগাযোগ করুন",
       intro:
-        "কোনো প্রশ্ন থাকলে অথবা আপনার সন্তানকে ভর্তি করাতে চাইলে, আজই আমাদের সঙ্গে যোগাযোগ করুন। আপনার সন্তানের নৈতিক শিক্ষা ও ইসলামিক জ্ঞান অর্জনের সুন্দর ও সমৃদ্ধ যাত্রা শুরু করতে আমরা প্রস্তুত।",
+        "কোনো প্রশ্ন থাকলে অথবা আপনার সন্তানকে ও নিজেকে আমানাহ অ্যাকাডেমির যেকোনো কোর্সে ভর্তি করাতে চাইলে, আজই আমাদের সঙ্গে যোগাযোগ করুন।",
       formTitle: "বার্তা পাঠান",
       formSubtitle: "ফর্মটি পূরণ করুন, আমরা দ্রুত আপনার সাথে যোগাযোগ করব।",
       submitLabel: "বার্তা পাঠান",
@@ -737,7 +939,7 @@ export const siteConfig = {
 
     footer: {
       description:
-        "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী, নারী-পুরুষ এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার ব্যতিক্রমী আয়োজন।",
+        "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার অনন্য আয়োজন।",
       badge: "“প্রজন্মের আলোকিত পাঠশালা”",
       sitemapLinks: [
         { name: "Home", href: "/" },
@@ -759,11 +961,28 @@ export const siteConfig = {
       bannerCta: "ভর্তি চলছে, আবেদন করুন",
       bannerHref: "/admission",
       copyright:
-        "©২০২৬ আফটার স্কুল মাকতাব ইশ্বরগঞ্জ শাখা কর্তৃক সর্বস্বত্ব সংরক্ষিত।",
+        "©২০২৬ আমানাহ অ্যাকাডেমি কর্তৃক সর্বস্বত্ব সংরক্ষিত।",
     },
 
     leadership: {
-      boardMembers: [],
+      boardMembers: [
+        {
+          id: "maruf-al-mahmud",
+          nameBn: "মারুফ আল মাহমুদ",
+          nameEn: "Maruf Al Mahmud",
+          roleBn: "পরিচালক",
+          roleEn: "Director",
+          credentialBn: "পরিচালনায় — আমানাহ অ্যাকাডেমি",
+        },
+        {
+          id: "mujaddid-sanim",
+          nameBn: "মুজাদ্দিদ সানীম",
+          nameEn: "Mujaddid Sanim",
+          roleBn: "পরিচালক",
+          roleEn: "Director",
+          credentialBn: "পরিচালনায় — আমানাহ অ্যাকাডেমি",
+        },
+      ],
       chiefAdvisor: null,
       chiefCoordinator: null,
     },
@@ -877,9 +1096,9 @@ export const siteConfig = {
       {
         iconName: "MapPin",
         titleBn: "নিরিবিলি ও স্বাস্থ্যকর পরিবেশ",
-        badgeBn: "দক্ষিণ শ্যামলী, হবিগঞ্জ",
+        badgeBn: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
         descriptionBn:
-          "কোলাহলমুক্ত, মনোরম ও প্রাকৃতিক পরিবেশে ঘেরা দক্ষিণ শ্যামলী আবাসিক এলাকায় অবস্থিত ক্যাম্পাস।",
+          "কোলাহলমুক্ত, মনোরম ও নিরাপদ পরিবেশে কালীবাড়ি রোড [মন্দির সংলগ্ন] ঈশ্বরগঞ্জ, ময়মনসিংহে অবস্থিত আমানাহ অ্যাকাডেমি ক্যাম্পাস।",
       },
       {
         iconName: "HandHeart",
@@ -1010,27 +1229,27 @@ siteConfig.prospectus = {
       signature: siteConfig.assets.principalSignature,
     },
     greeting: "আস-সালামু আলাইকুম।",
-    body: "সন্তানকে সুশিক্ষায় শিক্ষিত করে আদর্শ মানুষ হিসেবে গড়ে তোলা প্রত্যেক পিতা-মাতার পরম স্বপ্ন। বর্তমান শিক্ষা ব্যবস্থায় দ্বীনি ও আধুনিক শিক্ষার সমন্বয় অত্যন্ত প্রয়োজনীয়। কুরআন ও সুন্নাহর সঠিক শিক্ষা ছাড়া একজন সন্তানকে নৈতিক গুণাবলিসম্পন্ন মানুষ হিসেবে গড়ে তোলা সময়ের বড় চ্যালেঞ্জ। সময়ের এই চ্যালেঞ্জকে সামনে রেখে কুরআন-সুন্নাহর সঠিক পথনির্দেশনা এবং সমকালীন শিক্ষার মেলবন্ধনে আমরা গড়ে তুলেছি “আস-সালাম আইডিয়াল মাদ্রাসা (এইম)”। আমাদের উদ্দেশ্য আপনার সন্তানকে এমনভাবে গড়ে তোলা, যেন সে দ্বীনদারী ও আধুনিক যোগ্যতায় অনন্য হয়ে ওঠে। আমরা দৃঢ়ভাবে বিশ্বাস করি, দ্বীনি শিক্ষা ও আধুনিক জ্ঞানচর্চার এই সমন্বিত প্রয়াস আপনার সন্তানের সুসংহত ভবিষ্যৎ নির্মাণে সফল ভূমিকা রাখবে, ইন-শা-আল্লাহ।",
+    body: "আমাদের সন্তানরা কেবল ভবিষ্যৎ এর উত্তরসূরি নয়। আমাদের সন্তানরা এক একটি পবিত্র আমানত—যাদের অন্তরে ঈমানের আলো জ্বালানো, চরিত্রে পবিত্রতা আনা এবং জীবনকে দ্বীনের ছায়ায় গড়ে তোলা, আমাদের সবার দায়িত্ব। এই বিশ্বাস ও দায়বদ্ধতা থেকেই আমানাহ অ্যাকাডেমির পথচলা। আমরা গড়ে তুলতে চাই এমন এক আলোকিত প্রজন্ম, যারা হবে দুনিয়ার সৌন্দর্য ও আখিরাতের সফলতা।",
   },
 
   guardianAndVision: {
-    sectionTitleBn: "অভিভাবকদের প্রতি আহ্বান",
+    sectionTitleBn: "প্রিয় অভিভাবকগণ",
     sectionSubtitleEn: "Guardian Message, Mission & Campus Environment",
     guardianMessage: {
-      badgeBn: "সম্মানিত অভিভাবকবৃন্দ",
+      badgeBn: "প্রিয় অভিভাবকগণ",
       badgeEn: "Message for Guardians",
       greeting: "আস-সালামু আলাইকুম।",
-      body: "সন্তানকে সুশিক্ষায় শিক্ষিত করে আদর্শ মানুষ হিসেবে গড়ে তোলা প্রত্যেক পিতা-মাতার পরম স্বপ্ন। বর্তমান শিক্ষা ব্যবস্থায় দ্বীনি ও আধুনিক শিক্ষার সমন্বয় অত্যন্ত প্রয়োজনীয়। কুরআন ও সুন্নাহর সঠিক শিক্ষা ছাড়া একজন সন্তানকে নৈতিক গুণাবলিসম্পন্ন মানুষ হিসেবে গড়ে তোলা সময়ের বড় চ্যালেঞ্জ। সময়ের এই চ্যালেঞ্জকে সামনে রেখে কুরআন-সুন্নাহর সঠিক পথনির্দেশনা এবং সমকালীন শিক্ষার মেলবন্ধনে আমরা গড়ে তুলেছি “আস-সালাম আইডিয়াল মাদ্রাসা (এইম)”। আমাদের উদ্দেশ্য আপনার সন্তানকে এমনভাবে গড়ে তোলা, যেন সে দ্বীনদারী ও আধুনিক যোগ্যতায় অনন্য হয়ে ওঠে। আমরা দৃঢ়ভাবে বিশ্বাস করি, দ্বীনি শিক্ষা ও আধুনিক জ্ঞানচর্চার এই সমন্বিত প্রয়াস আপনার সন্তানের সুসংহত ভবিষ্যৎ নির্মাণে সফল ভূমিকা রাখবে, ইন-শা-আল্লাহ।",
+      body: "আমাদের সন্তানরা কেবল ভবিষ্যৎ এর উত্তরসূরি নয়। আমাদের সন্তানরা এক একটি পবিত্র আমানত—যাদের অন্তরে ঈমানের আলো জ্বালানো, চরিত্রে পবিত্রতা আনা এবং জীবনকে দ্বীনের ছায়ায় গড়ে তোলা, আমাদের সবার দায়িত্ব—আর সেই দায়িত্ব পালন করা মানেই একটি বড়ো ইবাদাতে শরিক হওয়া। আজকের সমাজে কেবল ভালো রেজাল্ট নয়, বরং প্রয়োজন এমন এক প্রজন্ম যারা সর্বদা আল্লাহভীরু, মা-বাবার অনুগত, নৈতিকভাবে দৃঢ়, এবং জীবনের প্রতিটি পদক্ষেপে দ্বীনের অনুসরণকারী হয়ে উঠবে। এই বিশ্বাস ও দায়বদ্ধতা থেকেই আমানাহ অ্যাকাডেমির পথচলা। যেখানে শিশু-কিশোররা পাবে বিশুদ্ধ কুরআন শিক্ষা, ইসলামি ফিকহ, ইসলামি আকিদা, আদব-আখলাকের চর্চা এবং সুন্নাহভিত্তিক একটি দ্বীনি পরিবেশ। আমরা শুধু পড়ানোর মধ্যে সীমাবদ্ধ নই। আমরা গড়ে তুলতে চাই এমন এক আলোকিত প্রজন্ম, যারা হবে দুনিয়ার সৌন্দর্য ও আখিরাতের সফলতা।",
     },
     aimObjective: {
-      titleBn: "লক্ষ্য ও উদ্দেশ্য",
-      titleEn: "Aim & Objective",
-      text: "আল্লাহ তাআলার সন্তুষ্টি লাভে দ্বীনি ও আধুনিক শিক্ষার সমন্বয়ে শিক্ষার্থীকে সুচরিত্রবান ও আদর্শ মানুষ হিসেবে গড়ে তোলা।",
+      titleBn: "আমাদের লক্ষ্য শুধু শিশুদের দ্বীন শিক্ষা নয়",
+      titleEn: "Our Mission Goes Beyond Children's Islamic Education",
+      text: "আমরা বিশ্বাস করি: সমাজের প্রতিটি মানুষ দ্বীন জানার অধিকার রাখে এবং দ্বীন শেখার প্রয়োজনও তাদের সবার। তাই আমানাহ অ্যাকাডেমিতে আমরা চালু করেছি সব বয়স ও শ্রেণি-পেশার মানুষের জন্য বিশেষ দ্বীনি শিক্ষার আয়োজন। বিভিন্ন কোর্সে চব্বিশ ঘণ্টা হতে মাত্র এক ঘণ্টা হতে পারে আপনার এবং আপনার সন্তানের দুনিয়া ও আখিরাতের পুঁজি।",
     },
     locationFeature: {
       titleBn: "অবস্থানগত বৈশিষ্ট্য",
       titleEn: "Campus Environment & Location",
-      text: "কোলাহলমুক্ত, মনোরম ও প্রাকৃতিক পরিবেশে ঘেরা হবিগঞ্জের প্রাণকেন্দ্র দক্ষিণ শ্যামলী আবাসিক এলাকায় অবস্থিত “আস-সালাম আইডিয়াল মাদ্রাসা (এইম)”। যা পড়ালেখার জন্য সম্পূর্ণ নিরিবিলি ও স্বাস্থ্যকর।",
+      text: "কোলাহলমুক্ত, মনোরম ও নিরাপদ পরিবেশে কালীবাড়ি রোড [মন্দির সংলগ্ন] ঈশ্বরগঞ্জ, ময়মনসিংহে অবস্থিত “আমানাহ অ্যাকাডেমি”। যা সব বয়সী শিক্ষার্থীদের কুরআন ও দ্বীন শিক্ষার জন্য অত্যন্ত উপযোগী।",
       addressLine: siteConfig.address.prospectusBn,
     },
   },

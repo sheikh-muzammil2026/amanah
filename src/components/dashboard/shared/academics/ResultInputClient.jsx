@@ -631,7 +631,7 @@ function TeacherMarkInputContent({ initialData = null, initialUser = null }) {
                   </optgroup>
                 ))
               ) : (
-                <optgroup label="-- আফটার স্কুল মাকতাব কোর্সসমূহ --" className="dark:bg-surface-card">
+                <optgroup label={`-- ${siteConfig.name.bn} কোর্সসমূহ --`} className="dark:bg-surface-card">
                   {MAKTAB_DEPARTMENT_LIST.map((dept) => (
                     <option key={dept} value={dept}>
                       {dept}

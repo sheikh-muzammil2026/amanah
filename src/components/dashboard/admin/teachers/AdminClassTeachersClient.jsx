@@ -153,7 +153,7 @@ export default function ClassTeachersManagementClient({
             বিভাগ ও ব্যাচভিত্তিক শিক্ষক নির্ধারণ
           </h1>
           <p className="text-xs text-text-muted">
-            আফটার স্কুল মাকতাবের প্রতিটি বিভাগ ও ব্যাচের জন্য দায়িত্বপ্রাপ্ত শিক্ষক নির্ধারণ করুন।
+            {siteConfig.name.bn}-এর প্রতিটি বিভাগ ও ব্যাচের জন্য দায়িত্বপ্রাপ্ত শিক্ষক নির্ধারণ করুন।
           </p>
         </div>
 

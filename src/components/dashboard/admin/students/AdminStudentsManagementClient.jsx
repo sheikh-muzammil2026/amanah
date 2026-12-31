@@ -19,6 +19,7 @@ import StudentFilterBar from "@/components/dashboard/admin/students/StudentFilte
 import StudentListPrintView from "@/components/dashboard/admin/students/print/StudentListPrintView";
 import StudentPortalAccountModal from "@/components/dashboard/admin/students/StudentPortalAccountModal";
 import useUrlPagination from "@/hooks/useUrlPagination";
+import siteConfig from "@/config/siteConfig";
 import {
   getMaktabStudentSummary,
   SESSION_YEARS,
@@ -262,7 +263,7 @@ function StudentsContent() {
             শিক্ষার্থী ব্যবস্থাপনা ও তালিকা
           </h1>
           <p className="text-xs sm:text-sm text-emerald-800/80 mt-0.5 font-medium">
-            আফটার স্কুল মাকতাব — অনুমোদিত সকল শিক্ষার্থীর বিভাগ, ব্যাচ ও অভিভাবকের তথ্য
+            {siteConfig.name.bn} — অনুমোদিত সকল শিক্ষার্থীর বিভাগ, ব্যাচ ও অভিভাবকের তথ্য
           </p>
         </div>
 

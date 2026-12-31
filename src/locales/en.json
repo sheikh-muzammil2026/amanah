@@ -653,8 +653,8 @@
       "offline_quran": "Offline Quran Lessons",
       "application_form": "Online Application Form"
     },
-    "bannerCta": "Admissions Open — Apply Now",
-    "copyright": "©2026 After School Maktab – Ishwarganj Branch. All rights reserved.",
+    "bannerCta": "Admission Going On — Apply Now",
+    "copyright": "©2026 {{name.fullEn}}. All rights reserved.",
     "privacyLabel": "Privacy Policy",
     "deleteAccountLabel": "Delete Account"
   },
@@ -662,7 +662,7 @@
     "scrollTop": "Back to top",
     "callUs": "Call Us",
     "contactUs": "Contact Us",
-    "whatsappAria": "Contact After School Maktab – Ishwarganj Branch on WhatsApp",
+    "whatsappAria": "Contact {{name.fullEn}} on WhatsApp",
     "whatsappMessage": "{{idCard.whatsappDefaultMessageEn}}",
     "languageAria": "Change language",
     "aiWelcome": "{{assistant.chatbotWelcomeEn}}",
@@ -677,17 +677,17 @@
   },
   "home": {
     "hero": {
-      "headlinePrefix": "After School",
-      "headlineAccent": "Maktab",
+      "headlinePrefix": "Amanah",
+      "headlineAccent": "Academy",
       "branchBadge": "{{name.branchEn}}",
       "slogan": "{{slogan.en}}",
       "description": "{{description.en}}",
       "primaryCta": "Apply for Admission",
       "secondaryCta": "Learn More",
       "quickPills": [
-        "1 Hour Daily",
-        "6 Days a Week (Sat–Thu)",
-        "Morning · Afternoon · Evening"
+        "Daily Only 1 Hour",
+        "Morning, Afternoon & Evening — Multiple Batches",
+        "Admission Going On"
       ],
       "floatingCards": [
         {
@@ -695,8 +695,8 @@
           "subtitle": "Quran Recitation & Khatam"
         },
         {
-          "title": "5",
-          "subtitle": "Core Subjects: Quran · Sunnah · Aqeedah"
+          "title": "9",
+          "subtitle": "Batch-Based Islamic Courses"
         }
       ],
       "slideLabel": "Slide"
@@ -717,95 +717,95 @@
       "Special Classes on Islamic Etiquette & Character"
     ],
     "about": {
-      "eyebrow": "About Us",
-      "headingPrefix": "Foundation of Knowledge, Character &",
-      "headingAccent": "Faith",
+      "eyebrow": "Dear Guardians",
+      "headingPrefix": "Our Mission Goes Beyond",
+      "headingAccent": "Children's Education",
       "headingSuffix": "",
       "paragraphs": [
-        "Children are a precious blessing and sacred trust (Amanah) from Allah. Alongside worldly education, it is our foremost duty to nurture Iman, love for the Quran, noble character, and Islamic values in their hearts.",
-        "In an era of digital distraction and moral decline, raising children with sound Islamic education is essential. Driven by this responsibility, “After School Maktab” was established under the supervision of Brig. Gen. (Retd.) Hasan Md. Shamsuddin—a structured initiative for Quran and foundational Islamic education for school-going learners.",
-        "Our mission is to connect every child with the Quran, inspire love for Allah and His Messenger ﷺ, and help them grow into exemplary Muslims, responsible citizens, and individuals of noble character."
+        "Our children are not merely heirs to the future; they are a sacred trust (Amanah). Igniting the light of Iman in their hearts, nurturing purity of character, and shaping their lives under the shade of Deen is a shared responsibility—and fulfilling it is a noble act of worship. Today's society needs more than high grades; it needs a generation that is God-conscious, dutiful to parents, morally steadfast, and guided by Deen in every step of life.",
+        "From this conviction and responsibility, Amanah Academy began its journey—where children and youth receive authentic Quran education, Islamic Fiqh, Aqeedah, noble manners (Adab & Akhlaq), and a Sunnah-centered environment. We are not limited to teaching alone; we strive to raise an enlightened generation that brings beauty to this world and success in the Hereafter.",
+        "We believe every person in society has both the right and the need to learn Deen. That is why Amanah Academy offers dedicated Islamic learning programs for people of all ages and walks of life. Just one hour out of twenty-four can become a lasting treasure for you and your child in this world and the next. Together—teachers, guardians, and Deen-loving believers—one decision can transform your child's future and illuminate your own life."
       ],
-      "routineLabel": "Class Timing",
-      "routineValue": "1 Hour Daily | 6 Days a Week (Sat–Thu) Morning · Afternoon · Evening",
-      "quote": "Join us in this humble effort to build a bright and righteous future for your child. May Allah accept our endeavor. Ameen.",
+      "routineLabel": "Class Timing & Batches",
+      "routineValue": "Daily only 1 hour | Morning, Afternoon & Evening — Multiple Batches",
+      "quote": "The doors of Amanah Academy are open for you, your child, and every heart seeking the light of Deen. Join this caravan of light today—give your child the opportunity to grow under the shade of Deen, and give yourself the joy of knowing and loving Islam.",
       "cta": "Learn More",
-      "campusAlt": "After School Maktab Campus"
+      "campusAlt": "{{name.en}} Campus"
     },
     "whyDifferent": {
-      "eyebrow": "How We Are Different",
-      "headingPrefix": "A Caring",
-      "headingAccent": "Islamic Environment",
-      "headingSuffix": "for Every Child",
-      "intro": "At After School Maktab, we harmonize foundational Quranic learning, Islamic manners, and moral values alongside regular schooling. In our nurturing, stress-free environment, children build strong character, spiritual awareness, and confidence across Bengali, English, and Arabic.",
+      "eyebrow": "Library, Reading Circle & Activities",
+      "headingPrefix": "Library &",
+      "headingAccent": "Reading Circle",
+      "headingSuffix": "Activities",
+      "intro": "In today's screen-driven era, reading habits are rapidly fading and children risk early device addiction. To raise a book-loving generation, Amanah Academy has established a dedicated Youth Library alongside monthly Islahi gatherings, women's Taleem, seminars, counseling, workshops, and creative programs.",
       "cards": [
         {
           "number": "01",
-          "title": "Digital Classrooms",
-          "description": "Child-friendly, well-equipped, modern digital classrooms designed for joyful learning."
+          "title": "Dedicated Youth Library",
+          "description": "Age-appropriate Islamic stories, history, Seerah, Islamic knowledge, science, and literature curated for young readers."
         },
         {
           "number": "02",
-          "title": "Trained Teachers",
-          "description": "Dedicated and well-trained teachers providing attentive, compassionate instruction."
+          "title": "Regular Reading Circles",
+          "description": "Structured reading sessions cultivating strong imagination, creativity, and refined thinking."
         },
         {
           "number": "03",
-          "title": "Quran with Tajweed",
-          "description": "Structured Quran learning and complete Khatam with authentic pronunciation and Tajweed."
+          "title": "Discussions & Reading Contests",
+          "description": "Thematic discussion forums and reading competitions that make reading joyful and vibrant."
         },
         {
           "number": "04",
-          "title": "Practical Salah",
-          "description": "Hands-on Salah training according to the Sunnah so children pray correctly from an early age."
+          "title": "Monthly Islahi Majlis",
+          "description": "Regular monthly spiritual gatherings dedicated to purification of the soul (Tazkiyah)."
         },
         {
           "number": "05",
-          "title": "Adab & Manners Classes",
-          "description": "Dedicated sessions on Islamic etiquette, respect, and daily good manners."
+          "title": "Special Taleem for Women",
+          "description": "Dedicated Islamic study and Taleem sessions for women in a dignified, respectful environment."
         },
         {
           "number": "06",
-          "title": "Noble Character",
-          "description": "Special focus on cultivating Akhlaq, empathy, honesty, and courteous behavior."
+          "title": "Thematic Seminars & Talks",
+          "description": "Periodic educational seminars and discussions addressing vital contemporary and Islamic themes."
         },
         {
           "number": "07",
-          "title": "Stories of the Prophets",
-          "description": "Engaging storytelling introducing children to the lives and ideals of the Prophets."
+          "title": "Student Competitions",
+          "description": "Qira'at, Hifz, reading, and Islamic knowledge competitions inspiring excellence and confidence."
         },
         {
           "number": "08",
-          "title": "Islamic Library",
-          "description": "An enriching Islamic library curated with age-appropriate books for children."
+          "title": "Counseling Support",
+          "description": "Caring mental, emotional, and character-building counseling for students."
         },
         {
           "number": "09",
-          "title": "Daily Amal Checklist",
-          "description": "Tracking and encouraging daily good deeds, prayers, and positive habits via checklists."
+          "title": "Skill Development Workshops",
+          "description": "Interactive workshops nurturing communication, leadership, and practical life skills."
         },
         {
           "number": "10",
-          "title": "Practical Competitions",
-          "description": "Character, Qira'at, and good-habit competitions that spark enthusiasm and confidence."
+          "title": "Creative & Cultural Events",
+          "description": "Inspiring creative programs that foster healthy expression and joyful community learning."
         },
         {
           "number": "11",
-          "title": "Parents Meetings",
-          "description": "Regular guardian meetings to collaborate closely on every child's growth and progress."
+          "title": "Experienced Scholars & Teachers",
+          "description": "Attentive instruction under qualified Huffaz, scholars, Da'ees, and trained educators."
         },
         {
           "number": "12",
-          "title": "Annual Events",
-          "description": "Annual cultural, educational, and award ceremonies celebrating student talent and Islamic learning."
+          "title": "Sunnah-Centered Environment",
+          "description": "A nurturing space combining authentic Quran, Fiqh, Aqeedah, and daily practice of Adab."
         }
       ]
     },
     "syllabus": {
-      "eyebrow": "After School Maktab Syllabus",
+      "eyebrow": "{{name.en}} Curriculum",
       "headingPrefix": "Five",
       "headingAccent": "Core Pillars",
-      "intro": "Carefully tailored to the age, capacity, and schedule of school students, the After School Maktab curriculum integrates five essential pillars: Quran, Sunnah, Islamic Aqeedah, Fiqh, and Islamic Etiquette.",
+      "intro": "Thoughtfully designed around the age, capacity, and schedule of learners, the {{name.en}} curriculum integrates five core pillars: Quran, Sunnah, Islamic Aqeedah, Fiqh, and Islamic Etiquette.",
       "pillars": [
         {
           "number": "1",
@@ -846,13 +846,13 @@
       ],
       "enrollCta": "Enroll Now",
       "downloadCta": "Download Admission Form",
-      "imageAlt": "After School Maktab Syllabus Instruction"
+      "imageAlt": "{{name.en}} Syllabus Instruction"
     },
     "counters": {
       "eyebrow": "Inside the Curriculum",
-      "headingPrefix": "What Our Children",
+      "headingPrefix": "What Our Students",
       "headingAccent": "Will Master",
-      "subtitle": "Through the After School Maktab curriculum, students will memorize and practice, Insha'Allah.",
+      "subtitle": "Through {{name.en}}'s structured curriculum, students will memorize and practice, Insha'Allah.",
       "items": [
         {
           "count": 30,
@@ -883,9 +883,9 @@
     },
     "schedule": {
       "eyebrow": "Class Schedule",
-      "headingPrefix": "Choose a Shift That",
-      "headingAccent": "Fits Your Day",
-      "intro": "1 hour daily, 6 days a week (Saturday–Thursday). Morning, Afternoon, and Evening shifts available.",
+      "headingPrefix": "Daily Only",
+      "headingAccent": "1 Hour",
+      "intro": "Morning, Afternoon & Evening — Multiple batches available to fit your schedule.",
       "shifts": {
         "morning": "Morning",
         "afternoon": "Afternoon",
@@ -899,34 +899,90 @@
       "noNoticesSubtitle": "New announcements published from the dashboard will appear here automatically."
     },
     "programs": {
-      "eyebrow": "Our Programs",
-      "headingPrefix": "Offline & Online",
-      "headingAccent": "Quran Learning",
-      "intro": "Join in-person classes at our Ishwarganj campus, or learn live online from the comfort of home.",
-      "ctaLabel": "View Details",
+      "eyebrow": "Our Programs & Courses",
+      "headingPrefix": "Our",
+      "headingAccent": "Programs",
+      "intro": "Nine batch-based Quran and Islamic education courses for kindergarten, school, college, and university students as well as learners of all ages.",
+      "ctaLabel": "Apply for Admission",
       "cards": [
         {
-          "id": "offline",
-          "badge": "In-Person · Ishwarganj",
-          "title": "Offline Quran Lessons",
-          "description": "Vibrant, well-disciplined in-person Quran and Islamic studies classes at our Ishwarganj campus under the direct guidance of experienced teachers.",
-          "href": "/offline-quran-lessons",
+          "id": "after-school-maktab",
+          "badge": "Children & Teens · Daily 1 Hour",
+          "title": "After School Maktab",
+          "description": "Designed with an age-appropriate syllabus for young children and teenagers. Through 1 hour daily, students learn from Arabic letters to complete Nazera Quran recitation, alongside essential Surahs, Duas, selected Hadiths, core Aqeedah, foundational Fiqh, and Islamic etiquette (Adab & Akhlaq).",
+          "href": "/admission/form",
           "image": "/nice_campas.jpg"
         },
         {
-          "id": "online",
-          "badge": "Live Online Classes",
-          "title": "Online Quran Lessons",
-          "description": "Our structured, interactive live online Quran program brings authentic and engaging Islamic education directly into your home.",
-          "href": "/online-quran-lessons",
+          "id": "after-school-hifz",
+          "badge": "Hifz Alongside Schooling",
+          "title": "After School Hifz Program",
+          "description": "Fulfilling guardians' dream of raising a Hafiz of the Quran without disrupting regular school studies. Under caring, experienced Huffaz teachers, students take daily Hifz lessons with proper pronunciation, Tajweed, and practical Adab in a balanced, Sunnah-centered environment, Insha'Allah.",
+          "href": "/admission/form",
+          "image": "/assembly1.jpg"
+        },
+        {
+          "id": "adult-education",
+          "badge": "Men & Women · Separate Batches",
+          "title": "Adult Education Course (Men & Women)",
+          "description": "Tailored for adult men and women who missed foundational Islamic learning in childhood. In just 1 structured hour daily, learners progress from Arabic alphabet to fluent Nazera Quran, essential Duas, Iman, Aqeedah, Salah rulings, and Islamic manners in separate, respectful batches for men and women.",
+          "href": "/admission/form",
+          "image": "/teachers_training.jpg"
+        },
+        {
+          "id": "tajweed-course",
+          "badge": "Duration: 3 Months",
+          "title": "Tajweed Course",
+          "description": "Tajweed is indispensable for beauty and accuracy in Quran recitation. Suitable for all ages—both beginners and those who already recite—this 3-month practical course teaches essential Tajweed rules to make recitation pure and heartfelt, Insha'Allah.",
+          "href": "/admission/form",
+          "image": "/assembly3.jpg"
+        },
+        {
+          "id": "arabic-quran-understanding",
+          "badge": "Duration: 6 Months",
+          "title": "Elementary Arabic Language & Quran Understanding Course",
+          "description": "The Noble Quran is not only for recitation but the supreme guidance for life. This 6-month course teaches foundational Arabic grammar, vocabulary, and sentence structure so learners develop the ability to understand the Quran directly with depth and reflection, Insha'Allah.",
+          "href": "/admission/form",
+          "image": "/price.jpg"
+        },
+        {
+          "id": "post-ssc-hsc-farze-ain",
+          "badge": "Duration: 40 Days",
+          "title": "Post-SSC & HSC Farze Ain Course",
+          "description": "Turning the post-SSC and HSC break into a transformative season of self-building. In this 40-day Quran & Farze Ain course, students learn fluent recitation alongside Iman, Salah, fasting, Halal & Haram, modesty, and character at a vital turning point in their academic journey.",
+          "href": "/admission/form",
+          "image": "/Assembly2.jpg"
+        },
+        {
+          "id": "fiqh-course",
+          "badge": "For All Ages",
+          "title": "Fiqh Education Course",
+          "description": "Sound knowledge of Shariah is essential for Islamic living. This course covers the core rulings of Salah, Sawm, Zakah, Hajj, and everyday Halal and Haram matters in a clear, accessible manner for learners of all ages, Insha'Allah.",
+          "href": "/admission/form",
+          "image": "/prise.jpg"
+        },
+        {
+          "id": "vacation-course",
+          "badge": "School, College & University",
+          "title": "Vacation Course",
+          "description": "Designed for school, college, and university students to make academic holidays spiritually rewarding. Learners gain correct Quran recitation, Iman, worship, everyday transactions, Islamic manners, Duas, and essential rulings to stay steadfast on Deen.",
+          "href": "/admission/form",
+          "image": "/nice_campas.jpg"
+        },
+        {
+          "id": "dawah-course",
+          "badge": "Duration: 6 Months",
+          "title": "Dawah Course",
+          "description": "A 6-month Amanah Academy initiative to nurture capable, principled Da'ees. Covers foundations of Dawah, Quran and Hadith study, effective communication and public speaking, and comparative religion under experienced scholars and trainers, Insha'Allah.",
+          "href": "/admission/form",
           "image": "/teachers_training.jpg"
         }
       ]
     },
     "gallery": {
-      "eyebrow": "Life at After School Maktab",
+      "eyebrow": "Life at {{name.en}}",
       "headingPrefix": "Daily Life at",
-      "headingAccent": "Our Maktab",
+      "headingAccent": "{{name.en}}",
       "headingSuffix": "",
       "cta": "View Gallery",
       "fallbackCaption": "Gallery",
@@ -934,9 +990,9 @@
         "Classroom Learning",
         "Practical Salah",
         "Certificate Ceremony",
-        "Good Parenting Seminar",
+        "Thematic Seminar",
         "Guardians Meeting",
-        "Dua & Practice",
+        "Library & Reading Circle",
         "Interactive Teaching"
       ]
     },
@@ -946,19 +1002,19 @@
       "headingAccent": "Our Guardians",
       "items": [
         {
-          "quote": "After School Maktab has been a true blessing for our family. My child has not only improved in reading Arabic and English, but has also developed wonderful Islamic manners and a genuine love for reciting the Quran.",
+          "quote": "{{name.en}} has been a true blessing for our family. My child has not only improved in Quran recitation with Tajweed, but has also developed wonderful Islamic manners and genuine love for Deen.",
           "author": "A Guardian",
-          "role": "After School Maktab"
+          "role": "{{name.en}}"
         },
         {
-          "quote": "The caring, pressure-free atmosphere allows my child to learn core Islamic values alongside regular school studies. The teachers here are remarkably patient and dedicated.",
+          "quote": "The caring, Sunnah-centered atmosphere allows my child to learn core Islamic values alongside regular school studies. The teachers here are remarkably patient and dedicated.",
           "author": "A Guardian",
-          "role": "After School Maktab"
+          "role": "{{name.en}}"
         },
         {
-          "quote": "We love the balance this maktab maintains between academic progress and moral grounding. Seeing our child practice the Sunnah daily makes us truly proud and grateful.",
+          "quote": "Just one structured hour daily along with the Youth Library and Reading Circle helped replace screen time with a genuine love for books and Islamic learning.",
           "author": "A Guardian",
-          "role": "After School Maktab"
+          "role": "{{name.en}}"
         }
       ]
     },
@@ -1026,7 +1082,7 @@
     },
     "admissionForm": {
       "backToAdmission": "Back to Admission Info",
-      "pageTitle": "After School Maktab — Online Admission Form & Pledge Paper",
+      "pageTitle": "{{name.en}} — Online Admission Form & Pledge Paper",
       "pageSubtitle": "Complete the 2-page A4 admission form, submit online, or print directly.",
       "printBtn": "Print 2 Pages (A4)",
       "resetBtn": "Reset Form",
@@ -1045,8 +1101,8 @@
         "submitError": "Failed to submit application. Please try again."
       },
       "p1": {
-        "supervisedBy": "Operated under the Supervision of Darul Arqam Institute",
-        "maktabTitle": "After School Maktab",
+        "supervisedBy": "{{slogan.en}} · {{address.en}}",
+        "maktabTitle": "{{name.en}}",
         "formBadge": "Admission Form",
         "academicYear": "Academic Year:",
         "statusNew": "New",
@@ -1092,7 +1148,7 @@
       },
       "p2": {
         "title": "Pledge Paper",
-        "subtitle": "After School Maktab — Ishwarganj Branch",
+        "subtitle": "{{name.en}} — {{name.branchEn}}",
         "termsIntro": "Mandatory Policies & Terms of Admission:",
         "terms": [
           "Admission must be renewed at the start of each academic year by submitting the renewal form and annual renewal fee.",
@@ -1110,7 +1166,7 @@
           "A minimum of 80% class attendance is mandatory to participate in term and annual examinations."
         ],
         "declarationTitle": "Guardian's Declaration",
-        "declarationText": "As a guardian, having read and understood all policies of Darul Arqam Institute (After School Maktab), I am enrolling my child/ward and pledge to abide by all the terms and conditions stated above.",
+        "declarationText": "As a guardian, having read and understood all policies of {{name.en}}, I am enrolling my child/ward and pledge to abide by all the terms and conditions stated above.",
         "agreeCheckbox": "I have read and fully agree to all terms and conditions of the Pledge Paper.",
         "guardianSig": "Guardian's Signature & Date",
         "officeTitle": "For Office Use Only",
@@ -1257,7 +1313,7 @@
       "processEyebrow": "Admission Process",
       "processPrefix": "Enroll in Four",
       "processAccent": "Simple Steps",
-      "processSubtitle": "Complete four straightforward steps to enroll your child at After School Maktab.",
+      "processSubtitle": "Complete four straightforward steps to enroll at {{name.en}}.",
       "steps": [
         {
           "number": "1",
@@ -1486,7 +1542,7 @@
         },
         {
           "title": "7. Contact Us",
-          "body": "If you have questions regarding this Privacy Policy, please contact our Ishwarganj Branch office."
+          "body": "If you have questions regarding this Privacy Policy, please contact the {{name.en}} office ({{address.en}})."
         }
       ],
       "deleteCta": "Request Account / Data Deletion",

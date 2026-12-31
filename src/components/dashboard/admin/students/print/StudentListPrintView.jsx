@@ -3,6 +3,7 @@
 import React, { forwardRef, useMemo } from "react";
 import PrintInstitutionalHeader from "@/components/print/PrintInstitutionalHeader";
 import PrintSignatures from "@/components/print/PrintSignatures";
+import siteConfig from "@/config/siteConfig";
 import {
   compareStudentsByClassAndRoll,
   getMaktabStudentSummary,
@@ -114,7 +115,7 @@ const StudentListPrintView = forwardRef(function StudentListPrintView(
       style={{ width: "210mm", boxSizing: "border-box" }}
     >
       <PrintInstitutionalHeader
-        title="আফটার স্কুল মাকতাব — অনুমোদিত শিক্ষার্থী তালিকা"
+        title={`${siteConfig.name.bn} — অনুমোদিত শিক্ষার্থী তালিকা`}
         subtitle={`প্রিন্টের তারিখ: ${formattedDate}`}
       />
 

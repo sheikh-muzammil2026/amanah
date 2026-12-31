@@ -6,6 +6,7 @@ import { Upload, X, Loader2 } from "lucide-react";
 import { toast } from "react-toastify";
 import { serverRequest } from "@/lib/serverActionClient";
 import { useLanguage } from "@/context/LanguageContext";
+import siteConfig from "@/config/siteConfig";
 import {
   MAKTAB_DEPARTMENTS,
   MAKTAB_BATCH_COLUMNS,
@@ -101,11 +102,11 @@ export default function MaktabAdmissionPage1({
                 lang="ar"
                 className="as-arabic text-xl sm:text-2xl font-bold !text-[#0E2A4A] leading-tight"
               >
-                معهد دار الأرقم
+                {siteConfig.name.ar}
               </span>
               <span className="hidden sm:inline text-[#9C7426] font-bold">|</span>
               <span className="font-ubuntu text-sm sm:text-base font-extrabold tracking-wide text-[#0E2A4A] uppercase">
-                Darul Arqam Institute
+                {siteConfig.name.en}
               </span>
             </div>
 
