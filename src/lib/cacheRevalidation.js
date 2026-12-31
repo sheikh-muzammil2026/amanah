@@ -68,6 +68,7 @@ export function resolveRevalidationTargets(apiPath) {
   if (clean.includes("/finance")) {
     paths.add("/dashboard/admin");
     paths.add("/dashboard/accountant/finance");
+    paths.add("/dashboard/accountant/finance/student-finance");
     paths.add("/dashboard/accountant/finance/category-management");
     paths.add("/dashboard/parent");
     paths.add("/dashboard/parent/payments");

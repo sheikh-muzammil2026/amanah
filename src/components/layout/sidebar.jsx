@@ -370,6 +370,11 @@ export default function Sidebar({ initialUser = null }) {
           requiresBaseFinance: true,
         },
         {
+          title: "শিক্ষার্থীর অর্থনৈতিক তথ্য",
+          href: "/dashboard/accountant/finance/student-finance",
+          requiresBaseFinance: true,
+        },
+        {
           title: "খাত তৈরি",
           href: "/dashboard/accountant/finance/category-management",
           requiresBaseFinance: true,
