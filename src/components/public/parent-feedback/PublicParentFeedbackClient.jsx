@@ -4,6 +4,7 @@ import { serverRequest } from "@/lib/serverActionClient";
 import siteConfig from "@/config/siteConfig";
 import { DEFAULT_CLASS_SUBJECTS } from "@/lib/subjectConfig";
 import { useLanguage } from "@/context/LanguageContext";
+import PageHero from "@/components/public/shared/PageHero";
 import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { toast } from "react-toastify";
@@ -583,70 +584,59 @@ export default function ParentFeedbackPage({ initialData = {} }) {
   };
 
   return (
-    <div dir={dir} className="page-wrapper">
-      <div className="site-container space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-primary hover:text-accent hover:underline"
+    <div dir={dir} className="w-full bg-[#FBF7EE] pb-16">
+      <PageHero
+        eyebrowKey="pages.parentFeedback.badge"
+        titleKey="pages.parentFeedback.title"
+        subtitle={t("common.brandFull")}
+      >
+        <div className="space-y-4">
+          <p
+            dir="rtl"
+            lang="ar"
+            className="as-arabic text-base sm:text-xl font-bold text-[#E6C97F] tracking-wide"
           >
-            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
-            <span>{ui.backHome}</span>
-          </Link>
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </p>
 
-          <button
-            type="button"
-            onClick={handleCopyShareLink}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-border-soft text-xs sm:text-sm font-bold text-primary shadow-xs hover:bg-surface-tint transition-all cursor-pointer"
-          >
-            {copiedLink ? (
-              <>
-                <Check className="w-4 h-4 text-accent" />
-                <span>{ui.copied}</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-4 h-4 text-primary" />
-                <span>{ui.copyLink}</span>
-              </>
-            )}
-          </button>
-        </div>
+          <div className="max-w-3xl mx-auto text-xs sm:text-sm text-white/85 leading-relaxed text-start bg-white/[0.06] rounded-2xl p-4 sm:p-5 border border-[#E6C97F]/25">
+            <p className="font-bold text-[#E6C97F] mb-1.5">{ui.introLabel}</p>
+            <p>{ui.greeting}</p>
+            <p className="mt-1">{ui.introBody}</p>
+            <p className="mt-1 font-semibold text-white">{ui.introThanks}</p>
+          </div>
 
-        <div className="relative rounded-3xl overflow-hidden bg-gradient-to-br from-primary via-primary-hover to-primary text-white p-6 sm:p-10 shadow-xl border border-border-soft/40">
-          <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 bg-accent/20 rounded-full blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-20 -left-20 w-64 h-64 bg-border-soft/20 rounded-full blur-3xl" />
-
-          <div className="relative z-10 text-center space-y-3">
-            <p
-              dir="rtl"
-              lang="ar"
-              className="text-lg sm:text-2xl font-bold text-border-soft tracking-wide"
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-1">
+            <Link
+              href="/"
+              className="as-btn-ghost-dark text-xs sm:text-sm py-2 px-4"
             >
-              بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-            </p>
+              <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
+              <span>{ui.backHome}</span>
+            </Link>
 
-            <h2 className="text-sm sm:text-base md:text-lg font-extrabold tracking-wide text-white">
-              {t("common.brandFull")}
-            </h2>
-
-            <div className="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-accent/30 border border-border-soft/40 text-white text-xs sm:text-sm font-bold">
-              <Sparkles className="w-4 h-4 text-border-soft" />
-              <span>{t("pages.parentFeedback.badge")}</span>
-            </div>
-
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white pt-1">
-              {t("pages.parentFeedback.title")}
-            </h1>
-
-            <div className="max-w-3xl mx-auto mt-4 pt-4 border-t border-white/20 text-xs sm:text-sm md:text-base text-surface-tint leading-relaxed text-start bg-black/15 rounded-2xl p-4 sm:p-5 border border-border-soft/20">
-              <p className="font-bold text-border-soft mb-1.5">{ui.introLabel}</p>
-              <p>{ui.greeting}</p>
-              <p className="mt-1">{ui.introBody}</p>
-              <p className="mt-1 font-semibold text-white">{ui.introThanks}</p>
-            </div>
+            <button
+              type="button"
+              onClick={handleCopyShareLink}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#E6C97F] text-[#081B33] text-xs sm:text-sm font-bold shadow-xs hover:brightness-105 transition-all cursor-pointer"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="w-4 h-4" />
+                  <span>{ui.copied}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-4 h-4" />
+                  <span>{ui.copyLink}</span>
+                </>
+              )}
+            </button>
           </div>
         </div>
+      </PageHero>
+
+      <div className="as-container pt-8 sm:pt-10 space-y-6">
 
         {isSubmitted ? (
           <div className="bg-white rounded-3xl p-8 sm:p-12 border border-border-soft shadow-lg text-center space-y-5">

@@ -1,4 +1,4 @@
-import HomeCtaBanner from "@/components/home/ctaBanner";
+import ContactComponent from "@/components/public/contact/ContactComponent";
 import { getSiteMetadata } from "@/config/siteConfig";
 
 export const metadata = getSiteMetadata({
@@ -6,9 +6,5 @@ export const metadata = getSiteMetadata({
 });
 
 export default function ContactUsPage() {
-  return (
-    <div className="min-h-[70vh] bg-surface-subtle">
-      <HomeCtaBanner />
-    </div>
-  );
+  return <ContactComponent />;
 }

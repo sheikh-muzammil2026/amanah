@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Award,
   Building2,
-  CheckCircle2,
   Clock,
   Compass,
   Database,
@@ -29,6 +28,8 @@ import { useLanguage } from "@/context/LanguageContext";
 import SectionEmptyState from "@/components/common/SectionEmptyState";
 import FeaturedSections from "@/components/home/featuredSection";
 import DeleteAccountRequestForm from "@/components/public/legal/DeleteAccountRequestForm";
+import PageHero from "@/components/public/shared/PageHero";
+import { OrnamentalDivider } from "@/components/home/OrnamentalDivider";
 
 export function BoardOfDirectorsView() {
   const { t, dir } = useLanguage();
@@ -44,70 +45,61 @@ export function BoardOfDirectorsView() {
   const hasCoordinatorMessage = Boolean(leadership.chiefCoordinator?.messageBn);
 
   return (
-    <section
-      dir={dir}
-      className="py-16 sm:py-20 bg-surface-subtle min-h-[70vh]"
-    >
-      <div className="site-container space-y-10">
-        <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="badge-accent">
-            <Users className="w-3.5 h-3.5" />
-            <span>{t("pages.board.badge")}</span>
-          </span>
-          <h1 className="heading-primary text-3xl sm:text-4xl text-primary dark:text-white">
-            {t("pages.board.title")}
-          </h1>
-          <p className="text-sm sm:text-base text-text-muted">
-            {t("common.brandFull")}
-          </p>
-        </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrowKey="pages.board.badge"
+        titleKey="pages.board.title"
+        subtitleKey="common.brandFull"
+      />
 
-        {members.length === 0 ? (
-          <SectionEmptyState icon={Users} />
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            {members.map((member, index) => {
-              const IconComp = index === 0 ? Award : ShieldCheck;
-              return (
-                <div
-                  key={member.id || member.nameBn || index}
-                  className="rounded-3xl bg-surface-card border border-border-soft p-7 shadow-sm space-y-3 text-center"
-                >
-                  <span className="w-14 h-14 mx-auto rounded-2xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft">
-                    <IconComp className="w-7 h-7" />
-                  </span>
-                  {(member.roleBn || member.roleEn) && (
-                    <span className="inline-block px-3 py-1 rounded-full bg-surface-tint text-xs font-extrabold text-primary dark:text-accent-soft border border-border-soft">
-                      {[member.roleBn, member.roleEn].filter(Boolean).join(" · ")}
+      <section className="py-14 sm:py-20 min-h-[55vh]">
+        <div className="as-container space-y-10">
+          {members.length === 0 ? (
+            <SectionEmptyState icon={Users} />
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              {members.map((member, index) => {
+                const IconComp = index === 0 ? Award : ShieldCheck;
+                return (
+                  <div
+                    key={member.id || member.nameBn || index}
+                    className="as-card p-7 sm:p-8 space-y-3.5 text-center"
+                  >
+                    <span className="w-14 h-14 mx-auto rounded-2xl bg-[#0E2A4A] text-[#E6C97F] flex items-center justify-center shadow-sm">
+                      <IconComp className="w-7 h-7" />
                     </span>
-                  )}
-                  <h2 className="text-xl sm:text-2xl font-black text-primary dark:text-white">
-                    {member.nameBn}
-                  </h2>
-                  {member.credentialBn && (
-                    <p className="text-xs sm:text-sm text-text-muted">
-                      {member.credentialBn}
-                    </p>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
+                    {(member.roleBn || member.roleEn) && (
+                      <span className="inline-block px-3.5 py-1 rounded-full bg-[#FBF7EE] text-xs font-bold text-[#9C7426] border border-[#C79A3E]/35">
+                        {[member.roleBn, member.roleEn]
+                          .filter(Boolean)
+                          .join(" · ")}
+                      </span>
+                    )}
+                    <h2 className="as-disp text-xl sm:text-2xl font-bold text-[#13233B]">
+                      {member.nameBn}
+                    </h2>
+                    {member.credentialBn && (
+                      <p className="text-xs sm:text-sm text-[#52607A] leading-relaxed">
+                        {member.credentialBn}
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
-        {hasCoordinatorMessage && (
-          <div className="text-center">
-            <Link
-              href="/message-from-chairman"
-              className="btn-navy inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-extrabold"
-            >
-              <span>{t("pages.board.readCoordinatorMessage")}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </Link>
-          </div>
-        )}
-      </div>
-    </section>
+          {hasCoordinatorMessage && (
+            <div className="text-center">
+              <Link href="/message-from-chairman" className="as-btn-navy">
+                <span>{t("pages.board.readCoordinatorMessage")}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </Link>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -119,69 +111,57 @@ export function MessageFromChairmanView() {
   );
 
   return (
-    <section
-      dir={dir}
-      className="py-16 sm:py-20 bg-surface-subtle min-h-[70vh]"
-    >
-      <div className="site-container max-w-4xl">
-        {!hasMessage ? (
-          <div className="space-y-8">
-            <div className="text-center space-y-3">
-              <span className="badge-accent">
-                <Award className="w-3.5 h-3.5" />
-                <span>{t("pages.chairman.badge")}</span>
-              </span>
-              <h1 className="heading-primary text-2xl sm:text-3xl lg:text-4xl text-primary dark:text-white">
-                {t("pages.chairman.title")}
-              </h1>
-            </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrowKey="pages.chairman.badge"
+        titleKey="pages.chairman.title"
+        subtitleKey="common.brandFull"
+      />
+
+      <section className="py-14 sm:py-20 min-h-[55vh]">
+        <div className="as-container max-w-4xl">
+          {!hasMessage ? (
             <SectionEmptyState icon={Quote} />
-          </div>
-        ) : (
-          <div className="rounded-3xl bg-surface-card border border-border-soft shadow-md overflow-hidden">
-            <div className="h-1.5 w-full bg-brand-gradient-accent" />
-            <div className="p-7 sm:p-10 space-y-6">
-              <div className="space-y-2.5">
-                <span className="badge-accent">
-                  <Award className="w-3.5 h-3.5" />
-                  <span>{t("pages.chairman.coordinatorBadge")}</span>
-                </span>
-                <h1 className="heading-primary text-2xl sm:text-3xl lg:text-4xl text-primary dark:text-white">
-                  {chiefCoordinator.roleBn}
-                  {t("pages.chairman.roleSuffix")}
-                </h1>
-                <p className="text-sm sm:text-base font-extrabold text-accent">
-                  {chiefCoordinator.nameBn} — {t("common.brandFull")}
-                </p>
-              </div>
+          ) : (
+            <div className="as-card overflow-hidden">
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#C79A3E] via-[#E6C97F] to-[#0E2A4A]" />
+              <div className="p-7 sm:p-10 space-y-6">
+                <div className="space-y-2.5">
+                  <span className="as-eyebrow">
+                    {t("pages.chairman.coordinatorBadge")}
+                  </span>
+                  <h2 className="as-disp text-2xl sm:text-3xl font-bold text-[#13233B]">
+                    {chiefCoordinator.roleBn}
+                    {t("pages.chairman.roleSuffix")}
+                  </h2>
+                  <p className="text-sm sm:text-base font-bold text-[#9C7426]">
+                    {chiefCoordinator.nameBn} — {t("common.brandFull")}
+                  </p>
+                  <OrnamentalDivider />
+                </div>
 
-              <div className="rounded-2xl bg-surface-tint/65 dark:bg-surface-subtle border border-border-soft p-6 sm:p-8 space-y-4">
-                <Quote className="w-8 h-8 text-accent/40" />
-                <p className="text-sm sm:text-base text-text-body leading-relaxed text-justify">
-                  {chiefCoordinator.messageBn}
-                </p>
-              </div>
+                <div className="rounded-2xl bg-[#FBF7EE] border border-[#C79A3E]/30 p-6 sm:p-8 space-y-4">
+                  <Quote className="w-8 h-8 text-[#C79A3E]/55" />
+                  <p className="text-sm sm:text-base text-[#13233B] leading-[1.9] text-justify">
+                    {chiefCoordinator.messageBn}
+                  </p>
+                </div>
 
-              <div className="pt-2 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/admission"
-                  className="btn-primary px-6 py-3 rounded-xl text-sm font-extrabold"
-                >
-                  <span>{t("pages.chairman.applyBtn")}</span>
-                  <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-                </Link>
-                <Link
-                  href="/our-story"
-                  className="btn-secondary px-6 py-3 rounded-xl text-sm font-extrabold"
-                >
-                  <span>{t("pages.chairman.learnMoreBtn")}</span>
-                </Link>
+                <div className="pt-2 flex flex-wrap items-center gap-3.5">
+                  <Link href="/admission" className="as-btn-navy">
+                    <span>{t("pages.chairman.applyBtn")}</span>
+                    <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                  </Link>
+                  <Link href="/our-story" className="as-btn-ghost-light">
+                    <span>{t("pages.chairman.learnMoreBtn")}</span>
+                  </Link>
+                </div>
               </div>
             </div>
-          </div>
-        )}
-      </div>
-    </section>
+          )}
+        </div>
+      </section>
+    </div>
   );
 }
 
@@ -192,43 +172,38 @@ export function MissionVisionView() {
     : [];
 
   return (
-    <div dir={dir}>
-      <section className="py-16 sm:py-20 bg-surface-subtle border-b border-border-soft/40">
-        <div className="site-container space-y-10">
-          <div className="text-center max-w-3xl mx-auto space-y-3">
-            <span className="badge-accent">
-              <Target className="w-3.5 h-3.5" />
-              <span>{t("pages.missionVision.badge")}</span>
-            </span>
-            <h1 className="heading-primary text-3xl sm:text-4xl text-primary dark:text-white">
-              {t("pages.missionVision.title")}
-            </h1>
-            <p className="text-sm sm:text-base text-text-muted leading-relaxed">
-              {t("common.brandFull")} — {t("common.slogan")}
-            </p>
-          </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrowKey="pages.missionVision.badge"
+        titleKey="pages.missionVision.title"
+        subtitle={`${t("common.brandFull")} — ${t("common.slogan")}`}
+      />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
-            <div className="rounded-3xl bg-surface-card border border-border-soft p-7 shadow-sm space-y-3">
-              <span className="w-11 h-11 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-accent">
-                <Target className="w-5 h-5" />
+      <section className="as-patterned py-14 sm:py-20 border-b border-[#13233B]/10">
+        <div className="as-container">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
+            <div className="as-card p-7 sm:p-9 space-y-4">
+              <span className="w-12 h-12 rounded-2xl bg-[#0E2A4A] text-[#E6C97F] flex items-center justify-center shadow-sm">
+                <Target className="w-6 h-6" />
               </span>
-              <h2 className="text-xl font-black text-primary dark:text-accent-soft">
+              <h2 className="as-disp text-xl sm:text-2xl font-bold text-[#13233B]">
                 {t("pages.missionVision.missionTitle")}
               </h2>
-              <p className="text-sm sm:text-base text-text-body leading-relaxed text-justify">
+              <OrnamentalDivider />
+              <p className="text-sm sm:text-base text-[#52607A] leading-[1.85] text-justify">
                 {paragraphs[2] || ""}
               </p>
             </div>
 
-            <div className="rounded-3xl bg-surface-card border border-border-soft p-7 shadow-sm space-y-3">
-              <span className="w-11 h-11 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-accent">
-                <Compass className="w-5 h-5" />
+            <div className="as-card p-7 sm:p-9 space-y-4">
+              <span className="w-12 h-12 rounded-2xl bg-[#0E2A4A] text-[#E6C97F] flex items-center justify-center shadow-sm">
+                <Compass className="w-6 h-6" />
               </span>
-              <h2 className="text-xl font-black text-primary dark:text-accent-soft">
+              <h2 className="as-disp text-xl sm:text-2xl font-bold text-[#13233B]">
                 {t("pages.missionVision.visionTitle")}
               </h2>
-              <p className="text-sm sm:text-base text-text-body leading-relaxed text-justify">
+              <OrnamentalDivider />
+              <p className="text-sm sm:text-base text-[#52607A] leading-[1.85] text-justify">
                 {paragraphs[0] || ""} {t("home.about.quote")}
               </p>
             </div>
@@ -256,91 +231,114 @@ export function QuranLessonsView({ mode = "offline" }) {
   const BadgeIcon = isOffline ? MapPin : Laptop;
 
   return (
-    <section
-      dir={dir}
-      className="py-16 sm:py-20 bg-surface-subtle min-h-[70vh]"
-    >
-      <div className="site-container max-w-5xl space-y-10">
-        <div className="rounded-3xl bg-surface-card border border-border-soft p-7 sm:p-10 shadow-sm space-y-5">
-          <span className="badge-accent">
-            <BadgeIcon className="w-3.5 h-3.5" />
-            <span>{card.badge}</span>
-          </span>
-          <h1 className="heading-primary text-3xl sm:text-4xl text-primary dark:text-white">
-            {card.title}
-          </h1>
-          <p className="text-sm sm:text-base text-text-body leading-relaxed">
-            {card.description} {t("home.about.routineValue")}.
-          </p>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrow={card.badge || (isOffline ? "Offline Quran" : "Online Quran")}
+        title={card.title || ""}
+        subtitle={card.description || ""}
+        parentTrail={{ labelKey: "menu.our_classes", href: "/our-classes" }}
+      />
 
-          {isOffline && (
-            <p className="text-xs sm:text-sm font-bold text-text-muted flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-accent shrink-0" />
-              <span>{t("common.address")}</span>
-            </p>
-          )}
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
-            {shifts.map((shift) => (
-              <div
-                key={shift.id}
-                className="rounded-2xl bg-surface-subtle border border-border-soft p-4 space-y-2"
-              >
-                <p className="text-sm font-black text-primary dark:text-accent-soft flex items-center gap-1.5">
-                  <Clock className="w-4 h-4 text-accent" />
-                  <span>
-                    {t(`home.schedule.shifts.${shift.id}`)}{" "}
-                    {t("pages.quranLessons.shiftSuffix")}
+      <section className="py-14 sm:py-20">
+        <div className="as-container max-w-5xl space-y-8">
+          <div className="as-card p-6 sm:p-10 space-y-7">
+            <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#13233B]/10">
+              <div className="flex items-center gap-3.5">
+                <span className="w-12 h-12 rounded-2xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                  <BadgeIcon className="w-6 h-6" />
+                </span>
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#9C7426]">
+                    {card.badge}
                   </span>
-                </p>
-                {shift.slots.map((slot) => (
-                  <p
-                    key={slot}
-                    dir="ltr"
-                    className="text-xs font-bold text-text-body"
-                  >
-                    {slot}
-                  </p>
-                ))}
+                  <h2 className="as-disp text-xl sm:text-2xl font-bold text-[#13233B]">
+                    {card.title}
+                  </h2>
+                </div>
               </div>
-            ))}
-          </div>
 
-          <div className="pt-4 border-t border-border-soft/60 space-y-3">
-            <h2 className="text-lg font-black text-primary dark:text-accent-soft">
-              {t("home.syllabus.checklistTitle")}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {checklistItems.map((item) => (
+              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FBF7EE] border border-[#C79A3E]/35 text-xs font-bold text-[#13233B]">
+                <Clock className="w-3.5 h-3.5 text-[#9C7426]" />
+                <span>{t("home.about.routineValue")}</span>
+              </span>
+            </div>
+
+            {isOffline && (
+              <div className="as-cinfo-item bg-[#FBF7EE]/70">
+                <span className="w-9 h-9 rounded-xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </span>
+                <div>
+                  <small className="block text-[11px] font-bold text-[#9C7426]">
+                    {t("common.addressLabel")}
+                  </small>
+                  <p className="text-sm font-bold text-[#13233B]">
+                    {t("common.address")}
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Shift Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {shifts.map((shift) => (
                 <div
-                  key={item}
-                  className="flex items-center gap-2 text-sm text-text-body font-semibold"
+                  key={shift.id}
+                  className="rounded-2xl bg-[#FBF7EE] border border-[#C79A3E]/35 p-4 sm:p-5 space-y-2.5"
                 >
-                  <CheckCircle2 className="w-4 h-4 text-accent shrink-0" />
-                  <span>{item}</span>
+                  <p className="as-disp text-base font-bold text-[#13233B] flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-[#9C7426]" />
+                    <span>
+                      {t(`home.schedule.shifts.${shift.id}`)}{" "}
+                      {t("pages.quranLessons.shiftSuffix")}
+                    </span>
+                  </p>
+                  <div className="space-y-1">
+                    {shift.slots.map((slot) => (
+                      <p
+                        key={slot}
+                        dir="ltr"
+                        className="text-xs sm:text-sm font-bold text-[#52607A]"
+                      >
+                        {slot}
+                      </p>
+                    ))}
+                  </div>
                 </div>
               ))}
             </div>
-          </div>
 
-          <div className="pt-3 flex flex-wrap gap-3">
-            <Link
-              href="/admission"
-              className="btn-primary px-6 py-3 rounded-xl text-sm font-extrabold"
-            >
-              <span>{t("pages.quranLessons.applyBtn")}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="btn-secondary px-6 py-3 rounded-xl text-sm font-extrabold"
-            >
-              <span>{t("pages.quranLessons.contactBtn")}</span>
-            </Link>
+            {/* Syllabus Checklist */}
+            <div className="pt-5 border-t border-[#13233B]/10 space-y-4">
+              <h3 className="as-disp text-lg sm:text-xl font-bold text-[#13233B]">
+                {t("home.syllabus.checklistTitle")}
+              </h3>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                {checklistItems.map((item) => (
+                  <li
+                    key={item}
+                    className="as-check-item text-sm sm:text-[15px] leading-relaxed"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="pt-3 flex flex-wrap gap-3.5">
+              <Link href="/admission#enroll" className="as-btn-navy">
+                <span>{t("pages.quranLessons.applyBtn")}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+              </Link>
+              <Link href="/contact-us" className="as-btn-ghost-light">
+                <span>{t("pages.quranLessons.contactBtn")}</span>
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
 
@@ -348,55 +346,24 @@ export function AdmissionHeroView() {
   const { t, dir } = useLanguage();
 
   return (
-    <section
-      dir={dir}
-      className="py-10 sm:py-12 border-b border-border-soft/40 bg-surface-card"
-    >
-      <div className="site-container">
-        <div className="rounded-3xl bg-brand-gradient text-white p-7 sm:p-10 shadow-lg border border-border-soft/30 text-center max-w-5xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-bold text-surface-tint mb-4">
-            <GraduationCap className="w-4 h-4 text-accent-soft" />
-            <span>{t("pages.admissionOverview.badge")}</span>
-          </span>
-
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white leading-snug">
-            {t("pages.admissionOverview.title")}
-          </h1>
-          <p className="text-sm sm:text-base text-surface-tint/90 mt-3 max-w-2xl mx-auto leading-relaxed">
-            {t("pages.admissionOverview.subtitle")}
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 mt-6">
-            <Link
-              href={siteConfig.admissionConfig.formRoute || "/admission/form"}
-              className="btn-primary text-sm"
-            >
-              <GraduationCap className="w-4 h-4" />
-              <span>{t("pages.admissionOverview.applyFormBtn")}</span>
-              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
-            </Link>
-            <a
-              href="#fees"
-              className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm transition-colors"
-            >
-              {t("pages.admissionOverview.navFees")}
-            </a>
-            <a
-              href="#process"
-              className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm transition-colors"
-            >
-              {t("pages.admissionOverview.navProcess")}
-            </a>
-            <a
-              href="#terms"
-              className="px-4 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm transition-colors"
-            >
-              {t("pages.admissionOverview.navTerms")}
-            </a>
-          </div>
+    <div dir={dir}>
+      <PageHero
+        eyebrowKey="pages.admissionOverview.badge"
+        titleKey="pages.admissionOverview.title"
+        subtitleKey="pages.admissionOverview.subtitle"
+      >
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={siteConfig.admissionConfig.formRoute || "/admission/form"}
+            className="as-btn-gold text-sm"
+          >
+            <GraduationCap className="w-4 h-4" />
+            <span>{t("pages.admissionOverview.applyFormBtn")}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+          </Link>
         </div>
-      </div>
-    </section>
+      </PageHero>
+    </div>
   );
 }
 
@@ -417,35 +384,26 @@ export function PrivacyPolicyView() {
     : [];
 
   return (
-    <div
-      dir={dir}
-      className="min-h-screen bg-surface-tint/60 dark:bg-surface-dark py-10 sm:py-14 transition-colors duration-300"
-    >
-      <div className="site-container max-w-4xl">
-        <div className="bg-brand-gradient text-white rounded-2xl p-6 sm:p-10 shadow-lg border border-border-soft/30 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wide mb-4">
-            <ShieldCheck className="w-4 h-4" />
-            <span>{t("pages.privacyPolicy.badge")}</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight">
-            {t("pages.privacyPolicy.title")}
-          </h1>
-          <p className="text-sm sm:text-base text-surface-tint/90 mt-2">
-            {t("common.brandFull")}
-          </p>
-          <p className="text-xs sm:text-sm text-border-soft mt-4">
-            {t("pages.privacyPolicy.lastUpdated")} •{" "}
-            {t("pages.privacyPolicy.websiteLabel")}{" "}
-            <a
-              href={siteConfig.contacts.website}
-              className="underline hover:text-white"
-            >
-              {siteConfig.contacts.domain}
-            </a>
-          </p>
-        </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrowKey="pages.privacyPolicy.badge"
+        titleKey="pages.privacyPolicy.title"
+        subtitle={t("common.brandFull")}
+      >
+        <p className="text-xs sm:text-sm text-white/75">
+          {t("pages.privacyPolicy.lastUpdated")} •{" "}
+          {t("pages.privacyPolicy.websiteLabel")}{" "}
+          <a
+            href={siteConfig.contacts.website}
+            className="text-[#E6C97F] underline hover:text-white"
+          >
+            {siteConfig.contacts.domain}
+          </a>
+        </p>
+      </PageHero>
 
-        <div className="space-y-6">
+      <section className="py-14 sm:py-18">
+        <div className="as-container max-w-4xl space-y-5">
           {sections.map((sec, idx) => {
             const IconComp = PRIVACY_ICONS[idx % PRIVACY_ICONS.length];
             const isGps = idx === 2;
@@ -455,23 +413,21 @@ export function PrivacyPolicyView() {
             return (
               <section
                 key={idx}
-                className={`bg-surface-card rounded-2xl p-6 sm:p-8 shadow-xs space-y-4 ${
-                  isGps
-                    ? "border-2 border-accent/50"
-                    : "border border-border-soft/50"
+                className={`as-card p-6 sm:p-8 space-y-4 ${
+                  isGps ? "!border-[#C79A3E]" : ""
                 }`}
               >
-                <div className="flex items-center gap-2.5 text-primary dark:text-accent-soft">
-                  <IconComp
-                    className={`w-5 h-5 shrink-0 ${
-                      isDelete ? "text-rose-600 dark:text-rose-400" : ""
-                    }`}
-                  />
-                  <h2 className="text-lg sm:text-xl font-extrabold">
+                <div className="flex items-center gap-3 text-[#13233B]">
+                  <span className="w-10 h-10 rounded-xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                    <IconComp
+                      className={`w-5 h-5 ${isDelete ? "text-rose-300" : ""}`}
+                    />
+                  </span>
+                  <h2 className="as-disp text-lg sm:text-xl font-bold">
                     {sec.title}
                   </h2>
                 </div>
-                <p className="text-sm sm:text-base text-text-body leading-relaxed">
+                <p className="text-sm sm:text-base text-[#52607A] leading-[1.85]">
                   {sec.body}
                 </p>
 
@@ -479,9 +435,9 @@ export function PrivacyPolicyView() {
                   <div className="pt-1">
                     <Link
                       href="/delete-account"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-hover text-white text-sm font-bold shadow-sm transition-colors"
+                      className="as-btn-navy text-xs sm:text-sm py-2.5 px-5"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-4 h-4 text-[#E6C97F]" />
                       <span>{t("pages.privacyPolicy.deleteCta")}</span>
                     </Link>
                   </div>
@@ -489,35 +445,35 @@ export function PrivacyPolicyView() {
 
                 {isContact && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm pt-1">
-                    <div className="p-4 rounded-xl bg-surface-subtle border border-border-soft/40 space-y-1">
-                      <div className="font-bold text-primary dark:text-accent-soft">
+                    <div className="p-4 rounded-xl bg-[#FBF7EE] border border-[#C79A3E]/30 space-y-1">
+                      <div className="text-xs font-bold text-[#9C7426]">
                         {t("pages.privacyPolicy.institutionLabel")}
                       </div>
-                      <div className="text-text-body font-semibold">
+                      <div className="text-[#13233B] font-bold">
                         {t("common.brandFull")}
                       </div>
-                      <div className="text-text-muted pt-1">
+                      <div className="text-[#52607A] pt-1">
                         {t("common.address")}
                       </div>
                     </div>
-                    <div className="p-4 rounded-xl bg-surface-subtle border border-border-soft/40 space-y-2">
-                      <div className="font-bold text-primary dark:text-accent-soft">
+                    <div className="p-4 rounded-xl bg-[#FBF7EE] border border-[#C79A3E]/30 space-y-2">
+                      <div className="text-xs font-bold text-[#9C7426]">
                         {t("pages.privacyPolicy.contactsLabel")}
                       </div>
-                      <div className="flex items-center gap-2 text-text-body">
-                        <Mail className="w-4 h-4 text-accent shrink-0" />
+                      <div className="flex items-center gap-2 text-[#13233B]">
+                        <Mail className="w-4 h-4 text-[#9C7426] shrink-0" />
                         <a
                           href={`mailto:${siteConfig.contacts.email}`}
-                          className="hover:underline break-all"
+                          className="hover:underline break-all font-semibold"
                         >
                           {siteConfig.contacts.email}
                         </a>
                       </div>
-                      <div className="flex items-center gap-2 text-text-body">
-                        <Phone className="w-4 h-4 text-accent shrink-0" />
+                      <div className="flex items-center gap-2 text-[#13233B] font-semibold">
+                        <Phone className="w-4 h-4 text-[#9C7426] shrink-0" />
                         <span dir="ltr">{t("common.phoneDisplay")}</span>
                       </div>
-                      <div className="text-xs text-text-muted pt-1">
+                      <div className="text-xs text-[#52607A] pt-1">
                         {t("common.officeHours")}
                       </div>
                     </div>
@@ -527,7 +483,7 @@ export function PrivacyPolicyView() {
             );
           })}
         </div>
-      </div>
+      </section>
     </div>
   );
 }
@@ -539,77 +495,64 @@ export function DeleteAccountView() {
     : [];
 
   return (
-    <div
-      dir={dir}
-      className="min-h-screen bg-surface-tint/60 dark:bg-surface-dark py-10 sm:py-14 transition-colors duration-300"
-    >
-      <div className="site-container max-w-4xl">
-        <div className="bg-brand-gradient text-white rounded-2xl p-6 sm:p-10 shadow-lg border border-border-soft/30 mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-bold tracking-wide mb-4">
-            <Trash2 className="w-4 h-4" />
-            <span>{t("pages.deleteAccount.badge")}</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tight leading-tight">
-            {t("pages.deleteAccount.title")}
-          </h1>
-          <p className="text-sm sm:text-base text-surface-tint/90 mt-2">
-            {t("common.brandFull")}
-          </p>
-          <p className="text-xs sm:text-sm text-border-soft mt-3">
-            {t("pages.deleteAccount.subtitle")}
-          </p>
-        </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrowKey="pages.deleteAccount.badge"
+        titleKey="pages.deleteAccount.title"
+        subtitleKey="pages.deleteAccount.subtitle"
+      />
 
-        <div className="space-y-6">
+      <section className="py-14 sm:py-18">
+        <div className="as-container max-w-4xl space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <section className="bg-surface-card rounded-2xl p-6 border border-border-soft/50 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-primary dark:text-accent-soft">
-                <ShieldAlert className="w-5 h-5 text-rose-600 dark:text-rose-400 shrink-0" />
-                <h2 className="text-base sm:text-lg font-extrabold">
+            <section className="as-card p-6 sm:p-7 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#13233B]">
+                <ShieldAlert className="w-5 h-5 text-rose-600 shrink-0" />
+                <h2 className="as-disp text-base sm:text-lg font-bold">
                   {t("pages.deleteAccount.deletedTitle")}
                 </h2>
               </div>
-              <ul className="space-y-2 text-sm text-text-body leading-relaxed list-disc ps-5">
+              <ul className="space-y-2 text-sm text-[#52607A] leading-relaxed list-disc ps-5">
                 {deletedItems.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
               </ul>
             </section>
 
-            <section className="bg-surface-card rounded-2xl p-6 border border-border-soft/50 shadow-xs space-y-3">
-              <div className="flex items-center gap-2 text-primary dark:text-accent-soft">
-                <FileCheck2 className="w-5 h-5 text-accent shrink-0" />
-                <h2 className="text-base sm:text-lg font-extrabold">
+            <section className="as-card p-6 sm:p-7 space-y-3">
+              <div className="flex items-center gap-2.5 text-[#13233B]">
+                <FileCheck2 className="w-5 h-5 text-[#9C7426] shrink-0" />
+                <h2 className="as-disp text-base sm:text-lg font-bold">
                   {t("pages.deleteAccount.retainedTitle")}
                 </h2>
               </div>
-              <p className="text-sm text-text-body leading-relaxed">
+              <p className="text-sm text-[#52607A] leading-relaxed">
                 {t("pages.deleteAccount.retainedBody")}
               </p>
-              <div className="flex items-center gap-2 text-xs font-bold text-text-muted pt-1">
-                <Clock className="w-4 h-4 text-accent shrink-0" />
+              <div className="flex items-center gap-2 text-xs font-bold text-[#9C7426] pt-1">
+                <Clock className="w-4 h-4 shrink-0" />
                 <span>{t("pages.deleteAccount.processingTime")}</span>
               </div>
             </section>
           </div>
 
-          <section className="bg-surface-card rounded-2xl p-6 sm:p-8 border border-border-soft/50 shadow-xs space-y-5">
+          <section className="as-formcard p-6 sm:p-8 space-y-5">
             <div className="space-y-1">
-              <h2 className="text-lg sm:text-xl font-extrabold text-primary dark:text-accent-soft">
+              <h2 className="as-disp text-lg sm:text-xl font-bold text-[#13233B]">
                 {t("pages.deleteAccount.formTitle")}
               </h2>
-              <p className="text-sm text-text-muted">
+              <p className="text-sm text-[#52607A]">
                 {t("pages.deleteAccount.formDesc")}
               </p>
             </div>
             <DeleteAccountRequestForm />
           </section>
 
-          <section className="bg-surface-card rounded-2xl p-6 sm:p-8 border border-border-soft/50 shadow-xs space-y-4">
-            <h2 className="text-base sm:text-lg font-extrabold text-primary dark:text-accent-soft">
+          <section className="as-card p-6 sm:p-8 space-y-4">
+            <h2 className="as-disp text-base sm:text-lg font-bold text-[#13233B]">
               {t("pages.deleteAccount.directTitle")}
             </h2>
-            <p className="text-sm text-text-body leading-relaxed">
+            <p className="text-sm text-[#52607A] leading-relaxed">
               {t("pages.deleteAccount.directDesc")}
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 text-sm">
@@ -617,32 +560,32 @@ export function DeleteAccountView() {
                 href={`mailto:${siteConfig.contacts.email}?subject=${encodeURIComponent(
                   "After School Maktab Account Deletion Request",
                 )}`}
-                className="inline-flex items-center gap-2 font-semibold text-primary dark:text-accent-soft hover:underline"
+                className="inline-flex items-center gap-2 font-bold text-[#13233B] hover:text-[#9C7426] transition-colors"
               >
-                <Mail className="w-4 h-4 text-accent shrink-0" />
+                <Mail className="w-4 h-4 text-[#9C7426] shrink-0" />
                 <span>{siteConfig.contacts.email}</span>
               </a>
               <span
                 dir="ltr"
-                className="inline-flex items-center gap-2 font-semibold text-primary dark:text-accent-soft"
+                className="inline-flex items-center gap-2 font-bold text-[#13233B]"
               >
-                <Phone className="w-4 h-4 text-accent shrink-0" />
+                <Phone className="w-4 h-4 text-[#9C7426] shrink-0" />
                 <span>{t("common.phoneDisplay")}</span>
               </span>
             </div>
-            <div className="pt-2 border-t border-border-soft/40 flex items-center justify-between flex-wrap gap-3 text-xs sm:text-sm">
-              <span className="text-text-muted">{t("common.address")}</span>
+            <div className="pt-3 border-t border-[#13233B]/10 flex items-center justify-between flex-wrap gap-3 text-xs sm:text-sm">
+              <span className="text-[#52607A]">{t("common.address")}</span>
               <Link
                 href="/privacy-policy"
-                className="inline-flex items-center gap-1.5 font-bold text-primary dark:text-accent-soft hover:underline"
+                className="inline-flex items-center gap-1.5 font-bold text-[#13233B] hover:text-[#9C7426] transition-colors"
               >
-                <ShieldCheck className="w-4 h-4 text-accent" />
+                <ShieldCheck className="w-4 h-4 text-[#9C7426]" />
                 <span>{t("pages.deleteAccount.privacyLink")}</span>
               </Link>
             </div>
           </section>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

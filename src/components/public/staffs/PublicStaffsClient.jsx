@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import Link from "next/link";
-import { Search, ChevronRight, Home, UserCheck, RotateCcw } from "lucide-react";
+import { Search, UserCheck, RotateCcw } from "lucide-react";
 import PersonDetailsModal from "@/components/common/PersonDetailsModal";
 import StaffCard from "@/components/common/StaffCard";
 import SectionEmptyState from "@/components/common/SectionEmptyState";
+import PageHero from "@/components/public/shared/PageHero";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function StaffsPage({ initialData = {} }) {
@@ -53,50 +53,25 @@ export default function StaffsPage({ initialData = {} }) {
   };
 
   return (
-    <div dir={dir} className="page-wrapper pb-16">
-      <div className="bg-gradient-to-b from-primary via-primary-hover to-primary text-white py-12 relative overflow-hidden border-b border-border-soft/40">
-        <div className="site-container relative z-10">
-          <nav className="flex items-center gap-2 text-xs text-border-soft mb-4">
-            <Link href="/" className="hover:text-white flex items-center gap-1">
-              <Home className="w-3.5 h-3.5" />
-              <span>{t("common.home")}</span>
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-border-soft/60 rtl:rotate-180" />
-            <Link href="/about" className="hover:text-white">
-              {t("common.about")}
-            </Link>
-            <ChevronRight className="w-3.5 h-3.5 text-border-soft/60 rtl:rotate-180" />
-            <span className="text-white font-semibold">
-              {t("pages.staffs.breadcrumb")}
-            </span>
-          </nav>
+    <div dir={dir} className="w-full bg-[#FBF7EE] pb-16">
+      <PageHero
+        eyebrowKey="pages.staffs.badge"
+        titleKey="pages.staffs.title"
+        subtitleKey="pages.staffs.subtitle"
+        parentTrail={{ labelKey: "common.about", href: "/our-story" }}
+      />
 
-          <div className="text-center sm:text-start">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/30 border border-border-soft/40 text-surface-tint text-xs font-semibold mb-3">
-              <UserCheck className="w-3.5 h-3.5" />
-              <span>{t("pages.staffs.badge")}</span>
-            </div>
-            <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-              {t("pages.staffs.title")}
-            </h1>
-            <p className="mt-2 text-sm sm:text-base text-surface-tint/90 max-w-2xl">
-              {t("pages.staffs.subtitle")}
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div className="site-container -mt-6 relative z-20">
-        <div className="bg-white rounded-2xl shadow-lg border border-border-soft p-4 sm:p-5 mb-8">
+      <section className="as-container py-10 sm:py-14">
+        <div className="as-card p-4 sm:p-5 mb-8">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             <div className="relative w-full md:w-96">
-              <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <Search className="absolute start-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#9C7426]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder={t("pages.staffs.searchPlaceholder")}
-                className="w-full ps-10 pe-4 py-2.5 rounded-xl border border-border-soft bg-white text-text-body text-sm focus:outline-hidden focus:ring-2 focus:ring-accent transition-all"
+                className="as-input ps-10"
               />
             </div>
 
@@ -104,10 +79,10 @@ export default function StaffsPage({ initialData = {} }) {
               <button
                 type="button"
                 onClick={() => setSelectedRole("all")}
-                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
+                className={`px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                   selectedRole === "all"
-                    ? "bg-accent text-white border-accent"
-                    : "bg-surface-tint text-primary border-border-soft/40 hover:bg-border-soft/20"
+                    ? "bg-[#0E2A4A] text-[#E6C97F] border-[#0E2A4A]"
+                    : "bg-[#FBF7EE] text-[#13233B] border-[#C79A3E]/35 hover:border-[#C79A3E]"
                 }`}
               >
                 {t("common.all")} ({formatNumber(staffList.length)})
@@ -117,10 +92,10 @@ export default function StaffsPage({ initialData = {} }) {
                   key={r}
                   type="button"
                   onClick={() => setSelectedRole(r)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer border ${
+                  className={`px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
                     selectedRole === r
-                      ? "bg-accent text-white border-accent"
-                      : "bg-surface-tint text-primary border-border-soft/40 hover:bg-border-soft/20"
+                      ? "bg-[#0E2A4A] text-[#E6C97F] border-[#0E2A4A]"
+                      : "bg-[#FBF7EE] text-[#13233B] border-[#C79A3E]/35 hover:border-[#C79A3E]"
                   }`}
                 >
                   {r}
@@ -133,9 +108,9 @@ export default function StaffsPage({ initialData = {} }) {
         {staffList.length === 0 ? (
           <SectionEmptyState icon={UserCheck} />
         ) : filteredStaff.length === 0 ? (
-          <div className="bg-white rounded-2xl border border-dashed border-border-soft p-12 text-center">
-            <UserCheck className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-primary">
+          <div className="as-card border-dashed p-12 text-center">
+            <UserCheck className="w-11 h-11 text-[#C79A3E] mx-auto mb-3 opacity-85" />
+            <h3 className="as-disp text-base font-bold text-[#13233B]">
               {t("pages.staffs.noMatch")}
             </h3>
             <button
@@ -144,9 +119,9 @@ export default function StaffsPage({ initialData = {} }) {
                 setSearch("");
                 setSelectedRole("all");
               }}
-              className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-primary text-white hover:bg-primary-hover transition-colors cursor-pointer"
+              className="mt-4 as-btn-navy text-xs py-2.5 px-5 cursor-pointer"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5 text-[#E6C97F]" />
               <span>{t("pages.staffs.reset")}</span>
             </button>
           </div>
@@ -162,7 +137,7 @@ export default function StaffsPage({ initialData = {} }) {
             ))}
           </div>
         )}
-      </div>
+      </section>
 
       <PersonDetailsModal
         person={selectedStaff}

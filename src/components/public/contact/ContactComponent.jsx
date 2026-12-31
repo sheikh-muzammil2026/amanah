@@ -19,6 +19,8 @@ import {
 } from "lucide-react";
 import siteConfig from "@/config/siteConfig";
 import { useLanguage } from "@/context/LanguageContext";
+import PageHero from "@/components/public/shared/PageHero";
+import { OrnamentalDivider } from "@/components/home/OrnamentalDivider";
 
 export default function ContactComponent() {
   const { t, dir } = useLanguage();
@@ -66,343 +68,352 @@ export default function ContactComponent() {
   };
 
   return (
-    <div dir={dir} className="site-container py-10 sm:py-14 space-y-12">
-      <div className="text-center max-w-2xl mx-auto space-y-3">
-        <span className="badge-accent">
-          <Phone className="w-3.5 h-3.5" />
-          <span>{t("pages.contactPage.badge")}</span>
-        </span>
-        <h1 className="heading-primary dark:text-accent-soft">
-          {t("pages.contactPage.title")}
-        </h1>
-        <p className="text-sm text-text-muted leading-relaxed">
-          {t("pages.contactPage.subtitle")}
-        </p>
-        <div className="w-24 h-1 bg-accent mx-auto mt-3 rounded-full relative">
-          <div className="absolute -top-1 left-1/2 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 border border-border-soft" />
-        </div>
-      </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      {/* Page Hero */}
+      <PageHero
+        eyebrow="Contact Us"
+        titleKey="pages.contactPage.title"
+        subtitleKey="pages.contactPage.subtitle"
+      />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        <div className="lg:col-span-5 bg-surface-card border border-border-soft p-6 sm:p-8 rounded-3xl shadow-sm space-y-5">
-          <div className="flex items-center gap-3 pb-4 border-b border-border-soft/60">
-            <span className="w-11 h-11 rounded-xl bg-primary text-white flex items-center justify-center shrink-0">
-              <MapPin className="w-5 h-5" />
-            </span>
-            <div>
-              <h2 className="text-lg sm:text-xl font-black text-primary dark:text-accent-soft">
+      {/* Main Contact Info & Inquiry Form Band */}
+      <section className="py-14 sm:py-20 bg-[#FBF7EE] border-b border-[#13233B]/10">
+        <div className="as-container grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left Column: Official Contact Info Cards (as-cinfo) */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="space-y-3">
+              <span className="as-eyebrow">
+                {t("pages.contactPage.badge")}
+              </span>
+              <h2 className="as-heading as-disp text-2xl sm:text-3xl font-bold text-[#13233B] leading-snug">
                 {t("pages.contactPage.officialTitle")}
               </h2>
-              <p className="text-xs font-semibold text-text-muted">
-                {t("common.brandFull")}
-              </p>
+              <OrnamentalDivider />
+              <p className="text-sm text-[#52607A]">{t("common.brandFull")}</p>
             </div>
-          </div>
 
-          <div className="space-y-3.5">
-            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
-              <MapPin className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-              <div>
-                <span className="text-xs font-bold text-text-muted block">
-                  {t("common.addressLabel")}
+            <div className="space-y-3">
+              <div className="as-cinfo-item">
+                <span className="w-10 h-10 rounded-xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                  <MapPin className="w-4 h-4" />
                 </span>
-                <p className="text-sm sm:text-base font-bold text-text-body mt-0.5">
-                  {t("common.address")}
-                </p>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#9C7426] block">
+                    {t("common.addressLabel")}
+                  </span>
+                  <p className="text-sm font-bold text-[#13233B] mt-0.5 leading-snug">
+                    {t("common.address")}
+                  </p>
+                </div>
+              </div>
+
+              <div className="as-cinfo-item">
+                <span className="w-10 h-10 rounded-xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </span>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#9C7426] block">
+                    {t("common.phone")}
+                  </span>
+                  <a
+                    href={`tel:${siteConfig.contacts.phone?.[0] || ""}`}
+                    dir="ltr"
+                    className="text-sm font-bold text-[#13233B] hover:text-[#1E5A8C] transition-colors mt-0.5 inline-block"
+                  >
+                    {t("common.phoneDisplay")}
+                  </a>
+                </div>
+              </div>
+
+              <div className="as-cinfo-item">
+                <span className="w-10 h-10 rounded-xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                  <Globe className="w-4 h-4" />
+                </span>
+                <div className="space-y-1 min-w-0">
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#9C7426] block">
+                    {t("common.website")} &amp; {t("common.email")}
+                  </span>
+                  <a
+                    href={contact.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm font-bold text-[#13233B] hover:text-[#1E5A8C] hover:underline flex items-center gap-1.5 break-all"
+                  >
+                    <span>{contact.websiteLabel}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 text-[#9C7426]" />
+                  </a>
+                  <a
+                    href={`mailto:${contact.email}`}
+                    className="text-sm font-semibold text-[#52607A] hover:text-[#13233B] flex items-center gap-1.5 break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#9C7426] shrink-0" />
+                    <span>{contact.email}</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="as-cinfo-item">
+                <span className="w-10 h-10 rounded-xl bg-[#0E2A4A] text-[#E6C97F] grid place-items-center shrink-0">
+                  <Clock className="w-4 h-4" />
+                </span>
+                <div>
+                  <span className="text-[11px] font-bold uppercase tracking-wide text-[#9C7426] block">
+                    {t("common.officeHoursLabel")}
+                  </span>
+                  <p className="text-sm font-semibold text-[#13233B] mt-0.5">
+                    {t("common.officeHours")}
+                  </p>
+                </div>
               </div>
             </div>
 
-            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
-              <Phone className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <span className="text-xs font-bold text-text-muted block">
-                  {t("common.phone")}
-                </span>
-                <p
-                  dir="ltr"
-                  className="text-sm font-bold text-primary dark:text-accent-soft"
-                >
-                  {t("common.phoneDisplay")}
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
-              <Globe className="w-5 h-5 text-accent shrink-0 mt-0.5" />
-              <div className="space-y-1.5 min-w-0">
-                <span className="text-xs font-bold text-text-muted block">
-                  {t("common.website")} &amp; {t("common.email")}
-                </span>
+            <div className="pt-2">
+              <span className="text-xs font-bold uppercase tracking-wide text-[#9C7426] block mb-2.5">
+                {t("pages.contactPage.socialTitle")}
+              </span>
+              <div className="grid grid-cols-2 gap-3">
                 <a
-                  href={contact.websiteUrl}
+                  href={contact.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-bold text-primary dark:text-accent-soft hover:underline flex items-center gap-1.5 break-all"
+                  className="as-btn-ghost-light py-2.5 text-xs sm:text-sm"
                 >
-                  <span>{contact.websiteLabel}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                  <Globe className="w-4 h-4 text-[#9C7426] shrink-0" />
+                  <span>Facebook</span>
                 </a>
                 <a
-                  href={`mailto:${contact.email}`}
-                  className="text-sm font-semibold text-text-body hover:text-primary dark:hover:text-accent-soft flex items-center gap-1.5 break-all"
+                  href={contact.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="as-btn-ghost-light py-2.5 text-xs sm:text-sm"
                 >
-                  <Mail className="w-3.5 h-3.5 text-accent shrink-0" />
-                  <span>{contact.email}</span>
+                  <Video className="w-4 h-4 text-[#9C7426] shrink-0" />
+                  <span>YouTube</span>
                 </a>
               </div>
             </div>
+          </div>
 
-            <div className="flex items-start gap-3.5 p-3.5 rounded-xl bg-surface-subtle border border-border-soft/70">
-              <Clock className="w-5 h-5 text-accent shrink-0 mt-0.5" />
+          {/* Right Column: Elevated Inquiry Form Card (as-formcard) */}
+          <div
+            id="feedback"
+            className="lg:col-span-7 as-formcard p-6 sm:p-8 lg:p-10 scroll-mt-24"
+          >
+            <div className="flex items-center justify-between gap-3 pb-5 mb-6 border-b border-[#13233B]/10">
               <div>
-                <span className="text-xs font-bold text-text-muted block">
-                  {t("common.officeHoursLabel")}
-                </span>
-                <p className="text-xs sm:text-sm font-semibold text-text-body mt-0.5">
-                  {t("common.officeHours")}
+                <h2 className="as-disp text-xl sm:text-2xl font-bold text-[#13233B]">
+                  {t("pages.contactPage.formTitle")}
+                </h2>
+                <p className="text-xs sm:text-sm text-[#52607A] mt-0.5">
+                  {t("pages.contactPage.formSubtitle")}
                 </p>
               </div>
+              <span className="w-11 h-11 rounded-2xl bg-[#FBF7EE] border border-[#C79A3E]/35 text-[#9C7426] grid place-items-center shrink-0">
+                <MessageSquare className="w-5 h-5" />
+              </span>
             </div>
-          </div>
 
-          <div className="pt-3 border-t border-border-soft/60">
-            <span className="text-xs font-bold text-text-muted block mb-2.5">
-              {t("pages.contactPage.socialTitle")}
-            </span>
-            <div className="grid grid-cols-2 gap-3">
-              <a
-                href={contact.facebookUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-surface-tint hover:bg-primary text-primary hover:text-white dark:text-accent-soft border border-border-soft font-bold text-xs sm:text-sm transition-colors"
-              >
-                <Globe className="w-4 h-4 shrink-0" />
-                <span>Facebook</span>
-              </a>
-              <a
-                href={contact.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-surface-tint hover:bg-primary text-primary hover:text-white dark:text-accent-soft border border-border-soft font-bold text-xs sm:text-sm transition-colors"
-              >
-                <Video className="w-4 h-4 shrink-0" />
-                <span>YouTube</span>
-              </a>
-            </div>
-          </div>
-        </div>
+            {submitted && (
+              <div className="mb-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-bold flex items-center gap-2.5">
+                <Check className="w-4 h-4 shrink-0" />
+                <span>{t("pages.contactPage.sentSuccess")}</span>
+              </div>
+            )}
 
-        <div
-          id="feedback"
-          className="lg:col-span-7 bg-surface-card border border-border-soft p-6 sm:p-8 rounded-3xl shadow-sm scroll-mt-24"
-        >
-          <div className="flex items-center gap-3 pb-4 mb-5 border-b border-border-soft/60">
-            <span className="w-11 h-11 rounded-xl bg-surface-tint border border-border-soft flex items-center justify-center text-primary dark:text-accent-soft shrink-0">
-              <MessageSquare className="w-5 h-5" />
-            </span>
-            <div>
-              <h2 className="text-lg sm:text-xl font-black text-primary dark:text-accent-soft">
-                {t("pages.contactPage.formTitle")}
-              </h2>
-              <p className="text-xs text-text-muted mt-0.5">
-                {t("pages.contactPage.formSubtitle")}
-              </p>
-            </div>
-          </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs sm:text-sm font-bold text-[#13233B] mb-1.5">
+                    {t("pages.contactPage.nameLabel")}
+                  </label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    placeholder={t("pages.contactPage.namePlaceholder")}
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="as-input"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs sm:text-sm font-bold text-[#13233B] mb-1.5">
+                    {t("pages.contactPage.mobileLabel")}
+                  </label>
+                  <input
+                    type="text"
+                    name="mobile"
+                    required
+                    placeholder="01XXXXXXXXX"
+                    value={formData.mobile}
+                    onChange={handleChange}
+                    className="as-input"
+                  />
+                </div>
+              </div>
 
-          {submitted && (
-            <div className="mb-5 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-700 text-emerald-800 dark:text-emerald-200 text-sm font-bold flex items-center gap-2.5">
-              <Check className="w-4 h-4 shrink-0" />
-              <span>{t("pages.contactPage.sentSuccess")}</span>
-            </div>
-          )}
-
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                  {t("pages.contactPage.nameLabel")}
+                <label className="block text-xs sm:text-sm font-bold text-[#13233B] mb-1.5">
+                  {t("pages.contactPage.subjectLabel")}
                 </label>
                 <input
                   type="text"
-                  name="name"
+                  name="subject"
                   required
-                  placeholder={t("pages.contactPage.namePlaceholder")}
-                  value={formData.name}
+                  placeholder={t("pages.contactPage.subjectPlaceholder")}
+                  value={formData.subject}
                   onChange={handleChange}
-                  className="input-institutional"
+                  className="as-input"
                 />
               </div>
+
               <div>
-                <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                  {t("pages.contactPage.mobileLabel")}
+                <label className="block text-xs sm:text-sm font-bold text-[#13233B] mb-1.5">
+                  {t("pages.contactPage.msgLabel")}
                 </label>
-                <input
-                  type="text"
-                  name="mobile"
+                <textarea
+                  name="message"
                   required
-                  placeholder="01XXXXXXXXX"
-                  value={formData.mobile}
+                  rows="4"
+                  placeholder={t("pages.contactPage.msgPlaceholder")}
+                  value={formData.message}
                   onChange={handleChange}
-                  className="input-institutional"
+                  className="as-input resize-none"
                 />
               </div>
-            </div>
 
-            <div>
-              <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                {t("pages.contactPage.subjectLabel")}
-              </label>
-              <input
-                type="text"
-                name="subject"
-                required
-                placeholder={t("pages.contactPage.subjectPlaceholder")}
-                value={formData.subject}
-                onChange={handleChange}
-                className="input-institutional"
-              />
-            </div>
-
-            <div>
-              <label className="block text-xs font-bold text-primary dark:text-accent-soft mb-1.5">
-                {t("pages.contactPage.msgLabel")}
-              </label>
-              <textarea
-                name="message"
-                required
-                rows="4"
-                placeholder={t("pages.contactPage.msgPlaceholder")}
-                value={formData.message}
-                onChange={handleChange}
-                className="input-institutional resize-none"
-              />
-            </div>
-
-            <button type="submit" className="btn-primary w-full py-3.5">
-              <Send className="w-4 h-4 rtl:rotate-180" />
-              <span>{t("pages.contactPage.sendBtn")}</span>
-            </button>
-          </form>
+              <button
+                type="submit"
+                className="as-btn-navy w-full py-3.5 text-sm sm:text-base cursor-pointer"
+              >
+                <Send className="w-4 h-4 text-[#E6C97F] rtl:rotate-180" />
+                <span>{t("pages.contactPage.sendBtn")}</span>
+              </button>
+            </form>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* Zakat & Sadaqah Donation Fund */}
+      {/* Zakat & Sadaqah Donation Fund (Deep Night + Gold Accent Band) */}
       <section
         id="donation"
-        className="scroll-mt-24 rounded-3xl bg-brand-gradient-dark text-white p-6 sm:p-10 shadow-xl border border-gold-accent/40 relative overflow-hidden"
+        className="as-patterned py-14 sm:py-18 scroll-mt-24"
       >
-        <div className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gold-accent/15 blur-3xl" />
+        <div className="as-container">
+          <div className="as-diff as-light rounded-3xl text-white p-6 sm:p-10 shadow-xl border border-[#E6C97F]/35">
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <div className="flex items-center gap-3.5">
+                  <span className="w-12 h-12 rounded-2xl bg-[#E6C97F]/15 border border-[#E6C97F]/45 flex items-center justify-center text-[#E6C97F] shrink-0">
+                    <HandHeart className="w-6 h-6" />
+                  </span>
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#E6C97F]">
+                      {t("pages.contactPage.donationBadge")}
+                    </p>
+                    <h2 className="as-disp text-xl sm:text-2xl font-bold text-white mt-0.5">
+                      {t("pages.contactPage.donationTitle")}
+                    </h2>
+                  </div>
+                </div>
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-          <div className="lg:col-span-5 space-y-4">
-            <div className="flex items-center gap-3">
-              <span className="w-12 h-12 rounded-2xl bg-gold-accent/20 border border-gold-accent/50 flex items-center justify-center text-amber-200 shrink-0">
-                <HandHeart className="w-6 h-6" />
-              </span>
-              <div>
-                <h2 className="text-xl sm:text-2xl font-black text-white">
-                  {t("pages.contactPage.donationTitle")}
-                </h2>
-                <p className="text-xs font-semibold text-accent-soft uppercase tracking-wider">
-                  {t("pages.contactPage.donationBadge")}
+                <OrnamentalDivider light />
+
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed">
+                  {t("pages.contactPage.donationAppeal")}
                 </p>
               </div>
-            </div>
 
-            <p className="text-sm sm:text-base text-slate-100 leading-relaxed">
-              {t("pages.contactPage.donationAppeal")}
-            </p>
-          </div>
+              <div className="lg:col-span-7 space-y-4">
+                <div className="rounded-2xl bg-white/[0.06] border border-[#E6C97F]/25 p-4 sm:p-5 space-y-3">
+                  <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E6C97F]">
+                    <Landmark className="w-4 h-4" />
+                    <span>{t("pages.contactPage.bankTitle")}</span>
+                  </div>
 
-          <div className="lg:col-span-7 space-y-4">
-            <div className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5 space-y-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-200">
-                <Landmark className="w-4 h-4 text-gold-accent" />
-                <span>{t("pages.contactPage.bankTitle")}</span>
-              </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <span className="text-xs text-white/65 block">
+                        {t("pages.contactPage.accountName")}
+                      </span>
+                      <span className="font-bold text-white">
+                        {donation.accountName}
+                      </span>
+                    </div>
+                    <div>
+                      <span className="text-xs text-white/65 block">
+                        {t("pages.contactPage.bankName")}
+                      </span>
+                      <span className="font-bold text-white">
+                        {donation.bankFull}
+                      </span>
+                    </div>
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                <div>
-                  <span className="text-xs text-slate-300 block">
-                    {t("pages.contactPage.accountName")}
-                  </span>
-                  <span className="font-bold text-white">
-                    {donation.accountName}
-                  </span>
+                  <div className="pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <span className="text-xs text-white/65 block">
+                        {t("pages.contactPage.accountNo")}
+                      </span>
+                      <span className="font-mono text-base sm:text-lg font-extrabold tracking-wider text-[#E6C97F]">
+                        {donation.accountNumber}
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy("bank", donation.accountNumber)}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-[#E6C97F] hover:text-[#081B33] border border-[#E6C97F]/35 text-white transition-colors cursor-pointer"
+                    >
+                      {copiedKey === "bank" ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-emerald-300" />
+                          <span>{t("common.copied")}</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>{t("common.copy")}</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
                 </div>
-                <div>
-                  <span className="text-xs text-slate-300 block">
-                    {t("pages.contactPage.bankName")}
-                  </span>
-                  <span className="font-bold text-white">
-                    {donation.bankFull}
-                  </span>
-                </div>
-              </div>
 
-              <div className="pt-2.5 border-t border-white/15 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <span className="text-xs text-slate-300 block">
-                    {t("pages.contactPage.accountNo")}
-                  </span>
-                  <span className="font-mono text-base sm:text-lg font-extrabold tracking-wider text-amber-200">
-                    {donation.accountNumber}
-                  </span>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => handleCopy("bank", donation.accountNumber)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 border border-white/20 text-white transition-colors cursor-pointer"
-                >
-                  {copiedKey === "bank" ? (
-                    <>
-                      <Check className="w-3.5 h-3.5 text-emerald-300" />
-                      <span>{t("common.copied")}</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="w-3.5 h-3.5" />
-                      <span>{t("common.copy")}</span>
-                    </>
-                  )}
-                </button>
-              </div>
-            </div>
-
-            <div className="rounded-2xl bg-white/10 backdrop-blur-xs border border-white/15 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <span className="w-10 h-10 rounded-xl bg-accent/25 border border-accent-soft/40 flex items-center justify-center text-accent-soft shrink-0">
-                  <Smartphone className="w-5 h-5" />
-                </span>
-                <div>
-                  <span className="text-xs font-bold text-amber-200 block">
-                    {t("pages.contactPage.mobileBanking")}
-                  </span>
-                  <span className="font-mono text-base sm:text-lg font-extrabold text-white">
-                    {donation.mobileBankingNumber}
-                  </span>
+                <div className="rounded-2xl bg-white/[0.06] border border-[#E6C97F]/25 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-start gap-3">
+                    <span className="w-10 h-10 rounded-xl bg-[#E6C97F]/15 border border-[#E6C97F]/35 flex items-center justify-center text-[#E6C97F] shrink-0">
+                      <Smartphone className="w-5 h-5" />
+                    </span>
+                    <div>
+                      <span className="text-xs font-bold text-[#E6C97F] block">
+                        {t("pages.contactPage.mobileBanking")}
+                      </span>
+                      <span className="font-mono text-base sm:text-lg font-extrabold text-white">
+                        {donation.mobileBankingNumber}
+                      </span>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleCopy("mobile", donation.mobileBankingNumber)
+                    }
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 hover:bg-[#E6C97F] hover:text-[#081B33] border border-[#E6C97F]/35 text-white transition-colors cursor-pointer"
+                  >
+                    {copiedKey === "mobile" ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-300" />
+                        <span>{t("common.copied")}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5" />
+                        <span>{t("common.copy")}</span>
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopy("mobile", donation.mobileBankingNumber)
-                }
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 border border-white/20 text-white transition-colors cursor-pointer"
-              >
-                {copiedKey === "mobile" ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-300" />
-                    <span>{t("common.copied")}</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5" />
-                    <span>{t("common.copy")}</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
         </div>

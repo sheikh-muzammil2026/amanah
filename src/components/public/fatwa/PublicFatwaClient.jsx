@@ -6,7 +6,7 @@ import FatwaSearchBar from "@/components/public/fatwa/FatwaSearchBar";
 import FatwaSourcesBadge from "@/components/public/fatwa/FatwaSourcesBadge";
 import FatwaDisclaimer from "@/components/public/fatwa/FatwaDisclaimer";
 import FatwaAnswerCard from "@/components/public/fatwa/FatwaAnswerCard";
-import { BookOpen } from "lucide-react";
+import PageHero from "@/components/public/shared/PageHero";
 import { useLanguage } from "@/context/LanguageContext";
 
 export default function FatwaPage({ initialData = {} }) {
@@ -40,32 +40,27 @@ export default function FatwaPage({ initialData = {} }) {
   };
 
   return (
-    <div dir={dir} className="page-wrapper">
-      <div className="site-container py-10 sm:py-14">
-        <div className="text-center mb-8 sm:mb-12">
-          <div
-            dir="rtl"
-            lang="ar"
-            className="inline-block mb-3 px-4 py-1.5 rounded-full bg-surface-tint border border-border-soft text-primary text-xs sm:text-sm font-semibold kufi-custom"
-          >
-            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-          </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrow="Fatwa & Guidance"
+        titleKey="pages.fatwaPage.title"
+        subtitleKey="pages.fatwaPage.subtitle"
+      >
+        <p
+          dir="rtl"
+          lang="ar"
+          className="as-arabic inline-block px-5 py-1.5 rounded-full bg-white/[0.06] border border-[#E6C97F]/35 text-[#E6C97F] text-sm sm:text-base font-bold"
+        >
+          بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+        </p>
+      </PageHero>
 
-          <h1 className="heading-primary mb-4 flex items-center justify-center gap-3">
-            <BookOpen className="w-8 h-8 sm:w-10 sm:h-10 text-accent" />
-            <span>{t("pages.fatwaPage.title")}</span>
-          </h1>
-
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-text-body leading-relaxed">
-            {t("pages.fatwaPage.subtitle")}
-          </p>
-        </div>
-
+      <section className="as-container py-10 sm:py-14">
         <FatwaSearchBar onSearch={handleSearch} isLoading={isLoading} />
         <FatwaSourcesBadge sources={sources} />
         <FatwaDisclaimer />
         <FatwaAnswerCard data={data} isLoading={isLoading} error={error} />
-      </div>
+      </section>
     </div>
   );
 }

@@ -45,9 +45,5 @@ export default function NoticesPage({ initialData = {} }) {
     };
   }, [initialData, t, dateLocale]);
 
-  return (
-    <div className="page-wrapper">
-      <NoticeList data={data} />
-    </div>
-  );
+  return <NoticeList data={data} />;
 }

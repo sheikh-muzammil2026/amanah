@@ -1,6 +1,15 @@
 "use client";
+
 import { useState } from "react";
+import {
+  Bell,
+  Calendar,
+  Download,
+  FileText,
+  Paperclip,
+} from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import PageHero from "@/components/public/shared/PageHero";
 
 export default function NoticeList({ data }) {
   const { t, dir } = useLanguage();
@@ -23,86 +32,108 @@ export default function NoticeList({ data }) {
     activeTab === "all" ? list : list.filter((n) => n.type === activeTab);
 
   return (
-    <div dir={dir} className="site-container py-12">
-      <div className="text-center mb-10 space-y-3">
-        <h2 className="heading-primary flex items-center justify-center gap-2">
-          <span className="text-accent">❖</span> {currentData.title}{" "}
-          <span className="text-accent">❖</span>
-        </h2>
-        <p className="text-sm text-text-body max-w-xl mx-auto leading-relaxed">
-          {currentData.subtitle}
-        </p>
-      </div>
+    <div dir={dir} className="w-full bg-[#FBF7EE]">
+      <PageHero
+        eyebrow="Notice Board"
+        title={currentData.title}
+        subtitle={currentData.subtitle}
+      />
 
-      <div className="flex flex-wrap justify-center gap-2 mb-8">
-        {currentData.categories?.map((tab) => (
-          <button
-            key={tab.id}
-            type="button"
-            onClick={() => setActiveTab(tab.id)}
-            className={`text-xs font-bold px-4 py-2 rounded-full transition-all border cursor-pointer ${
-              activeTab === tab.id
-                ? "bg-accent text-white border-accent shadow-sm"
-                : "bg-white text-text-body border-border-soft hover:bg-surface-tint"
-            }`}
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-
-      <div className="space-y-4">
-        {filteredList.map((notice) => (
+      <section className="as-container py-10 sm:py-14 lg:py-16">
+        {/* Underline Category Navigation */}
+        <div className="mb-8 sm:mb-10 flex justify-center">
           <div
-            key={notice.id}
-            className="bg-white border border-border-soft p-5 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:shadow-md transition-shadow"
+            className="as-gal-tabs w-full max-w-4xl"
+            role="tablist"
+            aria-label="Notice categories"
           >
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-surface-tint rounded-xl flex flex-col items-center justify-center text-primary flex-shrink-0 border border-border-soft/50">
-                <span className="text-xl">📄</span>
-              </div>
-              <div>
-                <h4 className="text-sm sm:text-base font-bold text-primary leading-snug">
-                  {notice.title}
-                </h4>
-                {notice.description && (
-                  <p className="text-xs text-text-body mt-1 line-clamp-2">
-                    {notice.description}
-                  </p>
-                )}
-                <div className="flex items-center gap-3 mt-1.5 text-[11px] font-medium text-slate-500">
-                  <span>📅 {notice.date}</span>
-                  <span>💾 {notice.size}</span>
+            {currentData.categories?.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`as-gal-tab text-sm sm:text-[15px] ${
+                    isActive ? "is-active" : ""
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Notices List */}
+        <div className="max-w-4xl mx-auto space-y-4">
+          {filteredList.map((notice) => (
+            <article
+              key={notice.id}
+              className="as-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="flex items-start gap-4 min-w-0">
+                <div className="w-12 h-12 rounded-2xl bg-[#0E2A4A] text-[#E6C97F] flex items-center justify-center shrink-0 shadow-xs">
+                  <FileText className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h2 className="as-disp text-base sm:text-lg font-bold text-[#13233B] leading-snug">
+                    {notice.title}
+                  </h2>
+                  {notice.description && (
+                    <p className="text-xs sm:text-sm text-[#52607A] mt-1.5 line-clamp-2 leading-relaxed">
+                      {notice.description}
+                    </p>
+                  )}
+                  <div className="flex flex-wrap items-center gap-3.5 mt-2.5 text-xs font-semibold text-[#52607A]">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#9C7426]" />
+                      {notice.date}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Paperclip className="w-3.5 h-3.5 text-[#9C7426]" />
+                      {notice.size}
+                    </span>
+                  </div>
                 </div>
               </div>
+
+              {notice.attachmentUrl ? (
+                <a
+                  href={notice.attachmentUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="as-btn-navy text-xs sm:text-sm py-2.5 px-5 self-end sm:self-center shrink-0"
+                >
+                  <Download className="w-4 h-4 text-[#E6C97F]" />
+                  <span>
+                    {t("pages.notices.download")} / {t("pages.notices.view")}
+                  </span>
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#9C7426] self-end sm:self-center px-3.5 py-1.5 bg-[#FBF7EE] border border-[#C79A3E]/35 rounded-full shrink-0">
+                  <Bell className="w-3.5 h-3.5" />
+                  <span>{t("home.schedule.noticeFallbackTitle")}</span>
+                </span>
+              )}
+            </article>
+          ))}
+
+          {filteredList.length === 0 && (
+            <div className="as-card p-12 text-center space-y-2.5 border-dashed">
+              <Bell className="w-10 h-10 text-[#C79A3E] mx-auto opacity-85" />
+              <p className="as-disp text-base font-bold text-[#13233B]">
+                {t("pages.notices.emptyTitle")}
+              </p>
+              <p className="text-xs sm:text-sm text-[#52607A]">
+                {t("pages.notices.emptyDesc")}
+              </p>
             </div>
-            {notice.attachmentUrl ? (
-              <a
-                href={notice.attachmentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary text-xs py-2 px-4 self-end sm:self-center whitespace-nowrap"
-              >
-                📥 {t("pages.notices.download")} / {t("pages.notices.view")}
-              </a>
-            ) : (
-              <span className="text-xs text-primary self-end sm:self-center font-bold px-3 py-1 bg-surface-tint border border-border-soft rounded-full">
-                {t("home.schedule.noticeFallbackTitle")}
-              </span>
-            )}
-          </div>
-        ))}
-        {filteredList.length === 0 && (
-          <div className="text-center py-10 space-y-1.5">
-            <p className="text-sm font-bold text-primary">
-              {t("pages.notices.emptyTitle")}
-            </p>
-            <p className="text-xs text-text-muted">
-              {t("pages.notices.emptyDesc")}
-            </p>
-          </div>
-        )}
-      </div>
+          )}
+        </div>
+      </section>
     </div>
   );
 }

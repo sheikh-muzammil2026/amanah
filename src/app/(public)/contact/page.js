@@ -6,11 +6,5 @@ export const metadata = getSiteMetadata({
 });
 
 export default function ContactPage() {
-  return (
-    <div className="page-wrapper flex items-center justify-center">
-      <div className="w-full">
-        <ContactComponent />
-      </div>
-    </div>
-  );
+  return <ContactComponent />;
 }

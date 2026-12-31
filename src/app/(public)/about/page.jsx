@@ -5,6 +5,7 @@ import Committee from "@/components/public/about/Committee";
 import Faculty from "@/components/public/about/Faculty";
 import Staff from "@/components/public/about/Staff";
 import HashScrollHandler from "@/components/layout/HashScrollHandler";
+import PageHero from "@/components/public/shared/PageHero";
 import { getSiteMetadata } from "@/config/siteConfig";
 import { getPublicFaculty, getPublicStaffs } from "@/lib/serverData";
 
@@ -33,16 +34,22 @@ export default async function AboutPage() {
       : [];
 
   return (
-    <div className="page-wrapper scroll-smooth">
+    <div className="w-full bg-[#FBF7EE] scroll-smooth">
       <HashScrollHandler
         topHashes={["profile"]}
         legacyAliases={LEGACY_HASH_ALIAS}
       />
 
-      {/* 1. Hero / Institutional Identity & Motto */}
+      <PageHero
+        eyebrow="About Us"
+        titleKey="menu.about"
+        subtitleKey="common.slogan"
+      />
+
+      {/* 1. Institutional Identity & Motto */}
       <section
         id="profile"
-        className="py-10 sm:py-14 scroll-mt-24 border-b border-border-soft/40 bg-surface-card"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-[#13233B]/10 bg-[#FBF7EE]"
       >
         <Profile />
       </section>
@@ -50,7 +57,7 @@ export default async function AboutPage() {
       {/* 2. Guardian Message, Aim/Objectives & Location Feature */}
       <section
         id="vision"
-        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-subtle"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-[#13233B]/10 bg-white"
       >
         <Vision />
       </section>
@@ -58,15 +65,15 @@ export default async function AboutPage() {
       {/* 3. Institutional & Campus Facilities */}
       <section
         id="features"
-        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-card"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-[#13233B]/10 as-patterned"
       >
         <Features />
       </section>
 
-      {/* 4. Governing Body (পরিচালনা পর্ষদ) */}
+      {/* 4. Governing Body */}
       <section
         id="committee"
-        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-subtle"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-[#13233B]/10 bg-[#FBF7EE]"
       >
         <Committee />
       </section>
@@ -74,7 +81,7 @@ export default async function AboutPage() {
       {/* 5. Live DB-Backed Faculty Section */}
       <section
         id="faculty"
-        className="py-12 sm:py-16 scroll-mt-24 border-b border-border-soft/40 bg-surface-card"
+        className="py-12 sm:py-16 scroll-mt-24 border-b border-[#13233B]/10 bg-white"
       >
         <Faculty initialTeachers={initialFaculty} />
       </section>
@@ -82,7 +89,7 @@ export default async function AboutPage() {
       {/* 6. Live DB-Backed Staff Section */}
       <section
         id="staff"
-        className="py-12 sm:py-16 scroll-mt-24 bg-surface-subtle"
+        className="py-12 sm:py-16 scroll-mt-24 bg-[#FBF7EE]"
       >
         <Staff initialStaffs={initialStaffs} />
       </section>

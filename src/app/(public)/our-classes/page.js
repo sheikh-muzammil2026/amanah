@@ -1,5 +1,6 @@
 import ScheduleAndNoticesSection from "@/components/home/ScheduleAndNoticesSection";
 import FeaturedSections from "@/components/home/featuredSection";
+import PageHero from "@/components/public/shared/PageHero";
 import { getSiteMetadata } from "@/config/siteConfig";
 import { getPublicNotices } from "@/lib/serverData";
 
@@ -19,6 +20,11 @@ export default async function OurClassesPage() {
 
   return (
     <div>
+      <PageHero
+        eyebrow="Our Classes"
+        titleKey="menu.our_classes"
+        subtitleKey="home.schedule.intro"
+      />
       <ScheduleAndNoticesSection initialNotices={initialNotices} />
       <FeaturedSections />
     </div>
