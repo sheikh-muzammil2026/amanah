@@ -653,7 +653,7 @@ export const siteConfig = {
       branchBadge: "ঈশ্বরগঞ্জ, ময়মনসিংহ",
       description:
         "কিন্ডারগার্টেন, স্কুল, কলেজ ও বিশ্ববিদ্যালয় শিক্ষার্থী এবং সববয়সী মানুষের জন্য ব্যাচভিত্তিক কুরআন ও দ্বীন শিক্ষার অনন্য আয়োজন।",
-      primaryCta: { label: "ভর্তি আবেদন", href: "/admission" },
+      primaryCta: { label: "ভর্তি আবেদন", href: "/admission/form" },
       secondaryCta: { label: "আরও জানুন", href: "/our-story" },
       quickPills: [
         "প্রতিদিন মাত্র ১ ঘণ্টা",

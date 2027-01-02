@@ -24,9 +24,9 @@ const YEARLY_STATUS_BADGE = {
   paid: { label: "পরিশোধিত", cls: "bg-emerald-50 text-emerald-700" },
   partial: { label: "আংশিক", cls: "bg-amber-50 text-amber-800" },
   due: { label: "বকেয়া", cls: "bg-rose-50 text-rose-700" },
-  advance: { label: "অগ্রিম", cls: "bg-sky-50 text-sky-700" },
-  not_billed: { label: "বিল হয়নি", cls: "bg-slate-100 text-slate-600" },
-  upcoming: { label: "আসন্ন", cls: "bg-slate-50 text-slate-400" },
+  advance: { label: "অগ্রিম", cls: "bg-[var(--as-cream)] text-[var(--as-blue)]" },
+  not_billed: { label: "বিল হয়নি", cls: "bg-[var(--as-sand)] text-[var(--as-ink2)]" },
+  upcoming: { label: "আসন্ন", cls: "bg-[var(--as-ivory)] text-[var(--as-ink2)]/70" },
 };
 
 export default function StudentFinanceOverview({
@@ -66,7 +66,7 @@ export default function StudentFinanceOverview({
   return (
     <div className="space-y-5">
       {/* Student Basic Info Card */}
-      <section className="bg-surface-card rounded-3xl border border-border-soft/50 shadow-xs p-5 sm:p-6 print:rounded-xl print:p-3.5 print:border-slate-300 print:shadow-none print-section-avoid">
+      <section className="bg-white rounded-[24px] border border-[var(--as-gold)]/30 shadow-[0_20px_46px_-30px_rgba(8,27,51,0.4)] p-5 sm:p-6 print:rounded-xl print:p-3.5 print:border-slate-300 print:shadow-none print-section-avoid">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4">
             {student.photo ? (
@@ -74,21 +74,21 @@ export default function StudentFinanceOverview({
               <img
                 src={student.photo}
                 alt={student.name}
-                className="w-16 h-16 rounded-2xl object-cover border-2 border-border-soft shadow-xs shrink-0 print:w-12 print:h-12"
+                className="w-16 h-16 rounded-2xl object-cover border-2 border-[var(--as-gold)]/55 shadow-xs shrink-0 print:w-12 print:h-12"
               />
             ) : (
-              <div className="w-16 h-16 rounded-2xl bg-surface-tint border-2 border-border-soft flex items-center justify-center text-primary shrink-0 print:w-12 print:h-12">
+              <div className="w-16 h-16 rounded-2xl bg-[var(--as-cream)] border-2 border-[var(--as-gold)]/45 flex items-center justify-center text-[var(--as-navy)] shrink-0 print:w-12 print:h-12">
                 <User className="w-8 h-8 print:w-6 print:h-6" />
               </div>
             )}
 
             <div className="space-y-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg sm:text-xl font-black text-primary print:text-base">
+                <h2 className="as-disp text-lg sm:text-xl font-bold text-[var(--as-ink)] print:text-base">
                   {student.name}
                 </h2>
                 {student.nameEn && (
-                  <span className="text-xs font-semibold text-text-muted">
+                  <span className="text-xs font-semibold text-[var(--as-ink2)]">
                     ({student.nameEn})
                   </span>
                 )}
@@ -112,29 +112,29 @@ export default function StudentFinanceOverview({
                   )}
                 </span>
                 {student.feeCategory && (
-                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-surface-tint text-primary border border-border-soft/50">
+                  <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[var(--as-cream)] text-[var(--as-navy)] border border-[var(--as-gold)]/35">
                     {student.feeCategory}
                   </span>
                 )}
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-muted print:text-[11px]">
-                <span className="font-bold text-text-body">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--as-ink2)] print:text-[11px]">
+                <span className="font-bold text-[var(--as-ink)]">
                   আইডি:{" "}
-                  <span className="font-mono text-primary">
+                  <span className="font-mono text-[var(--as-navy)]">
                     {formatBanglaNumber(student.studentId)}
                   </span>
                 </span>
                 {student.roll && (
                   <span>
                     রোল:{" "}
-                    <strong className="text-text-body">
+                    <strong className="text-[var(--as-ink)]">
                       {formatBanglaNumber(student.roll)}
                     </strong>
                   </span>
                 )}
                 <span className="inline-flex items-center gap-1">
-                  <GraduationCap className="w-3.5 h-3.5 text-accent" />
+                  <GraduationCap className="w-3.5 h-3.5 text-[var(--as-gold2)]" />
                   {student.department || student.className}
                   {student.batch && student.batch !== "—"
                     ? ` (${student.batch})`
@@ -142,20 +142,20 @@ export default function StudentFinanceOverview({
                 </span>
                 {student.yearLevel && <span>বর্ষ: {student.yearLevel}</span>}
                 <span className="inline-flex items-center gap-1">
-                  <Calendar className="w-3.5 h-3.5 text-accent" />
+                  <Calendar className="w-3.5 h-3.5 text-[var(--as-gold2)]" />
                   সেশন: {formatBanglaNumber(student.sessionYear || activeSessionYear)}
                 </span>
                 <span>ধরন: {student.residentialType || "অনাবাসিক"}</span>
               </div>
 
               {(student.fatherName || contactNumber) && (
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-text-muted pt-0.5 print:text-[11px]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--as-ink2)] pt-0.5 print:text-[11px]">
                   {student.fatherName && (
                     <span>পিতা/অভিভাবক: {student.fatherName}</span>
                   )}
                   {contactNumber && (
-                    <span className="inline-flex items-center gap-1 font-semibold text-text-body">
-                      <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="inline-flex items-center gap-1 font-semibold text-[var(--as-ink)]">
+                      <Phone className="w-3.5 h-3.5 text-[var(--as-gold2)]" />
                       {formatBanglaNumber(contactNumber)}
                     </span>
                   )}
@@ -165,14 +165,14 @@ export default function StudentFinanceOverview({
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="px-3.5 py-2 rounded-2xl bg-surface-subtle border border-border-soft/50 text-right print:rounded-lg print:border-slate-300">
-              <p className="text-[10px] font-bold text-text-muted">
+            <div className="px-3.5 py-2 rounded-2xl bg-[var(--as-ivory)] border border-[var(--as-gold)]/30 text-right print:rounded-lg print:border-slate-300">
+              <p className="text-[10px] font-bold text-[var(--as-gold2)]">
                 মাসিক নির্ধারিত ফি
               </p>
-              <p className="text-sm font-black text-primary">
+              <p className="text-sm font-black text-[var(--as-navy)]">
                 ৳ {formatBanglaCurrency(rates.expectedMonthlyTotal || 0)}
               </p>
-              <p className="text-[10px] text-text-muted">
+              <p className="text-[10px] text-[var(--as-ink2)]">
                 টিউশন ৳{formatBanglaCurrency(rates.monthlyTuition || 0)}
                 {rates.monthlyBoarding > 0
                   ? ` + বোর্ডিং ৳${formatBanglaCurrency(rates.monthlyBoarding)}`
@@ -184,7 +184,7 @@ export default function StudentFinanceOverview({
               <button
                 type="button"
                 onClick={() => onOpenDueVoucherModal(printableDueVoucher)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer print:hidden"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer print:hidden"
               >
                 <Printer className="w-4 h-4" />
                 <span>বকেয়া ভাউচার দেখুন/প্রিন্ট</span>
@@ -197,21 +197,21 @@ export default function StudentFinanceOverview({
       {/* Overall Financial Summary KPI Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3 print:grid-cols-6 print:gap-2 print-section-avoid">
         {/* Total Payable */}
-        <div className="bg-surface-card p-3.5 rounded-2xl border border-border-soft/50 shadow-xs print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
-          <div className="flex items-center justify-between text-[11px] font-bold text-text-muted print:text-[9.5px]">
+        <div className="bg-white p-3.5 rounded-2xl border border-[var(--as-gold)]/30 shadow-[0_14px_34px_-24px_rgba(8,27,51,0.35)] print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[var(--as-ink2)] print:text-[9.5px]">
             <span>মোট প্রদেয়</span>
-            <Wallet className="w-3.5 h-3.5 text-primary print:hidden" />
+            <Wallet className="w-3.5 h-3.5 text-[var(--as-navy)] print:hidden" />
           </div>
-          <p className="text-lg sm:text-xl font-black text-primary mt-1 print:text-sm">
+          <p className="text-lg sm:text-xl font-black text-[var(--as-navy)] mt-1 print:text-sm">
             ৳ {formatBanglaCurrency(totalPayable)}
           </p>
-          <p className="text-[10px] text-text-muted mt-0.5 print:text-[8.5px]">
+          <p className="text-[10px] text-[var(--as-ink2)] mt-0.5 print:text-[8.5px]">
             সেশন {formatBanglaNumber(activeSessionYear)}
           </p>
         </div>
 
         {/* Total Paid */}
-        <div className="bg-emerald-50/70 p-3.5 rounded-2xl border border-emerald-200 shadow-xs print:rounded-lg print:p-2 print:shadow-none">
+        <div className="bg-emerald-50/75 p-3.5 rounded-2xl border border-emerald-200 shadow-[0_14px_34px_-24px_rgba(8,27,51,0.28)] print:rounded-lg print:p-2 print:shadow-none">
           <div className="flex items-center justify-between text-[11px] font-bold text-emerald-800 print:text-[9.5px]">
             <span>মোট পরিশোধ</span>
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 print:hidden" />
@@ -226,15 +226,15 @@ export default function StudentFinanceOverview({
 
         {/* Total Due */}
         <div
-          className={`p-3.5 rounded-2xl border shadow-xs print:rounded-lg print:p-2 print:shadow-none ${
+          className={`p-3.5 rounded-2xl border shadow-[0_14px_34px_-24px_rgba(8,27,51,0.28)] print:rounded-lg print:p-2 print:shadow-none ${
             hasDue
               ? "bg-rose-50/80 border-rose-200"
-              : "bg-surface-card border-border-soft/50 print:border-slate-300"
+              : "bg-white border-[var(--as-gold)]/30 print:border-slate-300"
           }`}
         >
           <div
             className={`flex items-center justify-between text-[11px] font-bold print:text-[9.5px] ${
-              hasDue ? "text-rose-800" : "text-text-muted"
+              hasDue ? "text-rose-800" : "text-[var(--as-ink2)]"
             }`}
           >
             <span>মোট বকেয়া</span>
@@ -249,7 +249,7 @@ export default function StudentFinanceOverview({
           >
             ৳ {formatBanglaCurrency(totalDue)}
           </p>
-          <p className="text-[10px] text-text-muted mt-0.5 print:text-[8.5px]">
+          <p className="text-[10px] text-[var(--as-ink2)] mt-0.5 print:text-[8.5px]">
             {hasDue
               ? `বকেয়া মাস: ${formatBanglaNumber(summary.dueMonthsCount || 0)} টি`
               : "কোনো বকেয়া নেই"}
@@ -257,44 +257,44 @@ export default function StudentFinanceOverview({
         </div>
 
         {/* Discounts & Waivers */}
-        <div className="bg-surface-card p-3.5 rounded-2xl border border-border-soft/50 shadow-xs print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
-          <div className="flex items-center justify-between text-[11px] font-bold text-text-muted print:text-[9.5px]">
+        <div className="bg-white p-3.5 rounded-2xl border border-[var(--as-gold)]/30 shadow-[0_14px_34px_-24px_rgba(8,27,51,0.35)] print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[var(--as-ink2)] print:text-[9.5px]">
             <span>ছাড় / ডিসকাউন্ট</span>
-            <Percent className="w-3.5 h-3.5 text-accent print:hidden" />
+            <Percent className="w-3.5 h-3.5 text-[var(--as-gold2)] print:hidden" />
           </div>
-          <p className="text-lg sm:text-xl font-black text-text-body mt-1 print:text-sm">
+          <p className="text-lg sm:text-xl font-black text-[var(--as-ink)] mt-1 print:text-sm">
             ৳ {formatBanglaCurrency(totalDiscount + feeWaiver)}
           </p>
-          <p className="text-[10px] text-text-muted mt-0.5 print:text-[8.5px]">
+          <p className="text-[10px] text-[var(--as-ink2)] mt-0.5 print:text-[8.5px]">
             রসিদ ৳{formatBanglaCurrency(summary.paidReceiptDiscounts || 0)}
             {feeWaiver > 0 ? ` • মওকুফ ৳${formatBanglaCurrency(feeWaiver)}` : ""}
           </p>
         </div>
 
         {/* Late Fee */}
-        <div className="bg-surface-card p-3.5 rounded-2xl border border-border-soft/50 shadow-xs print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
-          <div className="flex items-center justify-between text-[11px] font-bold text-text-muted print:text-[9.5px]">
+        <div className="bg-white p-3.5 rounded-2xl border border-[var(--as-gold)]/30 shadow-[0_14px_34px_-24px_rgba(8,27,51,0.35)] print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[var(--as-ink2)] print:text-[9.5px]">
             <span>বিলম্ব ফি</span>
-            <Clock className="w-3.5 h-3.5 text-amber-600 print:hidden" />
+            <Clock className="w-3.5 h-3.5 text-[var(--as-gold2)] print:hidden" />
           </div>
-          <p className="text-lg sm:text-xl font-black text-amber-700 mt-1 print:text-sm">
+          <p className="text-lg sm:text-xl font-black text-[var(--as-gold2)] mt-1 print:text-sm">
             ৳ {formatBanglaCurrency(currentLateFee)}
           </p>
-          <p className="text-[10px] text-text-muted mt-0.5 print:text-[8.5px]">
+          <p className="text-[10px] text-[var(--as-ink2)] mt-0.5 print:text-[8.5px]">
             আদায়: ৳{formatBanglaCurrency(totalLateFeePaid)}
           </p>
         </div>
 
         {/* Advance */}
-        <div className="bg-surface-card p-3.5 rounded-2xl border border-border-soft/50 shadow-xs print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
-          <div className="flex items-center justify-between text-[11px] font-bold text-text-muted print:text-[9.5px]">
+        <div className="bg-white p-3.5 rounded-2xl border border-[var(--as-gold)]/30 shadow-[0_14px_34px_-24px_rgba(8,27,51,0.35)] print:rounded-lg print:p-2 print:border-slate-300 print:shadow-none">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[var(--as-ink2)] print:text-[9.5px]">
             <span>অগ্রিম জমা</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-sky-600 print:hidden" />
+            <ArrowUpRight className="w-3.5 h-3.5 text-[var(--as-blue)] print:hidden" />
           </div>
-          <p className="text-lg sm:text-xl font-black text-sky-700 mt-1 print:text-sm">
+          <p className="text-lg sm:text-xl font-black text-[var(--as-blue)] mt-1 print:text-sm">
             ৳ {formatBanglaCurrency(advanceAmount)}
           </p>
-          <p className="text-[10px] text-text-muted mt-0.5 print:text-[8.5px]">
+          <p className="text-[10px] text-[var(--as-ink2)] mt-0.5 print:text-[8.5px]">
             অগ্রিম বা অতিরিক্ত
           </p>
         </div>
@@ -302,12 +302,12 @@ export default function StudentFinanceOverview({
 
       {/* Section 1: Yearly Month-by-Month Financial Statement */}
       {monthlyBreakdown.length > 0 && (
-        <section className="bg-surface-card rounded-3xl border border-border-soft/50 shadow-xs p-5 sm:p-6 space-y-3 print:rounded-xl print:p-3.5 print:border-slate-300 print:shadow-none">
+        <section className="bg-white rounded-[24px] border border-[var(--as-gold)]/30 shadow-[0_20px_46px_-30px_rgba(8,27,51,0.4)] p-5 sm:p-6 space-y-3 print:rounded-xl print:p-3.5 print:border-slate-300 print:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-sm sm:text-base font-black text-primary">
+            <h3 className="as-disp text-sm sm:text-base font-bold text-[var(--as-ink)]">
               {formatBanglaNumber(statementYear)} সালের মাসভিত্তিক আর্থিক বিবরণী
             </h3>
-            <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-surface-subtle border border-border-soft/40 text-text-body print:border-slate-300">
+            <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[var(--as-ivory)] border border-[var(--as-gold)]/30 text-[var(--as-ink)] print:border-slate-300">
               সেশন ফি: নির্ধারিত ৳
               {formatBanglaCurrency(summary.sessionFeeExpected || 0)} • জমা ৳
               {formatBanglaCurrency(summary.sessionFeePaid || 0)} • বকেয়া{" "}
@@ -323,10 +323,10 @@ export default function StudentFinanceOverview({
             </span>
           </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-border-soft/50 print:rounded-lg print:border-slate-300 print:overflow-visible">
+          <div className="overflow-x-auto rounded-2xl border border-[var(--as-gold)]/30 print:rounded-lg print:border-slate-300 print:overflow-visible">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="bg-surface-tint/60 text-primary font-bold border-b border-border-soft/40 print:bg-slate-100 print:border-slate-300">
+                <tr className="bg-[var(--as-cream)] text-[var(--as-navy)] font-bold border-b border-[var(--as-gold)]/30 print:bg-slate-100 print:border-slate-300">
                   <th className="py-2.5 px-3">মাস</th>
                   <th className="py-2.5 px-3 text-right">নির্ধারিত (৳)</th>
                   <th className="py-2.5 px-3 text-right">পরিশোধ (৳)</th>
@@ -336,7 +336,7 @@ export default function StudentFinanceOverview({
                   <th className="py-2.5 px-3 text-center">স্ট্যাটাস</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 print:divide-slate-200">
+              <tbody className="divide-y divide-[var(--as-line)] print:divide-slate-200">
                 {monthlyBreakdown.map((row) => {
                   const st =
                     YEARLY_STATUS_BADGE[row.status] ||
@@ -344,12 +344,12 @@ export default function StudentFinanceOverview({
                   return (
                     <tr
                       key={row.month}
-                      className="hover:bg-surface-subtle transition-colors break-inside-avoid"
+                      className="hover:bg-[var(--as-ivory)] transition-colors break-inside-avoid"
                     >
-                      <td className="py-2.5 px-3 font-bold text-text-body whitespace-nowrap">
+                      <td className="py-2.5 px-3 font-bold text-[var(--as-ink)] whitespace-nowrap">
                         {row.labelBn}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-text-muted">
+                      <td className="py-2.5 px-3 text-right text-[var(--as-ink2)]">
                         ৳ {formatBanglaCurrency(row.expected)}
                       </td>
                       <td className="py-2.5 px-3 text-right font-black text-emerald-700">
@@ -357,15 +357,15 @@ export default function StudentFinanceOverview({
                       </td>
                       <td
                         className={`py-2.5 px-3 text-right font-bold ${
-                          row.due > 0 ? "text-rose-600" : "text-text-muted"
+                          row.due > 0 ? "text-rose-600" : "text-[var(--as-ink2)]"
                         }`}
                       >
                         ৳ {formatBanglaCurrency(row.due)}
                       </td>
-                      <td className="py-2.5 px-3 text-right text-text-muted">
+                      <td className="py-2.5 px-3 text-right text-[var(--as-ink2)]">
                         ৳ {formatBanglaCurrency(row.discount)}
                       </td>
-                      <td className="py-2.5 px-3 text-center">
+                      <td className="py-2.5 px-3 text-center text-[var(--as-ink)]">
                         {formatBanglaNumber(row.voucherCount)}
                       </td>
                       <td className="py-2.5 px-3 text-center">

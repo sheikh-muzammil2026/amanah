@@ -38,7 +38,7 @@ const VOUCHER_STATUS_BADGE = {
   },
   rejected: {
     label: "বাতিল",
-    cls: "bg-slate-100 text-slate-600 border-slate-200",
+    cls: "bg-[var(--as-sand)] text-[var(--as-ink2)] border-[var(--as-line)]",
     icon: XCircle,
   },
   unpaid: {
@@ -53,7 +53,7 @@ const VOUCHER_STATUS_BADGE = {
   },
   superseded: {
     label: "হালনাগাদকৃত",
-    cls: "bg-slate-100 text-slate-600 border-slate-200",
+    cls: "bg-[var(--as-sand)] text-[var(--as-ink2)] border-[var(--as-line)]",
     icon: Clock,
   },
 };
@@ -163,17 +163,17 @@ export default function StudentVouchersList({
   const dueCount = unifiedRows.filter((r) => r.kind === "due").length;
 
   return (
-    <section className="bg-surface-card rounded-3xl border border-border-soft/50 shadow-xs overflow-hidden print:rounded-xl print:border-slate-300 print:shadow-none">
-      <div className="px-5 sm:px-6 py-4 border-b border-border-soft/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:px-3.5 print:py-2.5 print:border-slate-300">
+    <section className="bg-white rounded-[24px] border border-[var(--as-gold)]/30 shadow-[0_20px_46px_-30px_rgba(8,27,51,0.4)] overflow-hidden print:rounded-xl print:border-slate-300 print:shadow-none">
+      <div className="px-5 sm:px-6 py-4 border-b border-[var(--as-line)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:px-3.5 print:py-2.5 print:border-slate-300">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-surface-tint text-primary flex items-center justify-center border border-border-soft/50 print:hidden">
+          <div className="w-9 h-9 rounded-xl bg-[var(--as-cream)] text-[var(--as-gold2)] flex items-center justify-center border border-[var(--as-gold)]/35 print:hidden">
             <Receipt className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="text-sm sm:text-base font-black text-primary">
+            <h2 className="as-disp text-sm sm:text-base font-bold text-[var(--as-ink)]">
               শিক্ষার্থীর সকল ভাউচার ও রসিদ
             </h2>
-            <p className="text-[11px] text-text-muted print:hidden">
+            <p className="text-[11px] text-[var(--as-ink2)] print:hidden">
               পরিশোধিত আয়ের রসিদ এবং বকেয়া ভাউচার দেখুন ও প্রিন্ট করুন
             </p>
           </div>
@@ -183,7 +183,7 @@ export default function StudentVouchersList({
           মোট ভাউচার: {formatBanglaNumber(filteredRows.length)} টি
         </span>
 
-        <div className="flex flex-wrap items-center gap-1.5 bg-surface-subtle p-1 rounded-xl border border-border-soft/40 print:hidden">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[var(--as-ivory)] p-1 rounded-full border border-[var(--as-gold)]/30 print:hidden">
           {[
             { id: "all", label: `সকল (${formatBanglaNumber(unifiedRows.length)})` },
             {
@@ -199,10 +199,10 @@ export default function StudentVouchersList({
               key={pill.id}
               type="button"
               onClick={() => setFilterType(pill.id)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                 filterType === pill.id
-                  ? "bg-primary text-white shadow-xs"
-                  : "text-text-muted hover:text-primary"
+                  ? "bg-[var(--as-navy)] text-[var(--as-goldl)] shadow-xs"
+                  : "text-[var(--as-ink2)] hover:text-[var(--as-navy)]"
               }`}
             >
               {pill.label}
@@ -213,8 +213,8 @@ export default function StudentVouchersList({
 
       {filteredRows.length === 0 ? (
         <div className="p-8 text-center space-y-2">
-          <Receipt className="w-9 h-9 text-slate-300 mx-auto print:hidden" />
-          <p className="text-xs sm:text-sm font-bold text-text-body">
+          <Receipt className="w-9 h-9 text-[var(--as-gold)]/60 mx-auto print:hidden" />
+          <p className="text-xs sm:text-sm font-bold text-[var(--as-ink)]">
             এই তালিকায় কোনো ভাউচার পাওয়া যায়নি
           </p>
         </div>
@@ -222,7 +222,7 @@ export default function StudentVouchersList({
         <div className="overflow-x-auto print:overflow-visible">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
-              <tr className="bg-surface-tint/60 text-primary font-bold border-b border-border-soft/40 print:bg-slate-100 print:border-slate-300">
+              <tr className="bg-[var(--as-cream)] text-[var(--as-navy)] font-bold border-b border-[var(--as-gold)]/30 print:bg-slate-100 print:border-slate-300">
                 <th className="py-2.5 px-3.5">ভাউচার / রসিদ নং</th>
                 <th className="py-2.5 px-3.5">তারিখ</th>
                 <th className="py-2.5 px-3.5">খাত / ফি-র ধরন</th>
@@ -232,7 +232,7 @@ export default function StudentVouchersList({
                 <th className="py-2.5 px-3.5 text-center print:hidden">অ্যাকশন</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 print:divide-slate-200">
+            <tbody className="divide-y divide-[var(--as-line)] print:divide-slate-200">
               {filteredRows.map((row) => {
                 const statusInfo =
                   VOUCHER_STATUS_BADGE[row.status] ||
@@ -242,22 +242,22 @@ export default function StudentVouchersList({
                 return (
                   <tr
                     key={row.key}
-                    className="hover:bg-surface-subtle transition-colors break-inside-avoid"
+                    className="hover:bg-[var(--as-ivory)] transition-colors break-inside-avoid"
                   >
                     <td className="py-2.5 px-3.5 whitespace-nowrap">
                       <div className="flex flex-col">
-                        <span className="font-mono font-bold text-primary">
+                        <span className="font-mono font-bold text-[var(--as-navy)]">
                           {row.voucherNo}
                         </span>
-                        <span className="text-[10px] font-semibold text-text-muted">
+                        <span className="text-[10px] font-semibold text-[var(--as-ink2)]">
                           {row.kind === "paid" ? "পেইড রসিদ" : "বকেয়া ভাউচার"}
                         </span>
                       </div>
                     </td>
-                    <td className="py-2.5 px-3.5 text-text-muted whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 text-[var(--as-ink2)] whitespace-nowrap">
                       {formatBanglaNumber(row.date || "—")}
                     </td>
-                    <td className="py-2.5 px-3.5 text-text-body max-w-xs print:max-w-none">
+                    <td className="py-2.5 px-3.5 text-[var(--as-ink)] max-w-xs print:max-w-none">
                       <p
                         className="truncate font-medium print:whitespace-normal"
                         title={row.category}
@@ -265,7 +265,7 @@ export default function StudentVouchersList({
                         {row.category}
                       </p>
                       {(row.discount > 0 || row.lateFee > 0) && (
-                        <p className="text-[10px] text-text-muted mt-0.5">
+                        <p className="text-[10px] text-[var(--as-ink2)] mt-0.5">
                           {row.discount > 0
                             ? `ছাড়: ৳${formatBanglaCurrency(row.discount)}`
                             : ""}
@@ -285,7 +285,7 @@ export default function StudentVouchersList({
                     >
                       ৳ {formatBanglaCurrency(row.amount)}
                     </td>
-                    <td className="py-2.5 px-3.5 text-text-muted whitespace-nowrap">
+                    <td className="py-2.5 px-3.5 text-[var(--as-ink2)] whitespace-nowrap">
                       {row.paymentMethod}
                     </td>
                     <td className="py-2.5 px-3.5 text-center whitespace-nowrap">
@@ -304,9 +304,9 @@ export default function StudentVouchersList({
                             ? onSelectPaidVoucher(row.raw)
                             : onSelectDueVoucher(row.raw)
                         }
-                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
                           row.kind === "paid"
-                            ? "bg-surface-tint hover:bg-primary hover:text-white text-primary"
+                            ? "bg-[var(--as-cream)] hover:bg-[var(--as-navy)] text-[var(--as-navy)] hover:text-[var(--as-goldl)] border border-[var(--as-gold)]/35"
                             : "bg-rose-50 hover:bg-rose-600 hover:text-white text-rose-700 border border-rose-200"
                         }`}
                       >

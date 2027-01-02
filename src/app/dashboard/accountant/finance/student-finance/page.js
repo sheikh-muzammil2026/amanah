@@ -30,18 +30,21 @@ export default async function StudentFinancePage({ searchParams }) {
     redirect("/dashboard/unauthorized");
   }
 
-  const initialStudentId = resolvedSearchParams.studentId || "";
+  const initialSearch = String(resolvedSearchParams.search || "").trim();
+  const initialStudentId = String(resolvedSearchParams.studentId || "").trim();
 
   const [profiles, selectedProfile] = await Promise.all([
-    expressGet("/api/finance/student-profiles", {
-      params: {
-        search: resolvedSearchParams.search || undefined,
-      },
-      user,
-      cache: "no-store",
-      fallback: null,
-    }),
-    initialStudentId
+    initialSearch
+      ? expressGet("/api/finance/student-profiles", {
+          params: {
+            search: initialSearch,
+          },
+          user,
+          cache: "no-store",
+          fallback: null,
+        })
+      : Promise.resolve(null),
+    initialSearch && initialStudentId
       ? expressGet(
           `/api/finance/student-profiles/${encodeURIComponent(initialStudentId)}`,
           {
